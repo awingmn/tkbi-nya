@@ -1,0 +1,34 @@
+/* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        /* Brand logo typography matching TKBI Assessment identity */
+        .brand-logo-top {
+            color: #F59E0B;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+        }
+
+        .brand-logo-bottom {
+            color: #FFFFFF;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Sticky column shadow indicator when scrolling horizontally */
+        .sticky-col-shadow {
+            box-shadow: 4px 0 8px -4px rgba(15, 23, 42, 0.12);
+        }

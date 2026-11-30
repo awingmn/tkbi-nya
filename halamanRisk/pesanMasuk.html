@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<script src="../assets/demo-data.js"></script>
+<script src="../assets/model.js"></script>
+<script src="../assets/seed.js"></script>
+<script src="../assets/export.js"></script>
+<script src="../assets/integration.js"></script>
+<script src="../assets/guard.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TKBI ASSESSMENT — Pesan Masuk &amp; Notifikasi (Financing Risk)</title>
+
+    <!-- Tailwind CSS CDN (Progressive Enhancement) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/halamanRisk-pesanMasuk-1.js"></script>
+
+    <!-- Self-Contained Fallback & Core Structural CSS (100% Reliable Offline/Online) -->
+    <link rel="stylesheet" href="../assets/halamanRisk-pesanMasuk-1.css">
+<link rel="stylesheet" href="../assets/navigation.css">
+</head>
+
+<body data-tkbi-inbox="risk">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobileBackdrop" onclick="toggleSidebar()" class="is-hidden fixed inset-0 bg-slate-900/50 z-30 lg:hidden">
+    </div>
+
+    <div class="app-shell">
+
+        <!-- ===================================================================== -->
+        <!-- 1. LEFT SIDEBAR NAVIGATION (DEEP TEAL #006072, WIDTH 240PX)           -->
+        <!-- ===================================================================== -->
+        <aside id="sidebar" class="app-sidebar">
+            <div>
+                <!-- Brand Logo Header -->
+                <div class="px-5 py-5 border-b border-white/15 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                            <svg class="tkbi-brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h20M4 3v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3M12 17v4m-6 0h12M8 13v-2m4 2V8m4 5V6"/></svg>
+                        </div>
+                        <div>
+                            <div class="brand-logo-tkbi">TKBI</div>
+                            <div class="brand-logo-assessment">ASSESSMENT</div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleSidebar()"
+                        class="lg:hidden p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10"
+                        aria-label="Tutup Menu">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Vertical Navigation Menu (Financing Risk) -->
+                <nav class="px-3 py-5 space-y-1.5" aria-label="Menu Utama">
+                    <!-- Menu: Overview -->
+                    <button type="button" onclick="window.location.href='overview.html'"
+                        class="tkbi-menu-item">
+                        <span class="flex items-center gap-3">
+                            <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                            <span>Ikhtisar</span>
+                        </span>
+                    </button>
+
+                    <!-- Menu: Review -->
+                    <button type="button" onclick="window.location.href='review.html'"
+                        class="tkbi-menu-item">
+                        <span class="flex items-center gap-3">
+                            <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+                            <span id="navReviewText">Tinjauan Penilaian</span>
+                        </span>
+                        <span id="navReviewBadge"
+                            class="px-2 py-0.5 text-xs font-bold rounded-full bg-white/15 text-teal-50">63</span>
+                    </button>
+
+                    <!-- Menu: Rekap -->
+                    <button type="button" onclick="window.location.href='rekap.html'"
+                        class="tkbi-menu-item">
+                        <span class="flex items-center gap-3">
+                            <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
+                            <span>Rekapitulasi</span>
+                        </span>
+                    </button>
+
+                    <!-- Menu: Riwayat -->
+                    <button type="button" onclick="window.location.href='riwayat.html'"
+                        class="tkbi-menu-item">
+                        <span class="flex items-center gap-3">
+                            <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 6v6h4"/></svg>
+                            <span>Riwayat Klasifikasi</span>
+                        </span>
+                    </button>
+
+                    <!-- Menu: Pesan Masuk (ACTIVE WHITE PILL WITH AMBER #F59E0B TEXT) -->
+                    <button type="button" onclick="showInboxListView()"
+                        class="tkbi-menu-item" aria-current="page">
+                        <span class="flex items-center gap-3">
+                            <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                            <span>Pesan Masuk</span>
+                        </span>
+                        <span id="sidebarUnreadBadge"
+                            class="px-2 py-0.5 text-xs font-bold rounded-full bg-rose-500 text-white shadow-sm">3</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Bottom Governance Box -->
+            <div class="p-3.5 m-3 rounded-xl bg-white/10 border border-white/15 text-xs text-teal-50 space-y-1">
+                <div class="flex items-center justify-between font-semibold text-white">
+                    <span>Alur Notifikasi</span>
+                    <span
+                        class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[10px] font-bold">AKTIF</span>
+                </div>
+                <p class="text-teal-100/90 leading-relaxed m-0">
+                    Unit Bisnis &rarr; CRR &rarr; ESG<br />
+                    SLA Review: <strong class="text-white">H+2 Hari Kerja</strong>
+                </p>
+            </div>
+        </aside>
+
+        <!-- ===================================================================== -->
+        <!-- MAIN WORKSPACE                                                        -->
+        <!-- ===================================================================== -->
+        <div class="app-workspace">
+
+            <!-- =================================================================== -->
+            <!-- 2. UNIFIED TOP HEADER BAR (NAMA AKUN FINANCING RISK + LOGOUT)       -->
+            <!-- =================================================================== -->
+            <header class="app-header">
+                <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+
+                    <!-- Left: Hamburger (Mobile) + Dynamic Breadcrumb & Title -->
+                    <div class="flex items-center gap-3 min-w-0">
+                        <button type="button" onclick="toggleSidebar()"
+                            class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 shrink-0"
+                            aria-label="Buka Menu">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                        <div class="min-w-0">
+                            <nav class="flex items-center gap-1.5 text-xs font-medium text-slate-500 truncate">
+                                <button type="button" onclick="showInboxListView()"
+                                    class="text-[#006072] font-semibold hover:underline bg-transparent border-0 p-0 cursor-pointer">Pesan
+                                    Masuk</button>
+                                <span>/</span>
+                                <span id="breadcrumbCurrent" class="truncate">Kotak Masuk Notifikasi</span>
+                            </nav>
+                            <h1 id="headerPageTitle"
+                                class="text-sm sm:text-base xl:text-lg font-extrabold text-slate-900 tracking-tight m-0 mt-0.5 truncate">
+                                Kotak Masuk Notifikasi &amp; Alur Persetujuan TKBI
+                            </h1>
+                        </div>
+                    </div>
+
+                    <!-- Right Controls: Sync EOD, Period, Panduan TKBI, Yellow Bell, Logged-In Financing Risk Profile -->
+                    <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 ml-auto">
+
+                        <!-- Sync EOD Status Pill -->
+                        <div
+                            class="hidden 2xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800 whitespace-nowrap">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                            <span>Sync EOD: <strong>20 Nov 2026 &bull; 00:15 WIB</strong></span>
+                        </div>
+
+                        <!-- Period Badge -->
+                        <div
+                            class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 whitespace-nowrap">
+                            <svg class="w-3.5 h-3.5 text-[#006072] shrink-0" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                            </svg>
+                            <span>Periode: <strong>Nov 2026</strong></span>
+                        </div>
+
+                        <!-- Panduan TKBI Modal Trigger -->
+                        <button type="button" onclick="openGuideModal()"
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-semibold border border-slate-200 cursor-pointer transition-colors whitespace-nowrap">
+                            <svg class="w-4 h-4 text-[#006072] shrink-0" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                            <span class="hidden sm:inline">Panduan TKBI</span>
+                        </button>
+
+                        <!-- Yellow Bell Icon Button with Unread Indicator -->
+                        <div class="relative shrink-0">
+                            <button type="button" onclick="toggleHeaderBellDropdown()"
+                                class="relative p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-600 cursor-pointer transition-colors"
+                                aria-label="Notifikasi Cepat">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#F59E0B" stroke="#B45309"
+                                    stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                                </svg>
+                                <span id="headerBellBadge"
+                                    class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">3</span>
+                            </button>
+
+                            <!-- Quick Unread Bell Dropdown -->
+                            <div id="headerBellDropdown"
+                                class="is-hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden">
+                                <div
+                                    class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Belum
+                                        Dibaca</span>
+                                    <button type="button" onclick="markAllAsRead(); toggleHeaderBellDropdown();"
+                                        class="text-[11px] font-bold text-[#006072] hover:underline bg-transparent border-0 cursor-pointer">Tandai
+                                        semua dibaca</button>
+                                </div>
+                                <div id="headerBellList"
+                                    class="divide-y divide-slate-100 text-xs max-h-64 overflow-y-auto"></div>
+                            </div>
+                        </div>
+
+                        <!-- Profil Akun <span data-risk-group-label="unit">Financing Risk (CRR)</span> yang Sedang Login + Dropdown Logout (Pojok Kanan) -->
+                        <div class="relative" id="accountMenuWrapper">
+                            <button id="accountMenuBtn" type="button" onclick="toggleAccountMenu()"
+                                aria-expanded="false" aria-haspopup="true"
+                                class="inline-flex items-center gap-2.5 pl-2.5 pr-3 py-1.5 rounded-xl bg-[#006072] hover:bg-[#004856] text-white border border-[#004856] shadow-sm transition-colors cursor-pointer">
+                                <span id="headerUserAvatar"
+                                    class="w-7 h-7 rounded-lg bg-white/15 border border-white/25 text-[#F59E0B] text-xs font-extrabold flex items-center justify-center shrink-0">
+                                    BS
+                                </span>
+                                <div class="text-left hidden md:block leading-tight">
+                                    <div id="headerUserName"
+                                        class="text-xs font-bold text-white max-w-[180px] truncate">
+                                        Budi Santoso
+                                    </div>
+                                    <div id="headerUserRole"
+                                        class="text-[10px] font-medium text-teal-100 max-w-[180px] truncate">
+                                        Financing Risk &bull; CRR
+                                    </div>
+                                </div>
+                                <svg id="accountChevronIcon"
+                                    class="w-4 h-4 text-teal-100 shrink-0 transition-transform duration-150" fill="none"
+                                    stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                                </svg>
+                            </button>
+
+                            <!-- Dropdown Info Akun Login & Logout -->
+                            <div id="accountDropdown"
+                                class="is-hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden">
+                                <div class="px-4 py-3.5 bg-slate-50 border-b border-slate-200 space-y-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span
+                                            class="px-2 py-0.5 rounded-md bg-teal-100 text-[#006072] text-[10px] font-extrabold uppercase">
+                                            <span data-risk-group-label="unit">Financing Risk &bull; Verifikator CRR</span>
+                                        </span>
+                                        <span
+                                            class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Sesi Aktif
+                                        </span>
+                                    </div>
+                                    <p id="dropdownUserName" class="text-sm font-extrabold text-slate-900 pt-1 m-0">
+                                        Budi Santoso</p>
+                                    <p id="dropdownUserEmail" class="text-xs font-mono text-slate-600 truncate m-0">
+                                        crr.tkbi@bank.co.id</p>
+                                    <p class="text-[11px] text-slate-500 m-0">NIP PIC: <span id="dropdownUserNip"
+                                            class="font-mono font-semibold text-slate-700">19890715</span></p>
+                                </div>
+
+                                <div class="p-2.5 space-y-2">
+                                    <div
+                                        class="px-3 py-2 rounded-xl bg-teal-50/80 border border-teal-200/80 text-[11px] text-teal-900 leading-snug">
+                                        Hak akses <strong><span data-risk-group-label="unit">Financing Risk (CRR)</span></strong>: Verifikasi parameter teknis
+                                        <strong>TSC, DNSH, RMT, &amp; Sosial</strong> lintas unit bisnis sebelum
+                                        persetujuan akhir oleh <strong>Unit ESG</strong>.
+                                    </div>
+                                    <button type="button" onclick="handleLogout()"
+                                        class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold transition-colors cursor-pointer">
+                                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor"
+                                            stroke-width="2.2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                                        </svg>
+                                        <span>Keluar (Logout)</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </header>
+
+            <!-- =================================================================== -->
+            <!-- MAIN CONTENT AREA                                                   -->
+            <!-- =================================================================== -->
+            <main class="flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto space-y-4">
+
+                <!-- Role Context Banner -->
+                <div
+                    class="px-4 py-2.5 rounded-2xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2 text-slate-700">
+                        <span id="roleBadgeTag"
+                            class="px-2.5 py-0.5 rounded-md bg-teal-50 text-[#006072] font-extrabold border border-teal-200">CRR
+                            &bull; Financing Risk</span>
+                        <span id="roleContextDescription">Menampilkan notifikasi eskalasi penilaian dari Unit Bisnis
+                            CB1, persetujuan akhir ESG, serta pembaruan progres sistem.</span>
+                    </div>
+                    <span class="text-slate-500 font-medium">Klik baris pesan untuk membuka detail &amp; tindak
+                        lanjut</span>
+                </div>
+
+                <!-- ================================================================= -->
+                <!-- VIEW 1: INBOX MESSAGE LIST (DEFAULT VIEW)                         -->
+                <!-- ================================================================= -->
+                <section id="inboxListView" class="surface-card overflow-hidden">
+
+                    <!-- Category Filter Tabs + Local Search Bar -->
+                    <div
+                        class="px-4 sm:px-6 pt-4 pb-3 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-slate-50/60">
+                        <!-- Tabs -->
+                        <div class="flex flex-wrap items-center gap-1.5" role="tablist"
+                            aria-label="Kategori Pesan Masuk">
+                            <button type="button" onclick="setCategoryFilter('ALL')" id="tabCatALL"
+                                class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#006072] text-white cursor-pointer border-0">
+                                Semua <span id="countCatALL"
+                                    class="ml-1 px-1.5 py-0.5 rounded-full bg-white/20 text-[11px]">10</span>
+                            </button>
+                            <button type="button" onclick="setCategoryFilter('UNREAD')" id="tabCatUNREAD"
+                                class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 cursor-pointer">
+                                Belum Dibaca <span id="countCatUNREAD"
+                                    class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[11px]">3</span>
+                            </button>
+                            <button type="button" onclick="setCategoryFilter('VERIFIKASI')" id="tabCatVERIFIKASI"
+                                class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 cursor-pointer">
+                                Perlu Verifikasi
+                            </button>
+                            <button type="button" onclick="setCategoryFilter('APPROVAL')" id="tabCatAPPROVAL"
+                                class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 cursor-pointer">
+                                Final Approval
+                            </button>
+                            <button type="button" onclick="setCategoryFilter('SISTEM')" id="tabCatSISTEM"
+                                class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 cursor-pointer">
+                                Info Sistem
+                            </button>
+                        </div>
+
+                        <!-- Local Search Input -->
+                        <div class="relative w-full lg:w-80">
+                            <input id="inboxSearchInput" oninput="renderInboxRows()" type="text"
+                                placeholder="Cari pengirim, subjek, atau debitur..."
+                                class="w-full pl-9 pr-8 py-2 rounded-full border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 focus:border-[#006072] focus:outline-none" />
+                            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                            <button type="button" id="clearSearchBtn" onclick="clearInboxSearch()"
+                                class="is-hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 bg-transparent border-0 cursor-pointer"
+                                aria-label="Hapus pencarian">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="15" y1="9" x2="9" y2="15" />
+                                    <line x1="9" y1="9" x2="15" y2="15" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Action Toolbar Row -->
+                    <div
+                        class="px-4 sm:px-6 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-white">
+                        <!-- Left Controls: Select-All Checkbox + Dropdown, Refresh, Bulk Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+
+                            <!-- Select-All Checkbox & Dropdown -->
+                            <div class="relative inline-flex items-center">
+                                <button type="button" onclick="toggleSelectAllVisible()"
+                                    class="p-1.5 rounded-lg hover:bg-slate-100 bg-transparent border-0 cursor-pointer flex items-center justify-center"
+                                    title="Pilih / Batalkan Semua">
+                                    <span id="masterCheckboxVisual"
+                                        class="w-4 h-4 rounded-xs border border-slate-500 flex items-center justify-center bg-white"></span>
+                                </button>
+                                <button type="button" onclick="toggleSelectMenuDropdown()"
+                                    class="p-1 rounded-lg hover:bg-slate-100 text-slate-600 bg-transparent border-0 cursor-pointer flex items-center justify-center"
+                                    aria-label="Menu Seleksi">
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg>
+                                </button>
+
+                                <div id="selectMenuDropdown"
+                                    class="is-hidden absolute left-0 top-9 w-44 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-30 text-xs font-medium text-slate-700">
+                                    <button type="button" onclick="selectByType('ALL')"
+                                        class="w-full px-3.5 py-2 text-left hover:bg-slate-50 bg-transparent border-0 cursor-pointer">Semua</button>
+                                    <button type="button" onclick="selectByType('UNREAD')"
+                                        class="w-full px-3.5 py-2 text-left hover:bg-slate-50 bg-transparent border-0 cursor-pointer">Belum
+                                        Dibaca</button>
+                                    <button type="button" onclick="selectByType('READ')"
+                                        class="w-full px-3.5 py-2 text-left hover:bg-slate-50 bg-transparent border-0 cursor-pointer">Sudah
+                                        Dibaca</button>
+                                    <button type="button" onclick="selectByType('STARRED')"
+                                        class="w-full px-3.5 py-2 text-left hover:bg-slate-50 bg-transparent border-0 cursor-pointer">Berbintang</button>
+                                    <button type="button" onclick="selectByType('NONE')"
+                                        class="w-full px-3.5 py-2 text-left hover:bg-slate-50 bg-transparent border-0 cursor-pointer text-slate-500">Batalkan
+                                        Pilihan</button>
+                                </div>
+                            </div>
+
+                            <!-- Refresh Icon Button -->
+                            <button type="button" onclick="refreshInbox()"
+                                class="p-2 rounded-full hover:bg-slate-100 text-slate-700 bg-transparent border-0 cursor-pointer flex items-center justify-center"
+                                title="Segarkan Kotak Masuk">
+                                <svg id="refreshIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.2">
+                                    <polyline points="23 4 23 10 17 10" />
+                                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                                </svg>
+                            </button>
+
+                            <!-- Bulk Action Buttons -->
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="bulkMarkRead(true)"
+                                    class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 cursor-pointer transition-colors">
+                                    Tandai Dibaca
+                                </button>
+                                <button type="button" onclick="bulkMarkRead(false)"
+                                    class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 cursor-pointer transition-colors">
+                                    Tandai Belum Dibaca
+                                </button>
+                            </div>
+
+                            <!-- Selected Counter Badge -->
+                            <span id="selectedCountBadge"
+                                class="is-hidden px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#006072] text-xs font-bold">
+                                0 dipilih
+                            </span>
+                        </div>
+
+                        <!-- Right Controls: Pagination Indicator ("1-10 dari 100") -->
+                        <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+                            <span id="paginationRangeText" class="font-semibold text-[#006072]">1-10 dari 100</span>
+                            <div class="inline-flex items-center gap-1">
+                                <button type="button" id="prevPageBtn" onclick="changeInboxPage(-1)"
+                                    class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 bg-transparent border-0 cursor-pointer disabled:opacity-35 disabled:pointer-events-none"
+                                    title="Halaman Sebelumnya">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2">
+                                        <polyline points="15 18 9 12 15 6" />
+                                    </svg>
+                                </button>
+                                <button type="button" id="nextPageBtn" onclick="changeInboxPage(1)"
+                                    class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 bg-transparent border-0 cursor-pointer disabled:opacity-35 disabled:pointer-events-none"
+                                    title="Halaman Berikutnya">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2">
+                                        <polyline points="9 18 15 12 9 6" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Message Rows List Container -->
+                    <div id="inboxRowsContainer">
+                        <!-- Immediately rendered via JS on load -->
+                    </div>
+
+                    <!-- Footer Legend -->
+                    <div
+                        class="px-4 sm:px-6 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                        <div class="flex flex-wrap items-center gap-4">
+                            <span class="inline-flex items-center gap-1.5">
+                                <span
+                                    class="w-3.5 h-3.5 border border-slate-500 inline-block rounded-2xs bg-white"></span>
+                                Belum diproses / Belum dibaca
+                            </span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg> Sudah diproses / Tercentang
+                            </span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-[#F59E0B]" viewBox="0 0 24 24" fill="#F59E0B"
+                                    stroke="#F59E0B" stroke-width="2">
+                                    <polygon
+                                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                                </svg> Ditandai penting
+                            </span>
+                        </div>
+                        <span>Sistem Notifikasi Terintegrasi &bull; TKBI Assessment</span>
+                    </div>
+                </section>
+
+                <!-- ================================================================= -->
+                <!-- VIEW 2: MESSAGE DETAIL VIEW (OPENS ON ROW CLICK)                  -->
+                <!-- ================================================================= -->
+                <section id="messageDetailView" class="is-hidden surface-card overflow-hidden">
+                    <!-- Dynamically populated when clicking any message row -->
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- MODAL: PANDUAN TKBI (KLASIFIKASI & TIER EMISI 1-4)                      -->
+    <!-- ======================================================================= -->
+    <div id="guideModal" class="is-hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60">
+        <div
+            class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-[#006072] text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold m-0">Panduan Klasifikasi TKBI &amp; Kualitas Data Emisi
+                        (CRMS)</h3>
+                    <p class="text-xs text-teal-100 m-0 mt-0.5">Referensi Taksonomi untuk Keuangan Berkelanjutan
+                        Indonesia (OJK)</p>
+                </div>
+                <button type="button" onclick="closeGuideModal()"
+                    class="p-1.5 rounded-lg hover:bg-white/15 text-white bg-transparent border-0 cursor-pointer"
+                    aria-label="Tutup">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm">
+                <div>
+                    <h4 class="font-bold text-slate-900 uppercase tracking-wider text-xs mb-2.5 m-0">1. Kategori
+                        Klasifikasi TKBI</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-2">
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <span
+                                class="inline-block px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-xs mb-1">HIJAU</span>
+                            <p class="text-slate-700 text-xs leading-relaxed m-0">Memenuhi Technical Screening Criteria
+                                (TSC), prinsip Do No Significant Harm (DNSH), dan perlindungan aspek sosial.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+                            <span
+                                class="inline-block px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold text-xs mb-1">TRANSISI</span>
+                            <p class="text-slate-700 text-xs leading-relaxed m-0">Berada dalam jalur dekarbonisasi
+                                dengan Rencana Mitigasi Risiko (RMT) yang terukur dan terpantau.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+                            <span
+                                class="inline-block px-2 py-0.5 rounded bg-rose-600 text-white font-bold text-xs mb-1">TIDAK
+                                MEMENUHI</span>
+                            <p class="text-slate-700 text-xs leading-relaxed m-0">Tidak Memenuhi Klasifikasi: belum
+                                memenuhi ambang batas kriteria teknis maupun standar minimum lingkungan/sosial.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-900 uppercase tracking-wider text-xs mb-2.5 m-0">2. Kualitas Data
+                        Emisi (Tier 1 &ndash; Tier 4)</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700 mt-2">
+                        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+                            <strong class="text-[#006072]">Tier 1 (Full Scope &amp; Verified):</strong> Data emisi
+                            terukur langsung (Scope 1, 2, 3) dan telah diaudit pihak ketiga independen.
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+                            <strong class="text-[#006072]">Tier 2 (Partial Scope):</strong> Data konsumsi energi aktual
+                            debitur untuk Scope 1 &amp; 2 tanpa verifikasi eksternal.
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+                            <strong class="text-[#006072]">Tier 3 (Estimasi Kalkulator):</strong> Dihitung menggunakan
+                            faktor emisi standar berdasarkan aktivitas fisik/kapasitas produksi.
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+                            <strong class="text-[#006072]">Tier 4 (Proxy Sektor):</strong> Estimasi berbasis intensitas
+                            emisi rata-rata sektor KBLI/LBUT dan baki debet pembiayaan.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button type="button" onclick="closeGuideModal()"
+                    class="px-4 py-2 rounded-xl bg-[#006072] hover:bg-[#004856] text-white text-xs sm:text-sm font-bold border-0 cursor-pointer">Tutup
+                    Panduan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- TOP-RIGHT TOAST NOTIFICATION CONTAINER                                  -->
+    <!-- ======================================================================= -->
+    <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none">
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- SELF-CONTAINED JAVASCRIPT (ZERO EXTERNAL DEPENDENCIES)                  -->
+    <!-- ======================================================================= -->
+    <script src="../assets/halamanRisk-pesanMasuk-2.js"></script>
+<script src="../assets/records-bridge.js"></script>
+<script src="../assets/session-profile.js"></script>
+</body>
+
+</html>

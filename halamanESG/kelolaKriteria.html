@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<script src="../assets/demo-data.js"></script>
+<script src="../assets/model.js"></script>
+<script src="../assets/seed.js"></script>
+<script src="../assets/export.js"></script>
+<script src="../assets/integration.js"></script>
+<script src="../assets/guard.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TKBI ASSESSMENT — Kelola Kriteria Modular</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/halamanESG-kelolaKriteria-1.js"></script>
+
+    <!-- Complete Self-Contained CSS Fallback & Design Tokens -->
+    <link rel="stylesheet" href="../assets/halamanESG-kelolaKriteria-1.css">
+<link rel="stylesheet" href="../assets/navigation.css">
+</head>
+
+<body>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobileBackdrop" onclick="toggleSidebar()" class="is-hidden fixed inset-0 bg-slate-900/50 z-30 lg:hidden">
+    </div>
+
+    <div class="app-shell">
+
+        <!-- ===================================================================== -->
+        <!-- 1. LEFT SIDEBAR NAVIGATION (#006072, 250PX FIXED WIDTH)               -->
+        <!-- ===================================================================== -->
+        <aside id="sidebar" class="app-sidebar">
+            <div>
+                <!-- Brand Logo -->
+                <div class="px-5 py-5 border-b border-white/15 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                            <svg class="tkbi-brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h20M4 3v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3M12 17v4m-6 0h12M8 13v-2m4 2V8m4 5V6"/></svg>
+                        </div>
+                        <div>
+                            <div class="brand-logo-tkbi">TKBI</div>
+                            <div class="brand-logo-assessment">ASSESSMENT</div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleSidebar()"
+                        class="lg:hidden p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 bg-transparent border-0 cursor-pointer"
+                        aria-label="Tutup Menu">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Vertical Menu Items -->
+                <nav class="px-3 py-5 space-y-1.5" aria-label="Menu Utama">
+                    <!-- Menu: Overview -->
+                    <button onclick="window.location.href='overview.html'"
+                        class="tkbi-menu-item">
+                        <span class="flex items-center gap-3">
+                            <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                            <span id="navReviewText">Ikhtisar</span>
+                        </span>
+                        <span id="navReviewBadge" class="px-2 py-0.5 text-xs font-bold rounded-full bg-white/15 text-teal-50">63</span>
+                    </button>
+                
+                    <!-- Menu: Kelola Kriteria (Khusus Role ESG - Dinamis berdasar RBAC) -->
+                    <button onclick="window.location.href='kelolaKriteria.html'"
+                        class="tkbi-menu-item" aria-current="page">
+                        <span class="flex items-center gap-3">
+                            <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/><path fill="currentColor" d="M8 4v4m8 2v4m-6 2v4"/></svg>
+                            <span>Kelola Kriteria</span>
+                        </span>
+                        <span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>
+                    </button>
+                
+                    <!-- Menu: Review -->
+                    <button onclick="window.location.href='review.html'"
+                        class="tkbi-menu-item">
+                        <span class="flex items-center gap-3">
+                            <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+                            <span id="navReviewText">Validasi ESG</span>
+                        </span>
+                        <span id="navReviewBadge" class="px-2 py-0.5 text-xs font-bold rounded-full bg-white/15 text-teal-50">63</span>
+                    </button>
+                
+                    <!-- Menu: Rekap (ACTIVE WHITE PILL WITH AMBER #F59E0B TEXT) -->
+                    <button onclick="window.location.href='rekap.html'"
+                        class="tkbi-menu-item">
+                        <span class="flex items-center gap-3">
+                            <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
+                            <span id="navReviewText">Rekapitulasi</span>
+                        </span>
+                        <span id="navReviewBadge" class="px-2 py-0.5 text-xs font-bold rounded-full bg-white/15 text-teal-50">63</span>
+                    </button>
+                
+                    <!-- Menu: Riwayat -->
+                    <button onclick="window.location.href='riwayat.html'"
+                        class="tkbi-menu-item">
+                        <span class="flex items-center gap-3">
+                            <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 6v6h4"/></svg>
+                            <span>Riwayat Klasifikasi</span>
+                        </span>
+                    </button>
+                
+                    <!-- Menu: Pesan Masuk -->
+                    <button onclick="window.location.href='pesanMasuk.html'"
+                        class="tkbi-menu-item">
+                        <span class="flex items-center gap-3">
+                            <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                            <span>Pesan Masuk</span>
+                        </span>
+                        <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-rose-500 text-white shadow-sm">8</span>
+                    </button>
+                </nav>
+                </div>
+
+            <!-- Modular Architecture Info Box -->
+            <div class="p-3.5 m-3 rounded-xl bg-white/10 border border-white/15 text-xs text-teal-50 space-y-1.5">
+                <div class="flex items-center justify-between font-bold text-white">
+                    <span>Arsitektur Modular</span>
+                    <span
+                        class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[10px] font-extrabold">OJK
+                        TKBI</span>
+                </div>
+                <p class="text-teal-100/90 leading-relaxed m-0">
+                    Aturan <strong class="text-white">DNSH, RMT &amp; Sosial</strong> dikelola terpusat dan terhubung
+                    otomatis ke sektor <strong class="text-white">TSC &amp; SDT</strong>.
+                </p>
+            </div>
+        </aside>
+
+        <!-- ===================================================================== -->
+        <!-- MAIN WORKSPACE                                                        -->
+        <!-- ===================================================================== -->
+        <div class="app-workspace">
+
+            <!-- =================================================================== -->
+            <!-- TOP HEADER BAR                                                      -->
+            <!-- =================================================================== -->
+            <header class="app-header">
+                <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+
+                    <!-- Left: Mobile Hamburger + Dynamic Breadcrumb & Title -->
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="toggleSidebar()"
+                            class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 bg-white cursor-pointer"
+                            aria-label="Buka Menu">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                        <div>
+                            <nav class="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                                <button type="button" onclick="switchModuleTab('TAB_SECTOR')"
+                                    class="text-[#006072] font-bold hover:underline bg-transparent border-0 p-0 cursor-pointer">Kelola
+                                    Kriteria</button>
+                                <span>/</span>
+                                <span id="breadcrumbCurrent" class="font-semibold text-slate-700">Kriteria Sektor &amp;
+                                    Produk</span>
+                            </nav>
+                            <h1 id="headerPageTitle"
+                                class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight m-0 mt-0.5">
+                                Pengelolaan Master Kriteria &amp; Kepatuhan Terpusat TKBI
+                            </h1>
+                        </div>
+                    </div>
+
+                    <!-- Right Controls -->
+                    <div class="tkbi-criteria-controls flex flex-wrap items-center gap-2 sm:gap-2.5">
+
+                        <!-- Sync EOD Status Badge -->
+                        <div
+                            class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                            <span>Sync EOD: <strong>20 Nov 2026 &bull; 00:15 WIB</strong></span>
+                        </div>
+
+                        <!-- Panduan TKBI Button -->
+                        <button type="button" onclick="openModal('guideModal')"
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold border border-slate-300 cursor-pointer transition-colors">
+                            <svg class="w-4 h-4 text-[#006072]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                            <span class="hidden sm:inline">Panduan TKBI</span>
+                        </button>
+
+                        <!-- Notification Bell with Dropdown -->
+                        <div class="relative">
+                            <button type="button" onclick="toggleBellDropdown()"
+                                class="relative p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-600 cursor-pointer transition-colors"
+                                aria-label="Notifikasi">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#F59E0B" stroke="#B45309"
+                                    stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                                </svg>
+                                <span
+                                    class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">3</span>
+                            </button>
+
+                            <div id="bellDropdown"
+                                class="is-hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden">
+                                <div
+                                    class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Pembaruan
+                                        Master TKBI</span>
+                                    <span class="text-[11px] font-extrabold text-[#006072]">Modular</span>
+                                </div>
+                                <div class="divide-y divide-slate-100 text-xs">
+                                    <div class="p-3.5">
+                                        <span
+                                            class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">Auto-Link</span>
+                                        <p class="font-bold text-slate-800 m-0 mt-1">DNSH Khusus Enabling (IC &amp; PST)
+                                            Aktif</p>
+                                        <p class="text-slate-500 m-0 mt-0.5">Otomatis tertaut ke KBLI 62019 (IC) dan
+                                            71102 (PST).</p>
+                                    </div>
+                                    <div class="p-3.5">
+                                        <span
+                                            class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">Draf</span>
+                                        <p class="font-bold text-slate-800 m-0 mt-1">Pertanian, Kehutanan, dan Perikanan
+                                            (AFF)</p>
+                                        <p class="text-slate-500 m-0 mt-0.5">Terhubung dengan Master DNSH Umum + Khusus
+                                            AFF.</p>
+                                    </div>
+                                    <div class="p-3.5">
+                                        <span
+                                            class="px-2 py-0.5 rounded bg-teal-100 text-[#006072] font-bold text-[10px]">SDT
+                                            &amp; TSC</span>
+                                        <p class="font-bold text-slate-800 m-0 mt-1">Pewarisan Master RMT &amp; Aspek
+                                            Sosial</p>
+                                        <p class="text-slate-500 m-0 mt-0.5">Berlaku otomatis untuk seluruh evaluasi TSC
+                                            dan SDT.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative" id="accountMenuWrapper">
+                            <button id="accountMenuBtn" type="button" onclick="toggleAccountMenu()"
+                                aria-expanded="false" aria-controls="accountDropdown" aria-label="Akun dan pengaturan"
+                                class="inline-flex items-center gap-2.5 pl-2.5 pr-3 py-1.5 rounded-xl bg-[#006072] hover:bg-[#004856] text-white border border-[#004856] shadow-sm transition-colors cursor-pointer">
+                                <span id="headerUserAvatar"
+                                    class="w-7 h-7 rounded-lg bg-white/15 border border-white/25 text-[#F59E0B] text-xs font-extrabold flex items-center justify-center shrink-0">
+                                    DM
+                                </span>
+                                <div class="text-left hidden md:block leading-tight">
+                                    <div id="headerUserName"
+                                        class="text-xs font-bold text-white max-w-[180px] truncate">
+                                        Dina Maharani
+                                    </div>
+                                    <div id="headerUserRole"
+                                        class="text-[10px] font-medium text-teal-100 max-w-[180px] truncate">
+                                        Unit ESG • Validator
+                                    </div>
+                                </div>
+                                <svg id="accountChevronIcon"
+                                    class="w-4 h-4 text-teal-100 shrink-0 transition-transform duration-150" fill="none"
+                                    stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                                </svg>
+                            </button>
+
+                            <!-- Dropdown Info Akun Login & Logout -->
+                            <div id="accountDropdown"
+                                class="hidden absolute right-0 mt-2 w-[min(20rem,calc(100vw-2rem))] bg-white rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden">
+                                <div class="px-4 py-3.5 bg-slate-50 border-b border-slate-200 space-y-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span
+                                            class="px-2 py-0.5 rounded-md bg-teal-100 text-[#006072] text-[10px] font-extrabold uppercase">
+                                            Unit ESG • Kelola Kriteria
+                                        </span>
+                                        <span
+                                            class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Sesi Aktif
+                                        </span>
+                                    </div>
+                                    <p id="dropdownUserName" class="text-sm font-extrabold text-slate-900 pt-1">Dina
+                                        Maharani</p>
+                                    <p id="dropdownUserEmail" class="text-xs font-mono text-slate-600 truncate">
+                                        esg.tkbi@bank.co.id</p>
+                                    <p class="text-[11px] text-slate-500">NIP PIC: <span id="dropdownUserNip"
+                                            class="font-mono font-semibold text-slate-700">19880412</span></p>
+                                </div>
+
+                                <div class="p-2.5 space-y-2">
+                                    <div class="px-3 py-2 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-900">
+                                        <label for="ssoRoleSelect" class="block font-semibold">Pratinjau peran</label>
+                                        <select id="ssoRoleSelect" onchange="handleRoleSwitch()"
+                                class="w-full text-slate-800 bg-white text-xs font-extrabold focus:outline-none cursor-pointer pr-1 border-0">
+                                <option value="ESG" selected class="text-slate-900">ESG &bull; Validator</option>
+                                <option value="CRR" class="text-slate-900">CRR &bull; Financing Risk</option>
+                                <option value="CB1" class="text-slate-900">CB1 &bull; Unit Bisnis</option>
+                            </select>
+                                    </div>
+                                    <button type="button" onclick="handleLogout()"
+                                        class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold transition-colors cursor-pointer">
+                                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor"
+                                            stroke-width="2.2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                                        </svg>
+                                        <span>Keluar (Logout)</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </header>
+
+            <!-- =================================================================== -->
+            <!-- MAIN CONTENT AREA                                                   -->
+            <!-- =================================================================== -->
+            <main class="flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto space-y-4">
+
+                <!-- Read-Only Banner when non-ESG role is active -->
+                <div id="readOnlyRoleBanner"
+                    class="is-hidden px-4 py-3 rounded-2xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-950">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" y1="8" x2="12" y2="12" />
+                            <line x1="12" y1="16" x2="12.01" y2="16" />
+                        </svg>
+                        <span>
+                            <strong>Mode Baca Saja (Read-Only):</strong> Profil <span id="readOnlyRoleName"
+                                class="font-bold">CRR &bull; Financing Risk</span> hanya dapat melihat referensi
+                            kriteria. Perubahan data master hanya dapat dilakukan oleh <strong>ESG &bull;
+                                Validator</strong>.
+                        </span>
+                    </div>
+                    <button type="button" onclick="switchBackToEsg()"
+                        class="px-3 py-1.5 rounded-lg bg-[#006072] text-white font-bold border-0 cursor-pointer">
+                        Beralih ke ESG &bull; Validator
+                    </button>
+                </div>
+
+                <!-- ================================================================= -->
+                <!-- 2. FOUR MODULAR SUB-NAVIGATION TABS                               -->
+                <!-- ================================================================= -->
+                <nav class="module-tab-bar" aria-label="Modul Pengelolaan Kriteria">
+                    <!-- Tab 1: Kriteria Sektor & Produk -->
+                    <button type="button" id="tabBtn_TAB_SECTOR" onclick="switchModuleTab('TAB_SECTOR')"
+                        class="module-tab-btn tab-active">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                        <span>Kriteria Sektor &amp; Produk</span>
+                        <span id="badgeCountSector" class="module-tab-badge">8</span>
+                    </button>
+
+                    <!-- Tab 2: Master DNSH -->
+                    <button type="button" id="tabBtn_TAB_DNSH" onclick="switchModuleTab('TAB_DNSH')"
+                        class="module-tab-btn">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                        <span>Master DNSH</span>
+                        <span id="badgeCountDnsh" class="module-tab-badge">4</span>
+                    </button>
+
+                    <!-- Tab 3: Master RMT -->
+                    <button type="button" id="tabBtn_TAB_RMT" onclick="switchModuleTab('TAB_RMT')"
+                        class="module-tab-btn">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>Master RMT</span>
+                        <span id="badgeCountRmt" class="module-tab-badge">3</span>
+                    </button>
+
+                    <!-- Tab 4: Master Aspek Sosial -->
+                    <button type="button" id="tabBtn_TAB_SOCIAL" onclick="switchModuleTab('TAB_SOCIAL')"
+                        class="module-tab-btn">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <span>Master Aspek Sosial</span>
+                        <span id="badgeCountSocial" class="module-tab-badge">2</span>
+                    </button>
+                </nav>
+
+                <!-- ================================================================= -->
+                <!-- 3. TAB 1: KRITERIA SEKTOR & PRODUK (TSC / SDT / KONSUMTIF)        -->
+                <!-- ================================================================= -->
+                <div id="panel_TAB_SECTOR" class="space-y-4">
+
+                    <!-- SUB-VIEW 1A: LIST & TABLE VIEW -->
+                    <div id="sectorListSubView" class="space-y-4">
+
+                        <!-- Clickable KPI Filter Cards -->
+                        <section class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3">
+                            <button type="button" onclick="resetSectorFilters()"
+                                class="p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-[#006072] text-left shadow-2xs transition-all cursor-pointer">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Total
+                                    Kriteria</span>
+                                <div class="flex items-baseline justify-between mt-1">
+                                    <span id="kpiTotalCount"
+                                        class="font-display text-xl font-extrabold text-slate-900">8</span>
+                                    <span class="text-xs font-bold text-[#006072]">Sektor/Produk</span>
+                                </div>
+                                <span class="text-[10px] text-slate-400 mt-0.5 block">Klik tampilkan semua</span>
+                            </button>
+
+                            <button type="button" onclick="quickFilterSectorMethod('TSC')"
+                                class="p-3.5 rounded-2xl bg-teal-50/70 border border-teal-200 hover:border-[#006072] text-left shadow-2xs transition-all cursor-pointer">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-[#006072] block">Metode
+                                    TSC</span>
+                                <div class="flex items-baseline justify-between mt-1">
+                                    <span id="kpiTscCount"
+                                        class="font-display text-xl font-extrabold text-[#006072]">4</span>
+                                    <span class="text-[11px] font-bold text-teal-700">Technical</span>
+                                </div>
+                                <span class="text-[10px] text-teal-700/80 mt-0.5 block">Klik saring TSC</span>
+                            </button>
+
+                            <button type="button" onclick="quickFilterSectorMethod('SDT')"
+                                class="p-3.5 rounded-2xl bg-cyan-50/70 border border-cyan-200 hover:border-cyan-600 text-left shadow-2xs transition-all cursor-pointer">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-800 block">Metode
+                                    SDT</span>
+                                <div class="flex items-baseline justify-between mt-1">
+                                    <span id="kpiSdtCount"
+                                        class="font-display text-xl font-extrabold text-cyan-800">2</span>
+                                    <span class="text-[11px] font-bold text-cyan-700">Decision Tree</span>
+                                </div>
+                                <span class="text-[10px] text-cyan-700/80 mt-0.5 block">Klik saring SDT</span>
+                            </button>
+
+                            <button type="button" onclick="quickFilterSectorMethod('Konsumtif')"
+                                class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 hover:border-emerald-600 text-left shadow-2xs transition-all cursor-pointer">
+                                <span
+                                    class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block">Metode
+                                    Konsumtif</span>
+                                <div class="flex items-baseline justify-between mt-1">
+                                    <span id="kpiKonsumtifCount"
+                                        class="font-display text-xl font-extrabold text-emerald-700">2</span>
+                                    <span class="text-[11px] font-bold text-emerald-600">KPR &amp; EV</span>
+                                </div>
+                                <span class="text-[10px] text-emerald-700/80 mt-0.5 block">Klik saring Konsumtif</span>
+                            </button>
+
+                            <button type="button" onclick="quickFilterSectorStatus('Draf')"
+                                class="col-span-2 sm:col-span-1 p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 hover:border-amber-500 text-left shadow-2xs transition-all cursor-pointer">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 block">Status
+                                    Draf</span>
+                                <div class="flex items-baseline justify-between mt-1">
+                                    <span id="kpiDrafCount"
+                                        class="font-display text-xl font-extrabold text-amber-700">2</span>
+                                    <span
+                                        class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">Belum
+                                        Aktif</span>
+                                </div>
+                                <span class="text-[10px] text-amber-700/80 mt-0.5 block">Klik saring Draf</span>
+                            </button>
+                        </section>
+
+                        <!-- Master Sector/Product Table Card -->
+                        <section class="surface-card overflow-hidden">
+                            <!-- Filter & Action Toolbar -->
+                            <div class="p-4 sm:p-5 border-b border-slate-200 space-y-3">
+                                <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                                    <!-- Left Filters -->
+                                    <div class="flex flex-wrap items-center gap-2.5">
+                                        <div>
+                                            <label for="sectorRowsSelect" class="sr-only">Jumlah Baris</label>
+                                            <select id="sectorRowsSelect" onchange="handleSectorFilterChange()"
+                                                class="px-3 py-2 rounded-lg bg-[#0D9488] hover:bg-[#008080] text-white font-extrabold text-xs sm:text-sm border-0 cursor-pointer">
+                                                <option value="7" class="bg-white text-slate-900">7</option>
+                                                <option value="10" selected class="bg-white text-slate-900">10</option>
+                                                <option value="25" class="bg-white text-slate-900">25</option>
+                                                <option value="50" class="bg-white text-slate-900">50</option>
+                                            </select>
+                                        </div>
+
+                                        <div>
+                                            <label for="sectorMethodFilter" class="sr-only">Filter Metode</label>
+                                            <select id="sectorMethodFilter" onchange="handleSectorFilterChange()"
+                                                class="px-3.5 py-2 rounded-full bg-[#0D9488] hover:bg-[#008080] text-white font-bold text-xs sm:text-sm border-0 cursor-pointer">
+                                                <option value="ALL" class="bg-white text-slate-900">Metode: Semua
+                                                </option>
+                                                <option value="TSC" class="bg-white text-slate-900">TSC</option>
+                                                <option value="SDT" class="bg-white text-slate-900">SDT</option>
+                                                <option value="Konsumtif" class="bg-white text-slate-900">Konsumtif
+                                                </option>
+                                            </select>
+                                        </div>
+
+                                        <div>
+                                            <label for="sectorSortSelect" class="sr-only">Urutkan</label>
+                                            <select id="sectorSortSelect" onchange="handleSectorFilterChange()"
+                                                class="px-3.5 py-2 rounded-full bg-[#0D9488] hover:bg-[#008080] text-white font-bold text-xs sm:text-sm border-0 cursor-pointer">
+                                                <option value="NEWEST" class="bg-white text-slate-900">Urutkan: Terbaru
+                                                </option>
+                                                <option value="SECTOR_ASC" class="bg-white text-slate-900">Urutkan:
+                                                    Sektor A-Z</option>
+                                            </select>
+                                        </div>
+
+                                        <div>
+                                            <label for="sectorStatusFilter" class="sr-only">Filter Status</label>
+                                            <select id="sectorStatusFilter" onchange="handleSectorFilterChange()"
+                                                class="px-3.5 py-2 rounded-full bg-[#0D9488] hover:bg-[#008080] text-white font-bold text-xs sm:text-sm border-0 cursor-pointer">
+                                                <option value="ALL" class="bg-white text-slate-900">Status: Semua
+                                                </option>
+                                                <option value="Aktif" class="bg-white text-slate-900">Aktif</option>
+                                                <option value="Draf" class="bg-white text-slate-900">Draf</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Search + Primary Add CTA -->
+                                    <div class="flex flex-wrap items-center gap-2.5">
+                                        <div class="relative flex-1 sm:w-64">
+                                            <input id="sectorSearchInput" oninput="handleSectorFilterChange()"
+                                                type="text" placeholder="Cari Sektor, KBLI, atau EO..."
+                                                class="w-full pl-3.5 pr-8 py-2 rounded-full border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#006072] text-xs sm:text-sm text-slate-900 focus:outline-none" />
+                                            <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <circle cx="11" cy="11" r="8" />
+                                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                                            </svg>
+                                        </div>
+
+                                        <button type="button" id="btnAddSectorCriteria" onclick="openSectorForm('ADD')"
+                                            class="btn-teal-primary px-4 py-2 text-xs sm:text-sm shadow-2xs whitespace-nowrap">
+                                            + Tambah Kriteria Sektor/Produk
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Active Filter Banner -->
+                                <div id="sectorFilterBanner"
+                                    class="is-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-teal-50 border border-teal-200 text-xs">
+                                    <span id="sectorFilterBannerText" class="font-semibold text-[#006072]">Filter
+                                        aktif</span>
+                                    <button type="button" onclick="resetSectorFilters()"
+                                        class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-[#006072] font-bold border border-teal-200 cursor-pointer">
+                                        Reset Filter &#10005;
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Data Table -->
+                            <div class="overflow-x-auto w-full">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr
+                                            class="bg-slate-100 border-b border-slate-300 text-xs font-extrabold uppercase tracking-wider text-slate-800">
+                                            <th class="py-3.5 px-3 text-center w-14">NO</th>
+                                            <th class="py-3.5 px-4">Sektor / Produk</th>
+                                            <th class="py-3.5 px-3 text-center w-32">Kode KBLI</th>
+                                            <th class="py-3.5 px-3 text-center w-28">Metode</th>
+                                            <th class="py-3.5 px-4">EO Utama</th>
+                                            <th class="py-3.5 px-4">Aturan Terhubung (Auto-Link)</th>
+                                            <th class="py-3.5 px-3 text-center w-24">Status</th>
+                                            <th class="py-3.5 px-3 text-center w-32">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="sectorTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm">
+                                        <!-- Rendered dynamically via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Table Footer -->
+                            <div
+                                class="px-4 sm:px-5 py-4 bg-slate-50/80 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                                <p id="sectorShowingText" class="text-xs sm:text-sm font-medium text-slate-600 m-0">
+                                    Menampilkan <strong>1</strong> sampai <strong>8</strong> dari <strong>8</strong>
+                                    entri
+                                </p>
+                                <div id="sectorPagination" class="flex items-center gap-1.5"></div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- SUB-VIEW 1B: ADD / EDIT SECTOR & PRODUCT FORM (CLEAN & MODULAR) -->
+                    <div id="sectorFormSubView" class="is-hidden space-y-4">
+                        <section class="surface-card p-5 sm:p-6 space-y-5">
+
+                            <!-- Top Row: Metode Analisis Toggle Pills -->
+                            <div class="space-y-2.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <label class="text-sm sm:text-base font-bold text-slate-900">Metode Analisis</label>
+                                    <span id="sectorFormModeBadge"
+                                        class="px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#006072] text-xs font-extrabold">
+                                        Mode: Tambah Kriteria Baru
+                                    </span>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <button type="button" id="formMethodBtn_TSC" onclick="selectFormMethod('TSC')"
+                                        class="px-5 py-2.5 rounded-full bg-[#006072] text-white text-xs sm:text-sm font-bold border-0 cursor-pointer shadow-2xs transition-all">
+                                        TSC (Technical Screening Criteria)
+                                    </button>
+                                    <button type="button" id="formMethodBtn_SDT" onclick="selectFormMethod('SDT')"
+                                        class="px-5 py-2.5 rounded-full bg-[#0D9488] hover:bg-[#008080] text-white text-xs sm:text-sm font-bold border-0 cursor-pointer shadow-2xs transition-all">
+                                        SDT (Sector-Agnostic Decision Tree)
+                                    </button>
+                                    <button type="button" id="formMethodBtn_Konsumtif"
+                                        onclick="selectFormMethod('Konsumtif')"
+                                        class="px-5 py-2.5 rounded-full bg-[#0D9488] hover:bg-[#008080] text-white text-xs sm:text-sm font-bold border-0 cursor-pointer shadow-2xs transition-all">
+                                        Konsumtif
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Inner Rounded Form Box -->
+                            <div class="p-4 sm:p-6 rounded-2xl border border-slate-300 bg-white space-y-5">
+
+                                <!-- Row 1: Sektor & Kode KBLI / Produk -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
+                                    <div>
+                                        <label for="formSektorSelect"
+                                            class="block text-sm font-bold text-slate-900 mb-1.5">Sektor /
+                                            Produk</label>
+                                        <select id="formSektorSelect" onchange="handleFormSectorChange()"
+                                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#006072] cursor-pointer">
+                                            <option value="Energi dan Ketenagalistrikan">Energi dan Ketenagalistrikan
+                                            </option>
+                                            <option value="Pertanian, Kehutanan, dan Perikanan (AFF)">Pertanian,
+                                                Kehutanan, dan Perikanan (AFF)</option>
+                                            <option value="Information and Communication (IC)">Information and
+                                                Communication (IC)</option>
+                                            <option value="Professional, Scientific, and Technical (PST)">Professional,
+                                                Scientific, and Technical (PST)</option>
+                                            <option value="Konstruksi dan Real Estate">Konstruksi dan Real Estate
+                                            </option>
+                                            <option value="Manufaktur">Manufaktur</option>
+                                            <option value="Perumahan Berkelanjutan (KPR Hijau)">Perumahan Berkelanjutan
+                                                (KPR Hijau)</option>
+                                            <option value="Kendaraan Listrik (KKB EV)">Kendaraan Listrik (KKB EV)
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label for="formKbliInput"
+                                            class="block text-sm font-bold text-slate-900 mb-1.5">Kode KBLI / Kode
+                                            Produk</label>
+                                        <input id="formKbliInput" type="text" value="35101"
+                                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-sm font-mono font-bold text-slate-900 focus:bg-white focus:outline-none focus:border-[#006072]"
+                                            placeholder="Contoh: 35101 atau KONSUMTIF-01" />
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Environmental Objective (EO) Radio Pills -->
+                                <div id="formEoSection" class="space-y-2">
+                                    <label class="block text-sm font-bold text-slate-900">Environmental Objective (EO)
+                                        Utama</label>
+                                    <div id="formEoPillsContainer" class="flex flex-wrap items-center gap-4 sm:gap-6">
+                                        <!-- Rendered dynamically -->
+                                    </div>
+                                </div>
+
+                                <!-- Row 3: Teal-Bordered Core Criteria Builder -->
+                                <div class="criteria-teal-frame">
+                                    <div id="formCriteriaBuilderBody" class="criteria-scroll-body space-y-2.5">
+                                        <!-- Rendered dynamically for TSC, SDT, or Konsumtif -->
+                                    </div>
+                                    <div id="formCriteriaBuilderFooter"
+                                        class="px-5 py-3 border-t border-teal-100 bg-slate-50/70 flex flex-wrap items-center gap-6 text-xs sm:text-sm font-bold text-slate-900">
+                                        <!-- Action buttons to add criteria -->
+                                    </div>
+                                </div>
+
+                                <div id="formTransitionBuilder" class="criteria-teal-frame" hidden>
+                                    <div id="formTransitionBody" class="criteria-scroll-body space-y-2.5"></div>
+                                    <div id="formTransitionFooter" class="px-5 py-3 border-t border-teal-100 bg-slate-50/70 flex flex-wrap items-center gap-6 text-xs sm:text-sm font-bold text-slate-900"></div>
+                                </div>
+
+                                <!-- Row 4: SMART AUTO-LINK COMPLIANCE PREVIEW BOX -->
+                                <div id="smartAutoLinkBox" class="p-4 sm:p-5 rounded-2xl border-2 transition-all">
+                                    <!-- Dynamically updated whenever Metode or Sektor changes -->
+                                </div>
+
+                            </div>
+
+                            <!-- Bottom Form Action Buttons -->
+                            <div class="flex flex-wrap items-center justify-end gap-3 pt-1">
+                                <button type="button" onclick="closeSectorForm()"
+                                    class="px-7 py-2.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold border-0 cursor-pointer transition-colors">
+                                    Kembali
+                                </button>
+                                <button type="button" onclick="saveSectorForm('Draf')"
+                                    class="btn-teal-mid px-7 py-2.5 text-xs sm:text-sm shadow-2xs">
+                                    Simpan Draf
+                                </button>
+                                <button type="button" onclick="saveSectorForm('Aktif')"
+                                    class="btn-teal-primary px-8 py-2.5 text-xs sm:text-sm shadow-2xs">
+                                    Simpan &amp; Aktifkan
+                                </button>
+                            </div>
+
+                        </section>
+                    </div>
+
+                </div>
+
+                <!-- ================================================================= -->
+                <!-- 4. TAB 2: MASTER DNSH (CENTRALIZED BY SECTOR SCOPE & EO)          -->
+                <!-- ================================================================= -->
+                <div id="panel_TAB_DNSH" class="is-hidden space-y-4">
+
+                    <!-- Info & Toolbar Card -->
+                    <section class="surface-card p-5 space-y-4">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                            <div>
+                                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 m-0">Master Aturan DNSH
+                                    (Do No Significant Harm)</h2>
+                                <p class="text-xs sm:text-sm text-slate-600 m-0 mt-1">
+                                    Dikelola terpusat berdasarkan <strong>Cakupan Sektor</strong>. Aturan <span
+                                        class="font-bold text-[#006072]">Umum</span> otomatis berlaku untuk seluruh
+                                    sektor TSC &amp; SDT, sedangkan aturan <span
+                                        class="font-bold text-indigo-700">Enabling (IC &amp; PST)</span> dan <span
+                                        class="font-bold text-emerald-700">AFF</span> ditambahkan otomatis pada sektor
+                                    terkait.
+                                </p>
+                            </div>
+                            <button type="button" onclick="openCentralRuleModal('ADD_DNSH_TOPIC')"
+                                class="btn-teal-primary px-4 py-2.5 text-xs sm:text-sm whitespace-nowrap self-start lg:self-auto">
+                                + Tambah Aturan DNSH
+                            </button>
+                        </div>
+
+                        <!-- Scope Filter Pills -->
+                        <div class="space-y-2 pt-2 border-t border-slate-200">
+                            <span
+                                class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 block">Filter
+                                Cakupan Sektor:</span>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" id="dnshScopeBtn_ALL" onclick="setDnshScopeFilter('ALL')"
+                                    class="px-3.5 py-1.5 rounded-full bg-[#006072] text-white text-xs font-bold border-0 cursor-pointer">
+                                    Semua Cakupan
+                                </button>
+                                <button type="button" id="dnshScopeBtn_UMUM" onclick="setDnshScopeFilter('UMUM')"
+                                    class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-300 cursor-pointer">
+                                    Umum (Semua Sektor TSC &amp; SDT)
+                                </button>
+                                <button type="button" id="dnshScopeBtn_ENABLING"
+                                    onclick="setDnshScopeFilter('ENABLING')"
+                                    class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-300 cursor-pointer">
+                                    Khusus Enabling (Sektor IC &amp; PST)
+                                </button>
+                                <button type="button" id="dnshScopeBtn_AFF" onclick="setDnshScopeFilter('AFF')"
+                                    class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-300 cursor-pointer">
+                                    Khusus AFF (Agriculture, Forestry &amp; Fishing)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- EO Filter Pills -->
+                        <div class="space-y-2">
+                            <span
+                                class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 block">Filter
+                                Environmental Objective (EO):</span>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" id="dnshEoBtn_ALL" onclick="setDnshEoFilter('ALL')"
+                                    class="px-3 py-1 rounded-full bg-[#0D9488] text-white text-xs font-bold border-0 cursor-pointer">
+                                    Semua EO
+                                </button>
+                                <button type="button" id="dnshEoBtn_EO1" onclick="setDnshEoFilter('EO1')"
+                                    class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-300 cursor-pointer">
+                                    EO 1 - Mitigasi Iklim
+                                </button>
+                                <button type="button" id="dnshEoBtn_EO3" onclick="setDnshEoFilter('EO3')"
+                                    class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-300 cursor-pointer">
+                                    EO 3 - Perlindungan Ekosistem &amp; Polusi
+                                </button>
+                                <button type="button" id="dnshEoBtn_EO4" onclick="setDnshEoFilter('EO4')"
+                                    class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-300 cursor-pointer">
+                                    EO 4 - Ekonomi Sirkular
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- DNSH Structured Cards Container -->
+                    <div id="dnshCardsContainer" class="space-y-4">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+
+                </div>
+
+                <!-- ================================================================= -->
+                <!-- 5. TAB 3: MASTER RMT (CENTRALIZED REMEDIAL MEASURES)              -->
+                <!-- ================================================================= -->
+                <div id="panel_TAB_RMT" class="is-hidden space-y-4">
+
+                    <!-- Inheritance Notice Banner -->
+                    <div
+                        class="p-4 rounded-2xl bg-teal-50 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div
+                                class="w-9 h-9 rounded-xl bg-[#006072] text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-[#006072] m-0">Pewarisan Otomatis Master RMT
+                                    (Remedial Measures to Transition)</h3>
+                                <p class="text-xs text-slate-700 m-0 mt-1 leading-relaxed">
+                                    Seluruh kategori <strong>RMT 2a, RMT 2b, dan RMT 2c</strong> di bawah ini otomatis
+                                    diwariskan dan digunakan pada seluruh penilaian sektor dengan metode
+                                    <strong>TSC</strong> dan <strong>SDT</strong> (tidak berlaku untuk pembiayaan
+                                    Konsumtif).
+                                </p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openCentralRuleModal('ADD_RMT_TOPIC')"
+                            class="btn-teal-primary px-4 py-2 text-xs sm:text-sm whitespace-nowrap shrink-0">
+                            + Tambah Kategori RMT
+                        </button>
+                    </div>
+
+                    <!-- RMT Cards Container -->
+                    <div id="rmtCardsContainer" class="space-y-4">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+
+                </div>
+
+                <!-- ================================================================= -->
+                <!-- 6. TAB 4: MASTER ASPEK SOSIAL (CENTRALIZED MINIMUM SAFEGUARDS)    -->
+                <!-- ================================================================= -->
+                <div id="panel_TAB_SOCIAL" class="is-hidden space-y-4">
+
+                    <!-- Inheritance Notice Banner -->
+                    <div
+                        class="p-4 rounded-2xl bg-teal-50 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div
+                                class="w-9 h-9 rounded-xl bg-[#006072] text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-[#006072] m-0">Pewarisan Otomatis Master Aspek
+                                    Sosial (Minimum Social Safeguards)</h3>
+                                <p class="text-xs text-slate-700 m-0 mt-1 leading-relaxed">
+                                    Kriteria perlindungan HAM dan ketenagakerjaan/K3 ini otomatis berlaku pada seluruh
+                                    penilaian sektor dengan metode <strong>TSC</strong> maupun <strong>SDT</strong>
+                                    tanpa perlu diinput ulang di masing-masing sektor.
+                                </p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openCentralRuleModal('ADD_SOCIAL_TOPIC')"
+                            class="btn-teal-primary px-4 py-2 text-xs sm:text-sm whitespace-nowrap shrink-0">
+                            + Tambah Topik Aspek Sosial
+                        </button>
+                    </div>
+
+                    <!-- Social Aspect Cards Container -->
+                    <div id="socialCardsContainer" class="space-y-4">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- MODAL 1: VIEW COMPLETE SECTOR DETAIL + AUTO-LINKED CENTRAL RULES        -->
+    <!-- ======================================================================= -->
+    <div id="viewDetailModal" class="is-hidden modal-backdrop">
+        <div
+            class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-[#006072] text-white flex items-center justify-between">
+                <div>
+                    <h3 id="viewModalTitle" class="text-base sm:text-lg font-bold m-0">Detail Kriteria Sektor &amp;
+                        Aturan Terhubung</h3>
+                    <p id="viewModalSubtitle" class="text-xs text-teal-100 m-0 mt-0.5">Pratinjau gabungan parameter inti
+                        dan kepatuhan terpusat</p>
+                </div>
+                <button type="button" onclick="closeModal('viewDetailModal')"
+                    class="text-white/80 hover:text-white bg-transparent border-0 cursor-pointer text-2xl leading-none">&times;</button>
+            </div>
+            <div id="viewModalBody" class="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm"></div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-between items-center">
+                <button type="button" id="viewModalEditBtn" class="btn-teal-mid px-4 py-2 text-xs">
+                    Edit Kriteria Sektor Ini
+                </button>
+                <button type="button" onclick="closeModal('viewDetailModal')"
+                    class="btn-teal-primary px-5 py-2 text-xs">
+                    Tutup Pratinjau
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- MODAL 2: ADD / EDIT CRITERION ITEM OR CENTRAL TOPIC MODAL               -->
+    <!-- ======================================================================= -->
+    <div id="ruleEditorModal" class="is-hidden modal-backdrop">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-[#006072] text-white flex items-center justify-between">
+                <h3 id="ruleEditorTitle" class="text-base font-bold m-0">Tambah / Edit Parameter</h3>
+                <button type="button" onclick="closeModal('ruleEditorModal')"
+                    class="text-white/80 hover:text-white bg-transparent border-0 cursor-pointer text-2xl leading-none">&times;</button>
+            </div>
+
+            <div class="p-6 space-y-4 text-xs sm:text-sm">
+                <!-- DNSH Scope Selector (when adding DNSH Topic) -->
+                <div id="editorDnshScopeWrap" class="is-hidden">
+                    <label for="editorDnshScopeSelect" class="block text-xs font-bold text-slate-800 mb-1.5">Cakupan
+                        Sektor DNSH:</label>
+                    <select id="editorDnshScopeSelect"
+                        class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:border-[#006072] focus:outline-none">
+                        <option value="UMUM">Umum (Berlaku untuk Semua Sektor TSC &amp; SDT)</option>
+                        <option value="ENABLING">Khusus Enabling (Sektor IC &amp; PST)</option>
+                        <option value="AFF">Khusus AFF (Agriculture, Forestry &amp; Fishing)</option>
+                    </select>
+                </div>
+
+                <!-- DNSH EO Tag Selector (when adding DNSH Topic) -->
+                <div id="editorDnshEoWrap" class="is-hidden">
+                    <label for="editorDnshEoSelect" class="block text-xs font-bold text-slate-800 mb-1.5">Kelompok
+                        Environmental Objective (EO):</label>
+                    <select id="editorDnshEoSelect"
+                        class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:border-[#006072] focus:outline-none">
+                        <option value="EO1">EO 1 - Mitigasi Iklim</option>
+                        <option value="EO3">EO 3 - Perlindungan Ekosistem &amp; Polusi</option>
+                        <option value="EO4">EO 4 - Ekonomi Sirkular</option>
+                    </select>
+                </div>
+
+                <!-- DNSH Sub-Pill Input -->
+                <div id="editorDnshSubPillWrap" class="is-hidden">
+                    <label for="editorDnshSubPillInput" class="block text-xs font-bold text-slate-800 mb-1.5">Sub-Label
+                        Persyaratan (Pill Hijau):</label>
+                    <input id="editorDnshSubPillInput" type="text"
+                        class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-[#006072] focus:outline-none"
+                        placeholder="Contoh: Aktivitas yang dilakukan" />
+                </div>
+
+                <!-- Logical Operator Selector (TSC / Konsumtif) -->
+                <div id="editorOperatorWrap" class="is-hidden">
+                    <label for="editorOperatorSelect" class="block text-xs font-bold text-slate-800 mb-1.5">Operator
+                        Logika Penghubung ke Kriteria Berikutnya:</label>
+                    <select id="editorOperatorSelect"
+                        class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:border-[#006072] focus:outline-none">
+                        <option value="DAN">DAN (Wajib terpenuhi bersamaan)</option>
+                        <option value="ATAU">ATAU (Salah satu dapat terpenuhi)</option>
+                    </select>
+                </div>
+
+                <!-- SDT Branch Note Input -->
+                <div id="editorSdtNoteWrap" class="is-hidden">
+                    <label for="editorSdtNoteInput" class="block text-xs font-bold text-slate-800 mb-1.5">Logika Cabang
+                        Decision Tree (Ya / Tidak):</label>
+                    <input id="editorSdtNoteInput" type="text"
+                        class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-[#006072] focus:outline-none"
+                        placeholder="Contoh: Jika Ya -> Lanjut Node Berikutnya | Jika Tidak -> Tidak Memenuhi" />
+                </div>
+
+                <!-- Main Textarea -->
+                <div>
+                    <label id="editorMainLabel" for="editorMainTextarea"
+                        class="block text-xs font-bold text-slate-800 mb-1.5">Bunyi Kriteria / Judul Topik:</label>
+                    <textarea id="editorMainTextarea" rows="4"
+                        class="w-full p-3 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-[#006072] focus:outline-none"
+                        placeholder="Tuliskan deskripsi kriteria atau pertanyaan secara jelas..."></textarea>
+                </div>
+            </div>
+
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2.5">
+                <button type="button" onclick="closeModal('ruleEditorModal')"
+                    class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold cursor-pointer">Batal</button>
+                <button type="button" onclick="submitRuleEditor()"
+                    class="btn-teal-primary px-5 py-2 text-xs">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- MODAL 3: DELETE CONFIRMATION MODAL                                      -->
+    <!-- ======================================================================= -->
+    <div id="deleteConfirmModal" class="is-hidden modal-backdrop">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-rose-600 text-white flex items-center justify-between">
+                <h3 class="text-base font-bold m-0">Konfirmasi Penghapusan</h3>
+                <button type="button" onclick="closeModal('deleteConfirmModal')"
+                    class="text-white/80 hover:text-white bg-transparent border-0 cursor-pointer text-2xl leading-none">&times;</button>
+            </div>
+            <div class="p-6 space-y-2 text-xs sm:text-sm text-slate-700">
+                <p class="m-0 font-semibold text-slate-900">Apakah Anda yakin ingin menghapus data berikut?</p>
+                <p id="deleteTargetLabel"
+                    class="p-3 rounded-xl bg-rose-50 border border-rose-200 font-bold text-rose-900 m-0"></p>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2.5">
+                <button type="button" onclick="closeModal('deleteConfirmModal')"
+                    class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold cursor-pointer">Batal</button>
+                <button type="button" onclick="executeDelete()"
+                    class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold border-0 cursor-pointer">Ya,
+                    Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- MODAL 4: PANDUAN TKBI (EXPLAINING MODULAR ARCHITECTURE & SCOPES)        -->
+    <!-- ======================================================================= -->
+    <div id="guideModal" class="is-hidden modal-backdrop">
+        <div
+            class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-[#006072] text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold m-0">Panduan Arsitektur Modular Kriteria TKBI</h3>
+                    <p class="text-xs text-teal-100 m-0 mt-0.5">Pemetaan Metode Analisis &amp; Cakupan Kepatuhan DNSH,
+                        RMT, Sosial</p>
+                </div>
+                <button type="button" onclick="closeModal('guideModal')"
+                    class="text-white/80 hover:text-white bg-transparent border-0 cursor-pointer text-2xl leading-none">&times;</button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 space-y-1.5">
+                        <span
+                            class="inline-block px-2.5 py-0.5 rounded-full bg-[#006072] text-white font-bold text-xs">Metode
+                            TSC</span>
+                        <p class="m-0 leading-relaxed text-xs">
+                            Mengevaluasi ambang batas teknis per KBLI + <strong>DNSH Umum</strong> (+ <strong>DNSH
+                                Khusus Enabling IC &amp; PST</strong> atau <strong>Khusus AFF</strong> jika relevan) +
+                            <strong>Master RMT</strong> + <strong>Master Aspek Sosial</strong>.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-cyan-50 border border-cyan-200 space-y-1.5">
+                        <span
+                            class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-700 text-white font-bold text-xs">Metode
+                            SDT</span>
+                        <p class="m-0 leading-relaxed text-xs">
+                            Mengevaluasi pertanyaan <em>Sector-Agnostic Decision Tree</em> + <strong>DNSH Umum</strong>
+                            + <strong>Master RMT</strong> + <strong>Master Aspek Sosial</strong> secara otomatis.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1.5">
+                        <span
+                            class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-bold text-xs">Metode
+                            Konsumtif</span>
+                        <p class="m-0 leading-relaxed text-xs">
+                            Khusus produk ritel (KPR Hijau, Kendaraan Listrik). Hanya mengevaluasi <strong>Kriteria TSC
+                                pada EO Utama</strong> tanpa penilaian DNSH, RMT, maupun Aspek Sosial.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800 m-0">Cakupan Master DNSH
+                        Terpusat</h4>
+                    <ul class="m-0 pl-4 space-y-1 text-xs">
+                        <li><strong>Umum:</strong> Berlaku untuk semua sektor yang menggunakan metode TSC maupun SDT.
+                        </li>
+                        <li><strong>Khusus Enabling (IC &amp; PST):</strong> Berlaku tambahan untuk sektor
+                            <em>Information and Communication</em> serta <em>Professional, Scientific, and Technical
+                                Activities</em>.</li>
+                        <li><strong>Khusus AFF:</strong> Berlaku tambahan untuk sektor <em>Agriculture, Forestry &amp;
+                                Fishing</em>.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button type="button" onclick="closeModal('guideModal')"
+                    class="btn-teal-primary px-5 py-2 text-xs">Mengerti</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- TOP-RIGHT TOAST CONTAINER                                               -->
+    <!-- ======================================================================= -->
+    <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none">
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- JAVASCRIPT: COMPLETE DATA MODEL, SMART AUTO-LINKING & CRUD LOGIC        -->
+    <!-- ======================================================================= -->
+    <script src="../assets/halamanESG-kelolaKriteria-2.js"></script>
+<script src="../assets/criteria-bridge.js"></script>
+<script src="../assets/session-profile.js"></script>
+</body>
+
+</html>

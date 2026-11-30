@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TKBI Assessment Tools — Portal Intranet &amp; Login</title>
+
+    <!-- Tailwind CSS CDN (dengan fallback CSS mandiri lengkap untuk mode offline VS Code) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="assets/index-1.js"></script>
+
+    <!-- Self-Contained CSS Design System (Berjalan 100% Offline maupun Online) -->
+    <link rel="stylesheet" href="assets/index-1.css">
+</head>
+
+<body>
+
+    <!-- ======================================================================= -->
+    <!-- TAMPILAN 1: HALAMAN AWAL (PORTAL LANDING PAGE)                          -->
+    <!-- ======================================================================= -->
+    <div id="landingView" class="landing-wrapper">
+
+        <!-- Right-Side Sustainable Banking Skyline & Organic Curved Mask SVG -->
+        <div class="landing-skyline-art" aria-hidden="true">
+            <svg viewBox="0 0 900 760" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
+                <defs>
+                    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#D8F1FA" />
+                        <stop offset="55%" stop-color="#9BD7F3" />
+                        <stop offset="100%" stop-color="#6BBCE8" />
+                    </linearGradient>
+                    <linearGradient id="towerGlassA" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F8FAFC" />
+                        <stop offset="50%" stop-color="#CBD5E1" />
+                        <stop offset="100%" stop-color="#94A3B8" />
+                    </linearGradient>
+                    <linearGradient id="towerGlassB" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#38BDF8" />
+                        <stop offset="55%" stop-color="#0284C7" />
+                        <stop offset="100%" stop-color="#006072" />
+                    </linearGradient>
+                    <linearGradient id="towerTeal" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#0D9488" />
+                        <stop offset="100%" stop-color="#004856" />
+                    </linearGradient>
+                    <linearGradient id="whiteArcFade" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+                        <stop offset="72%" stop-color="#FFFFFF" stop-opacity="0.94" />
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                    </linearGradient>
+                </defs>
+
+                <!-- Sky Backdrop -->
+                <rect x="140" y="0" width="760" height="760" fill="url(#skyGrad)" />
+
+                <!-- Sunlit Warm Glow -->
+                <circle cx="620" cy="210" r="190" fill="#FEF9C3" opacity="0.45" />
+
+                <!-- Background City Silhouettes -->
+                <rect x="230" y="450" width="68" height="230" rx="4" fill="#B6DCE8" />
+                <rect x="315" y="405" width="84" height="275" rx="4" fill="url(#towerTeal)" opacity="0.82" />
+                <rect x="780" y="430" width="95" height="250" rx="4" fill="#0E7490" opacity="0.75" />
+
+                <!-- Main Twin Green-Finance Towers -->
+                <g>
+                    <polygon points="435,280 515,255 515,675 435,675" fill="url(#towerGlassA)" />
+                    <polygon points="515,255 585,285 585,675 515,675" fill="#94A3B8" />
+                    <polygon points="445,282 475,272 475,365 445,355" fill="#F59E0B" opacity="0.88" />
+                    <polygon points="545,274 575,287 575,365 545,355" fill="#F59E0B" opacity="0.82" />
+                    <line x1="462" y1="274" x2="462" y2="675" stroke="#E2E8F0" stroke-width="1.5" />
+                    <line x1="488" y1="265" x2="488" y2="675" stroke="#E2E8F0" stroke-width="1.5" />
+                    <line x1="540" y1="268" x2="540" y2="675" stroke="#CBD5E1" stroke-width="1.5" />
+                    <line x1="562" y1="277" x2="562" y2="675" stroke="#CBD5E1" stroke-width="1.5" />
+                </g>
+
+                <g>
+                    <polygon points="620,295 705,278 705,675 620,675" fill="url(#towerGlassB)" />
+                    <polygon points="705,278 765,302 765,675 705,675" fill="#0369A1" />
+                    <g stroke="#BAE6FD" stroke-width="1" opacity="0.55">
+                        <line x1="620" y1="330" x2="705" y2="318" />
+                        <line x1="620" y1="365" x2="705" y2="355" />
+                        <line x1="620" y1="400" x2="705" y2="392" />
+                        <line x1="620" y1="435" x2="705" y2="429" />
+                        <line x1="620" y1="470" x2="705" y2="466" />
+                        <line x1="620" y1="505" x2="705" y2="503" />
+                        <line x1="620" y1="540" x2="705" y2="540" />
+                        <line x1="620" y1="575" x2="705" y2="577" />
+                    </g>
+                </g>
+
+                <!-- Green Eco-Podium & Trees at Base -->
+                <rect x="200" y="655" width="700" height="28" fill="#15803D" />
+                <g fill="#16A34A">
+                    <circle cx="330" cy="652" r="18" />
+                    <circle cx="362" cy="655" r="15" />
+                    <circle cx="415" cy="650" r="20" />
+                    <circle cx="600" cy="653" r="17" />
+                    <circle cx="775" cy="650" r="19" />
+                    <circle cx="815" cy="654" r="16" />
+                </g>
+                <rect x="200" y="683" width="700" height="77" fill="#F1F5F9" />
+                <polygon points="565,683 615,683 645,760 535,760" fill="#BAE6FD" opacity="0.7" />
+
+                <!-- Sweeping White Curved Architectural Overlay -->
+                <path d="M 0,0 L 420,0 C 495,210 435,440 215,575 C 125,630 55,660 0,680 Z" fill="url(#whiteArcFade)" />
+                <path d="M 415,0 L 900,0 L 900,155 C 745,175 565,135 415,0 Z" fill="#FFFFFF" opacity="0.96" />
+            </svg>
+        </div>
+
+        <!-- Bottom Organic Teal & Warm Amber Waves -->
+        <div class="landing-bottom-waves" aria-hidden="true">
+            <svg viewBox="0 0 1440 160" preserveAspectRatio="none" class="w-full h-full">
+                <path d="M0,45 C360,15 680,35 960,160 L0,160 Z" fill="#5EEAD4" opacity="0.28" />
+                <path d="M0,85 C420,55 760,75 1060,160 L0,160 Z" fill="#F59E0B" opacity="0.24" />
+                <path d="M0,122 C480,105 960,115 1440,132 L1440,160 L0,160 Z" fill="#006072" opacity="0.16" />
+            </svg>
+        </div>
+
+        <!-- Foreground Content Layer -->
+        <div class="landing-content-layer max-w-[1380px] w-full mx-auto px-6 sm:px-12 py-7 sm:py-9">
+
+            <!-- Top Bar: Official TKBI Logo (Left) & Intranet Status Pill (Right) -->
+            <header class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5 select-none">
+                    <svg class="w-14 h-14 sm:w-16 sm:h-16 shrink-0" viewBox="0 0 88 88" fill="none"
+                        xmlns="http://www.w3.org/2000/svg" aria-label="Logo TKBI">
+                        <path
+                            d="M44 10C62.7777 10 78 25.2223 78 44C78 62.7777 62.7777 78 44 78C33.42 78 23.97 73.17 17.75 65.6"
+                            stroke="#0F3D46" stroke-width="6.5" stroke-linecap="round" />
+                        <path d="M13.5 57.5C11.25 53.45 10 48.87 10 44C10 25.2223 25.2223 10 44 10" stroke="#0F3D46"
+                            stroke-width="6.5" stroke-linecap="round" />
+                        <polygon points="12,68 23,60 22,73" fill="#0F3D46" />
+                        <path d="M23 52C21 37 29 24 44 21C45 36 37 49 23 52Z" fill="#1E7E34" />
+                        <path d="M24 51C30 41 36 33 43 22" stroke="#A7F3D0" stroke-width="1.8" stroke-linecap="round" />
+                        <rect x="35" y="49" width="7.5" height="16" rx="1.5" fill="#FBBF24" />
+                        <rect x="46" y="40" width="7.5" height="25" rx="1.5" fill="#F59E0B" />
+                        <rect x="57" y="30" width="7.5" height="35" rx="1.5" fill="#D97706" />
+                    </svg>
+
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-black tracking-tight text-[#0F3D46] leading-none">TKBI
+                        </div>
+                        <div class="text-[11px] sm:text-xs font-bold text-[#0F3D46] leading-tight mt-1">
+                            Taksonomi Keuangan<br />
+                            Berkelanjutan<br />
+                            Indonesia
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Intranet Active Status Pill -->
+                <div
+                    class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 border border-slate-200 shadow-2xs text-xs font-semibold text-slate-700">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Jaringan Intranet Internal &bull; Sync EOD Aktif</span>
+                </div>
+            </header>
+
+            <!-- Center Hero Section -->
+            <main class="my-auto py-8 sm:py-10 max-w-4xl space-y-6">
+                <div
+                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F3F5] border border-[#006072]/25 text-[#006072] text-xs font-extrabold tracking-wide uppercase">
+                    <span>Portal Penilaian &amp; Validasi Pembiayaan Berkelanjutan</span>
+                </div>
+
+                <div class="space-y-3">
+                    <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-[1.12] m-0">
+                        TKBI ASSESSMENT <span class="text-[#006072]">TOOLS</span>
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed m-0 max-w-2xl">
+                        Sistem terintegrasi untuk asesmen, verifikasi lini kedua, validasi klasifikasi kegiatan
+                        usaha (<strong>3-Hijau</strong>, <strong>2-Transisi</strong>, dan <strong>1-Tidak
+                            Memenuhi</strong>), serta manajemen tata kelola akses pengguna intranet sesuai kerangka
+                        Taksonomi Keuangan Berkelanjutan Indonesia.
+                    </p>
+                </div>
+
+                <!-- Primary LOGIN CTA Button -->
+                <div class="pt-1 flex flex-wrap items-center gap-4">
+                    <button type="button" onclick="navigateToLogin()" class="btn-portal-login">
+                        <span>LOGIN</span>
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4" />
+                            <polyline stroke-linecap="round" stroke-linejoin="round" points="10 17 5 12 10 7" />
+                            <line stroke-linecap="round" stroke-linejoin="round" x1="5" y1="12" x2="17" y2="12" />
+                        </svg>
+                    </button>
+
+                    <span class="text-xs font-medium text-slate-500">
+                        Gunakan akun Departemen atau Admin Grup yang telah diterbitkan oleh Grup CISO
+                    </span>
+                </div>
+
+                <!-- 4 Role Pillars Overview -->
+                <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <div class="pillar-card">
+                        <div class="flex items-center justify-between gap-1 mb-1.5">
+                            <span
+                                class="px-2 py-0.5 rounded bg-teal-100 text-[#006072] text-[10px] font-extrabold uppercase">1st
+                                Line</span>
+                            <span class="text-[10px] font-mono font-bold text-slate-400">halamanBisnis/</span>
+                        </div>
+                        <h2 class="text-xs sm:text-sm font-extrabold text-slate-900 m-0">Unit Bisnis (Dept)</h2>
+                        <p class="text-[11px] text-slate-600 m-0 mt-1 leading-relaxed">
+                            Input penilaian TSC/SDT/Konsumtif, DNSH, RMT, aspek sosial, dan data emisi.
+                        </p>
+                    </div>
+
+                    <div class="pillar-card">
+                        <div class="flex items-center justify-between gap-1 mb-1.5">
+                            <span
+                                class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase">2nd
+                                Line</span>
+                            <span class="text-[10px] font-mono font-bold text-slate-400">halamanRisk/</span>
+                        </div>
+                        <h2 class="text-xs sm:text-sm font-extrabold text-slate-900 m-0">Financing Risk (CRR)</h2>
+                        <p class="text-[11px] text-slate-600 m-0 mt-1 leading-relaxed">
+                            Review hasil asesmen Unit Bisnis, pembaruan kriteria, dan kontrol kualitas risiko.
+                        </p>
+                    </div>
+
+                    <div class="pillar-card">
+                        <div class="flex items-center justify-between gap-1 mb-1.5">
+                            <span
+                                class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase">Validator</span>
+                            <span class="text-[10px] font-mono font-bold text-slate-400">halamanESG/</span>
+                        </div>
+                        <h2 class="text-xs sm:text-sm font-extrabold text-slate-900 m-0">Unit ESG</h2>
+                        <p class="text-[11px] text-slate-600 m-0 mt-1 leading-relaxed">
+                            Validasi akhir klasifikasi TKBI, pengelolaan master kriteria, dan pelaporan OJK.
+                        </p>
+                    </div>
+
+                    <div class="pillar-card">
+                        <div class="flex items-center justify-between gap-1 mb-1.5">
+                            <span
+                                class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 text-[10px] font-extrabold uppercase">IAM
+                                Tier 1 &amp; 2</span>
+                            <span class="text-[10px] font-mono font-bold text-slate-400">halamanCiso/</span>
+                        </div>
+                        <h2 class="text-xs sm:text-sm font-extrabold text-slate-900 m-0">CISO &amp; Admin Grup</h2>
+                        <p class="text-[11px] text-slate-600 m-0 mt-1 leading-relaxed">
+                            CISO membuat paket grup, sementara Admin Grup mengelola akun departemen internal.
+                        </p>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Subtle Footer Info -->
+            <footer class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 pt-4">
+                <span>&copy; 2026 Sustainable Finance &amp; Risk Management Portal &bull; Internal Intranet Only</span>
+                <span class="font-semibold text-[#006072]">Versi 2.4 &bull; Terintegrasi Active Directory &amp; CISO
+                    IAM</span>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- TAMPILAN 2: HALAMAN LOGIN INTRANET                                      -->
+    <!-- ======================================================================= -->
+    <div id="loginView" class="login-wrapper is-hidden">
+
+        <!-- Top Header: 'TKBI ASSESSMENT TOOLS' (Left) & Official Logo (Right) -->
+        <header
+            class="max-w-[1380px] w-full mx-auto px-6 sm:px-12 pt-7 sm:pt-9 pb-3 flex flex-wrap items-start justify-between gap-4">
+            <div class="space-y-2.5">
+                <div class="login-title-stack">
+                    TKBI<br />
+                    ASSESSMENT<br />
+                    TOOLS
+                </div>
+                <button type="button" onclick="navigateToLanding()"
+                    class="inline-flex items-center gap-1.5 text-xs font-bold text-[#006072] hover:text-[#004856] bg-teal-50 hover:bg-teal-100 px-3 py-1.5 rounded-full border border-teal-200 cursor-pointer transition-colors">
+                    <span>&larr;</span>
+                    <span>Kembali ke Halaman Awal</span>
+                </button>
+            </div>
+
+            <!-- Top-Right Official TKBI Logo -->
+            <div class="flex items-center gap-3 select-none">
+                <svg class="w-12 h-12 sm:w-14 sm:h-14 shrink-0" viewBox="0 0 88 88" fill="none"
+                    xmlns="http://www.w3.org/2000/svg" aria-label="Logo TKBI">
+                    <path
+                        d="M44 10C62.7777 10 78 25.2223 78 44C78 62.7777 62.7777 78 44 78C33.42 78 23.97 73.17 17.75 65.6"
+                        stroke="#0F3D46" stroke-width="6.5" stroke-linecap="round" />
+                    <path d="M13.5 57.5C11.25 53.45 10 48.87 10 44C10 25.2223 25.2223 10 44 10" stroke="#0F3D46"
+                        stroke-width="6.5" stroke-linecap="round" />
+                    <polygon points="12,68 23,60 22,73" fill="#0F3D46" />
+                    <path d="M23 52C21 37 29 24 44 21C45 36 37 49 23 52Z" fill="#1E7E34" />
+                    <path d="M24 51C30 41 36 33 43 22" stroke="#A7F3D0" stroke-width="1.8" stroke-linecap="round" />
+                    <rect x="35" y="49" width="7.5" height="16" rx="1.5" fill="#FBBF24" />
+                    <rect x="46" y="40" width="7.5" height="25" rx="1.5" fill="#F59E0B" />
+                    <rect x="57" y="30" width="7.5" height="35" rx="1.5" fill="#D97706" />
+                </svg>
+
+                <div>
+                    <div class="text-2xl sm:text-3xl font-black tracking-tight text-[#0F3D46] leading-none">TKBI</div>
+                    <div class="text-[10px] sm:text-[11px] font-bold text-[#0F3D46] leading-tight mt-0.5">
+                        Taksonomi Keuangan<br />
+                        Berkelanjutan<br />
+                        Indonesia
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Center Login Card & Intranet Role Quick-Fill Panel -->
+        <main class="flex-1 flex flex-col items-center justify-center px-4 py-3 space-y-4">
+
+            <!-- Centered Login Card with Deep Teal Border (#006072) -->
+            <div class="login-form-card">
+                <form id="intranetLoginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4" novalidate>
+
+                    <!-- Error Alert Box (Hidden by default) -->
+                    <div id="loginErrorBox"
+                        class="is-hidden p-3 rounded-lg bg-rose-50 border border-rose-300 text-rose-800 text-xs font-semibold flex items-start gap-2">
+                        <svg class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" y1="8" x2="12" y2="12" />
+                            <line x1="12" y1="16" x2="12.01" y2="16" />
+                        </svg>
+                        <span id="loginErrorText">E-mail korporat atau kata sandi tidak valid.</span>
+                    </div>
+
+                    <!-- Input 1: E-mail / NIP -->
+                    <div>
+                        <label for="loginEmailInput" class="block text-sm font-extrabold text-slate-900 mb-1.5">
+                            E-mail
+                        </label>
+                        <input id="loginEmailInput" type="email" autocomplete="username"
+                            placeholder="nama.akun@bank.co.id" class="login-input" required />
+                    </div>
+
+                    <!-- Input 2: Password + Show/Hide Toggle -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="loginPasswordInput" class="block text-sm font-extrabold text-slate-900">
+                                Password
+                            </label>
+                            <button type="button" onclick="openModal('forgotPasswordModal')"
+                                class="text-xs font-bold text-[#006072] hover:text-[#004856] hover:underline bg-transparent border-0 p-0 cursor-pointer">
+                                Lupa Password?
+                            </button>
+                        </div>
+
+                        <div class="relative">
+                            <input id="loginPasswordInput" type="password" autocomplete="current-password"
+                                placeholder="Masukkan password intranet" class="login-input pr-10" required />
+                            <button type="button" onclick="togglePasswordVisibility()"
+                                aria-label="Tampilkan atau Sembunyikan Password"
+                                class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-600 hover:text-slate-900 bg-transparent border-0 cursor-pointer">
+                                <svg id="eyeIconShow" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                <svg id="eyeIconHide" class="w-4 h-4 is-hidden" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24" />
+                                    <line x1="1" y1="1" x2="23" y2="23" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Primary Centered LOGIN Button -->
+                    <div class="pt-2.5 flex flex-col items-center gap-2">
+                        <button type="submit" class="btn-form-submit">
+                            <span>LOGIN</span>
+                        </button>
+
+                        <span class="text-[11px] text-slate-500 text-center">
+                            Akses khusus pegawai internal &bull; Akun dikelola oleh Grup CISO &amp; Admin Grup
+                        </span>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Intranet Role Simulation & Folder Routing Helper Card (5 Roles) -->
+            <div class="w-full max-w-[500px] rounded-xl border border-slate-200 bg-slate-50/90 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#006072]">
+                        Simulasi Akun Intranet (Klik Isi Otomatis)
+                    </span>
+                    <button type="button" onclick="openRouteConfigModal()"
+                        class="text-[11px] font-bold text-slate-600 hover:text-[#006072] underline bg-transparent border-0 p-0 cursor-pointer"
+                        title="Atur nama file HTML tujuan di masing-masing folder role">
+                        Atur File Tujuan &#9881;
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <!-- Account 1: Unit Bisnis (Dept) -> halamanBisnis/ -->
+                    <button type="button" onclick="fillDemoCredentials('BISNIS')" class="demo-account-btn">
+                        <div>
+                            <div class="text-xs font-extrabold text-slate-900">1. Unit Bisnis (Dept 1 CB1G)</div>
+                            <div class="text-[11px] font-mono text-slate-600">dept1.cb1g@bank.co.id</div>
+                        </div>
+                        <span id="badgeRoute_BISNIS"
+                            class="px-2 py-0.5 rounded bg-teal-100 text-[#006072] font-mono text-[10px] font-bold">
+                            halamanBisnis/overview.html
+                        </span>
+                    </button>
+
+                    <!-- Account 2: Financing Risk (Dept) -> halamanRisk/ -->
+                    <button type="button" onclick="fillDemoCredentials('RISK')" class="demo-account-btn">
+                        <div>
+                            <div class="text-xs font-extrabold text-slate-900">2. Financing Risk (Dept 1 CRR)</div>
+                            <div class="text-[11px] font-mono text-slate-600">dept1.crr@bank.co.id</div>
+                        </div>
+                        <span id="badgeRoute_RISK"
+                            class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-mono text-[10px] font-bold">
+                            halamanRisk/overview.html
+                        </span>
+                    </button>
+
+                    <!-- Account 3: ESG Validator (Dept) -> halamanESG/ -->
+                    <button type="button" onclick="fillDemoCredentials('ESG')" class="demo-account-btn">
+                        <div>
+                            <div class="text-xs font-extrabold text-slate-900">3. Unit ESG (Dept 1 ESG)</div>
+                            <div class="text-[11px] font-mono text-slate-600">dept1.esg@bank.co.id</div>
+                        </div>
+                        <span id="badgeRoute_ESG"
+                            class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold">
+                            halamanESG/overview.html
+                        </span>
+                    </button>
+
+                    <!-- Account 4: Grup CISO -> halamanCiso/akun.html -->
+                    <button type="button" onclick="fillDemoCredentials('CISO')" class="demo-account-btn">
+                        <div>
+                            <div class="text-xs font-extrabold text-slate-900">4. Grup CISO (Master IAM)</div>
+                            <div class="text-[11px] font-mono text-slate-600">ciso.admin@bank.co.id</div>
+                        </div>
+                        <span id="badgeRoute_CISO"
+                            class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-mono text-[10px] font-bold">
+                            halamanCiso/akun.html
+                        </span>
+                    </button>
+
+                    <!-- Account 5: Admin Grup -> adminGrupBisnis/kelolaAkun.html -->
+                    <button type="button" onclick="fillDemoCredentials('ADMIN_GRUP')"
+                        class="demo-account-btn-wide sm:col-span-2">
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-extrabold text-slate-900">5. Admin Grup (Koordinator
+                                    CB1G)</span>
+                                <span
+                                    class="px-1.5 py-0.2 rounded bg-amber-200/80 text-amber-950 text-[9px] font-extrabold uppercase">IAM
+                                    Grup</span>
+                            </div>
+                            <div class="text-[11px] font-mono text-slate-700 mt-0.5">admin.cb1g@bank.co.id</div>
+                        </div>
+                        <span id="badgeRoute_ADMIN_GRUP"
+                            class="px-2.5 py-1 rounded bg-amber-500 text-white font-mono text-[10px] font-bold shadow-2xs">
+                            adminGrupBisnis/kelolaAkun.html
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Bottom Full-Width Deep Teal Band -->
+        <footer class="login-bottom-band">
+            <div class="max-w-[1380px] w-full flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+                <span class="font-semibold">TKBI Assessment Tools &bull; Intranet Single Sign-On Portal</span>
+                <span class="text-teal-100">Lupa password akun departemen? Hubungi Admin Grup Anda atau CISO Ext.
+                    4411</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- MODAL 1: LUPA PASSWORD (INTRANET PASSWORD RESET REQUEST)                -->
+    <!-- ======================================================================= -->
+    <div id="forgotPasswordModal" class="is-hidden modal-backdrop">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-[#006072] text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold m-0">Lupa Password Intranet</h3>
+                    <p class="text-xs text-teal-100 m-0 mt-0.5">Permintaan Reset Kata Sandi ke Admin Grup / Grup CISO
+                    </p>
+                </div>
+                <button type="button" onclick="closeModal('forgotPasswordModal')"
+                    class="text-white/80 hover:text-white bg-transparent border-0 cursor-pointer text-2xl leading-none">&times;</button>
+            </div>
+
+            <form id="forgotPasswordForm" onsubmit="handleForgotPasswordSubmit(event)"
+                class="p-6 space-y-4 text-xs sm:text-sm text-slate-700">
+                <p class="m-0 text-xs text-slate-600 leading-relaxed">
+                    Masukkan <strong>E-mail Akun Departemen / Admin Grup</strong> dan <strong>NIP Pegawai PIC</strong>
+                    Anda. Untuk akun departemen, permintaan diteruskan ke <strong>Admin Grup</strong>; untuk akun Admin
+                    Grup, diteruskan ke <strong>Grup CISO</strong>.
+                </p>
+
+                <div>
+                    <label for="fpEmailInput" class="block text-xs font-extrabold text-slate-800 mb-1">E-mail
+                        Korporat</label>
+                    <input id="fpEmailInput" type="email" required placeholder="contoh: dept1.cb1g@bank.co.id"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#006072] text-xs sm:text-sm focus:outline-none" />
+                </div>
+
+                <div>
+                    <label for="fpNipInput" class="block text-xs font-extrabold text-slate-800 mb-1">NIP Pegawai PIC (8
+                        Digit)</label>
+                    <input id="fpNipInput" type="text" required maxlength="12" placeholder="contoh: 19940812"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#006072] text-xs sm:text-sm font-mono focus:outline-none" />
+                </div>
+
+                <!-- Success Confirmation Box (Shown after submit) -->
+                <div id="fpSuccessAlert"
+                    class="is-hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs space-y-1">
+                    <div class="font-extrabold flex items-center gap-1.5">
+                        <span>&#10003; Permintaan Reset Password Terkirim</span>
+                    </div>
+                    <p id="fpSuccessText" class="m-0 leading-relaxed"></p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+                    <strong>Catatan Keamanan:</strong> Apabila akun terkunci setelah 3x percobaan gagal, hubungi
+                    <strong>Admin Grup Unit Anda</strong> atau <strong>Grup CISO IAM (Ext. 4411)</strong> untuk
+                    pembukaan blokir instan.
+                </div>
+
+                <div class="pt-1 flex justify-end gap-2.5">
+                    <button type="button" onclick="closeModal('forgotPasswordModal')"
+                        class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold cursor-pointer">
+                        Tutup
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2 rounded-xl bg-[#006072] hover:bg-[#004856] text-white text-xs font-bold border-0 cursor-pointer">
+                        Kirim Permintaan Reset
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- MODAL 2: PENGATURAN NAMA FILE TUJUAN DI MASING-MASING FOLDER ROLE       -->
+    <!-- ======================================================================= -->
+    <div id="routeConfigModal" class="is-hidden modal-backdrop">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-[#006072] text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold m-0">Pengaturan Path Folder &amp; File Tujuan</h3>
+                    <p class="text-xs text-teal-100 m-0 mt-0.5">Sesuaikan dengan struktur folder &amp; file HTML di VS
+                        Code Anda</p>
+                </div>
+                <button type="button" onclick="closeModal('routeConfigModal')"
+                    class="text-white/80 hover:text-white bg-transparent border-0 cursor-pointer text-2xl leading-none">&times;</button>
+            </div>
+
+            <form onsubmit="saveRouteConfig(event)" class="p-6 space-y-3.5 text-xs text-slate-700">
+                <p class="m-0 leading-relaxed text-slate-600">
+                    Sesuaikan nama file HTML tujuan untuk masing-masing peran setelah autentikasi berhasil:
+                </p>
+
+                <div class="space-y-2.5">
+                    <div>
+                        <label for="cfgFileBisnis" class="block font-extrabold text-slate-800 mb-1">1. Folder Unit
+                            Bisnis (<span class="font-mono text-[#006072]">halamanBisnis/</span>)</label>
+                        <div class="flex items-center rounded-xl border border-slate-300 overflow-hidden">
+                            <span
+                                class="px-3 py-2 bg-slate-100 font-mono font-bold text-slate-600 border-r border-slate-300">halamanBisnis/</span>
+                            <input id="cfgFileBisnis" type="text" required
+                                class="flex-1 px-3 py-2 font-mono text-slate-900 border-0 focus:outline-none"
+                                value="overview.html" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="cfgFileRisk" class="block font-extrabold text-slate-800 mb-1">2. Folder Financing
+                            Risk (<span class="font-mono text-amber-700">halamanRisk/</span>)</label>
+                        <div class="flex items-center rounded-xl border border-slate-300 overflow-hidden">
+                            <span
+                                class="px-3 py-2 bg-slate-100 font-mono font-bold text-slate-600 border-r border-slate-300">halamanRisk/</span>
+                            <input id="cfgFileRisk" type="text" required
+                                class="flex-1 px-3 py-2 font-mono text-slate-900 border-0 focus:outline-none"
+                                value="overview.html" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="cfgFileEsg" class="block font-extrabold text-slate-800 mb-1">3. Folder Unit ESG
+                            (<span class="font-mono text-emerald-700">halamanESG/</span>)</label>
+                        <div class="flex items-center rounded-xl border border-slate-300 overflow-hidden">
+                            <span
+                                class="px-3 py-2 bg-slate-100 font-mono font-bold text-slate-600 border-r border-slate-300">halamanESG/</span>
+                            <input id="cfgFileEsg" type="text" required
+                                class="flex-1 px-3 py-2 font-mono text-slate-900 border-0 focus:outline-none"
+                                value="overview.html" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="cfgFileCiso" class="block font-extrabold text-slate-800 mb-1">4. Folder Grup CISO
+                            (<span class="font-mono text-sky-900">halamanCiso/</span>)</label>
+                        <div class="flex items-center rounded-xl border border-slate-300 overflow-hidden">
+                            <span
+                                class="px-3 py-2 bg-slate-100 font-mono font-bold text-slate-600 border-r border-slate-300">halamanCiso/</span>
+                            <input id="cfgFileCiso" type="text" required
+                                class="flex-1 px-3 py-2 font-mono text-slate-900 border-0 focus:outline-none"
+                                value="akun.html" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="cfgFileAdminGrup" class="block font-extrabold text-slate-800 mb-1">5. Folder Admin
+                            Grup (<span class="font-mono text-amber-800">adminGrupBisnis/</span>)</label>
+                        <div class="flex items-center rounded-xl border border-slate-300 overflow-hidden">
+                            <span
+                                class="px-3 py-2 bg-amber-50 font-mono font-bold text-amber-900 border-r border-slate-300">adminGrupBisnis/</span>
+                            <input id="cfgFileAdminGrup" type="text" required
+                                class="flex-1 px-3 py-2 font-mono text-slate-900 border-0 focus:outline-none"
+                                value="kelolaAkun.html" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2.5">
+                    <button type="button" onclick="closeModal('routeConfigModal')"
+                        class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2 rounded-xl bg-[#006072] hover:bg-[#004856] text-white font-bold border-0 cursor-pointer">
+                        Simpan Konfigurasi Path
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- MODAL 3: ROLE VERIFICATION & REDIRECT OVERLAY                           -->
+    <!-- ======================================================================= -->
+    <div id="redirectOverlayModal" class="is-hidden modal-backdrop">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 p-6 text-center space-y-4">
+            <div
+                class="w-14 h-14 mx-auto rounded-full bg-teal-50 border-2 border-[#006072] flex items-center justify-center">
+                <svg class="w-7 h-7 text-[#006072] animate-spin-fast" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" d="M12 2a10 10 0 0 1 10 10" />
+                </svg>
+            </div>
+
+            <div class="space-y-1">
+                <span id="redirectRoleBadge"
+                    class="inline-block px-3 py-1 rounded-full bg-teal-100 text-[#006072] text-xs font-extrabold uppercase">
+                    ADMIN GRUP (CB1G)
+                </span>
+                <h3 class="text-lg font-extrabold text-slate-900 m-0 pt-1">Autentikasi Intranet Berhasil</h3>
+                <p id="redirectUserGreeting" class="text-xs text-slate-600 m-0">
+                    Selamat datang, Bima Sakti (NIP: 19930518)
+                </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+                <div class="text-slate-500">Mengarahkan ke workspace sesuai peran Anda:</div>
+                <div id="redirectTargetPathText" class="font-mono font-extrabold text-[#006072] text-sm">
+                    adminGrupBisnis/kelolaAkun.html
+                </div>
+            </div>
+
+            <div class="pt-1 flex flex-col gap-2">
+                <a id="redirectDirectAnchor" href="adminGrupBisnis/kelolaAkun.html"
+                    class="w-full py-2.5 px-4 rounded-xl bg-[#006072] hover:bg-[#004856] text-white text-xs font-extrabold no-underline inline-block">
+                    Buka Halaman Sekarang &rarr;
+                </a>
+                <button type="button" onclick="cancelRedirectPreview()"
+                    class="text-[11px] font-semibold text-slate-500 hover:text-slate-800 bg-transparent border-0 cursor-pointer">
+                    Batalkan pengalihan (tetap di halaman login)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- JAVASCRIPT: ROLE-BASED ROUTING, SESSION STORAGE & FORGOT PASSWORD LOGIC -->
+    <!-- ======================================================================= -->
+    <script src="assets/index-2.js"></script>
+</body>
+
+</html>
