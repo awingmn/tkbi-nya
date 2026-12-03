@@ -1,0 +1,310 @@
+'use strict';
+
+const segments = {
+  CRR: { name: 'Wholesale', groups: ['CB1', 'CB2', 'CB3'], depth: 0 },
+  CMR: { name: 'Komersial', groups: ['CM1', 'CM2'], depth: 1 },
+  SRG: { name: 'UMKM', groups: ['SMG'], depth: 2 },
+  CRG: { name: 'Konsumtif', groups: ['PFA', 'MAG'], depth: 3 },
+};
+const riskFor = group => Object.keys(segments).find(code => segments[code].groups.includes(group));
+const groups = Object.values(segments).flatMap(segment => segment.groups);
+const depthFor = group => segments[riskFor(group)]?.depth ?? 0;
+const labels = { business: 'Unit Bisnis', risk: 'Financing Risk', esg: 'Unit ESG' };
+const demoNames = { CB1: 'Rendra Pratama', CB2: 'Andi Wijaya', CB3: 'Bima Sakti', CM1: 'Siti Aminah',
+  CM2: 'Maya Putri', SMG: 'Dedi Kurniawan', PFA: 'Lina Marlina', MAG: 'Nadia Utami', CRR: 'Asyrif Malik',
+  CMR: 'Fahmi Hakim', SRG: 'Nadia Utami', CRG: 'Rizky Pratama', ESG: 'Dina Maharani' };
+const accounts = [...groups, ...Object.keys(segments), 'ESG'].map((code, index) => {
+  const role = groups.includes(code) ? 'business' : code === 'ESG' ? 'esg' : 'risk';
+  return { code, role, name: demoNames[code], nip: 'D-' + String(index + 1).padStart(4, '0'),
+    unit: labels[role] + ' / ' + code };
+});
+const territory = ['region', 'area', 'branch'];
+const territoryLabels = { region: 'Region', area: 'Area', branch: 'Cabang' };
+const categories = ['Hijau', 'Transisi', 'Tidak Memenuhi Klasifikasi'];
+const statusLabels = { risk: 'Menunggu verifikasi Risk', esg: 'Menunggu persetujuan ESG',
+  returned: 'Dikembalikan ESG', approved: 'Disetujui ESG' };
+const objectives = ['EO 1 · Mitigasi Perubahan Iklim', 'EO 2 · Adaptasi Perubahan Iklim',
+  'EO 3 · Perlindungan Ekosistem dan Keanekaragaman Hayati', 'EO 4 · Ketahanan Sumber Daya dan Ekonomi Sirkular'];
+const productData = {
+  housing: {
+    name: 'Perumahan (KPR, KBR, KRR dan asuransi hunian)',
+    sector: 'Konstruksi dan Real Estate',
+    codes: { '00111': 'Rumah tinggal ≤T21', '00112': 'Rumah tinggal T22–70', '00113': 'Rumah tinggal >T70',
+      '00121': 'Flat/apartemen ≤T21', '00122': 'Flat/apartemen T22–70', '00123': 'Flat/apartemen >T70' },
+    questions: ['Apakah rumah memiliki Persetujuan Bangunan Gedung (PBG)?',
+      'Apakah bangunan memiliki Sertifikat Laik Fungsi (SLF)?',
+      'Apakah bangunan atau kawasan memiliki sertifikat BGH peringkat Utama atau sertifikasi internasional tingkat lanjut untuk energi?'],
+  },
+  vehicle: {
+    name: 'Kendaraan bermotor (pembiayaan dan asuransi)',
+    sector: 'Transportasi dan Pergudangan',
+    codes: { '00210': 'Mobil roda empat', '00220': 'Sepeda bermotor' },
+    questions: ['Apakah kendaraan termasuk kategori M1/N1 atau kategori L?', '',
+      'Apakah kendaraan bebas dari peruntukan khusus untuk mengangkut BBM fosil?'],
+  },
+  equipment: {
+    name: 'Peralatan lainnya / PLTS atap dan energi terbarukan',
+    sector: 'Energi dan Ketenagalistrikan',
+    codes: { '00390': 'Peralatan lainnya' },
+    questions: ['Apakah perangkat dipasang pada bangunan hunian?',
+      'Apakah jenis perangkatnya PV surya, pemanas air tenaga surya, pompa panas, turbin angin, kolektor surya, penyimpanan energi, micro-CHP, atau penukar panas?',
+      'Apakah dokumen pembelian atau pemasangan tersedia sebagai bukti pendukung?'],
+  },
+};
+const groupAliases = { CB1G: 'CB1', CB2G: 'CB2', CB3G: 'CB3', CF1: 'PFA', CF2: 'MAG', 'PFG (CF1)': 'PFA', 'MAG (CF2)': 'MAG' };
+const groupCode = code => groupAliases[code] || code;
+const comparableName = name => String(name || '').trim().replace(/\s+/g, ' ').toUpperCase();
+const debtors = originalDemo.debtors.map((row, index) => {
+  const group = groupCode(row.group);
+  const original = originalPortfolio.recap.find(item => comparableName(item.name) === comparableName(row.name));
+  const depth = depthFor(group);
+  const product = { '2a': 'housing', '2b': 'vehicle', '2c': 'equipment' }[row.konsumtifCat];
+  return {
+    id: row.cif, name: row.name, group, loan: original?.loan || 'LN-' + row.cif,
+    region: depth >= 1 ? ['Jakarta 1', 'Jawa Barat'][index % 2] : '',
+    area: depth >= 2 ? 'Area ' + (index % 3 + 1) : '',
+    branch: depth >= 3 ? ['Sudirman', 'Thamrin', 'Kelapa Gading', 'Pondok Indah'][index % 4] : '',
+    definition: row.definisi || '', kbliLevels: row.kbliLevels || [], kbli: row.kbliCode || '', lbut: (row.kbliCode || '').slice(0, 5), sectorLbut: row.sektor || '', sector: row.sektor || '', product: product || '',
+    eo: objectives.find(eo => eo.startsWith(String(row.eoUtama).slice(0, 4))) || objectives[0],
+    previous: categories.find(category => category.toUpperCase() === row.savedAssessment?.prevResult) || '',
+    outstanding: original?.os || row.savedAssessment?.asset || (index + 1) * 125000000,
+  };
+});
+for (const group of ['PFA', 'MAG']) {
+  const members = debtors.filter(row => row.group === group);
+  for (const product of Object.keys(productData)) {
+    if (members.some(row => row.product === product)) continue;
+    const source = members[0];
+    const id = String(90000000 + debtors.length);
+    debtors.push({ ...source, id, loan: 'LN-' + id, product, sector: productData[product].sector,
+      name: 'Nasabah Demo ' + group + ' · ' + productData[product].name.split(' (')[0] });
+  }
+}
+for (const group of ['CB2', 'CB3', 'CM1', 'CM2']) {
+  const source = debtors.find(row => row.group === group);
+  const id = String(90000000 + debtors.length);
+  debtors.push({ ...source, id, loan: 'LN-' + id, name: 'Debitur Demo ' + group + ' 02',
+    region: !source.region ? '' : source.region === 'Jakarta 1' ? 'Jawa Barat' : 'Jakarta 1',
+    outstanding: 0.72 * source.outstanding });
+}
+const defaultCriteria = [{
+  id: 'demo-01111', sector: debtors.find(row => row.kbli.startsWith('01111')).sector, kbli: '01111',
+  eo: objectives[1], transitionEo: objectives[1], green: originalDemo.criteria.TSC_HIJAU.items.join('\n'),
+  transition: originalDemo.criteria.TSC_TRANSISI.items.join('\n'),
+}];
+const blankEmission = () => ({ mode: 'Data debitur', scope1: 0, scope2: 0, scope3: 0, reduction: 0, share: 30,
+  revenue: 0, asset: 0, tier: 'Tier 1', verified: 'Tidak' });
+const round = value => Math.round(value * 100) / 100;
+function calculateEmission(input) {
+  const emission = { ...input };
+  if (emission.mode === 'Estimasi demo') {
+    const factor = emission.revenue / 800000000;
+    Object.assign(emission, { scope1: round(120 * factor), scope2: round(450 * factor),
+      scope3: round(630 * factor), reduction: round(80 * factor), tier: 'Tier 4', verified: 'Tidak' });
+  }
+  emission.total = round(Math.max(0, emission.scope1 + emission.scope2 + emission.scope3 - emission.reduction));
+  emission.financed = round(emission.total * emission.share / 100);
+  return emission;
+}
+const scopeFor = account => account.role === 'esg' ? groups :
+  account.role === 'business' ? [account.code] : segments[account.code].groups;
+const visible = (account, rows) => rows.filter(row => scopeFor(account).includes(row.group));
+const timestamp = () => new Date().toISOString();
+const uid = () => globalThis.crypto?.randomUUID?.() || Date.now() + '-' + Math.random().toString(36).slice(2);
+const localDate = (input = new Date()) => {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta',
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date(input)).map(part => [part.type, part.value]));
+  return { ...parts, dayKey: [parts.year, parts.month, parts.day].join('-'), quarter: Math.ceil(Number(parts.month) / 3) };
+};
+const criterionItems = help => String(help || '').split('\n').map(line => line.trim()).filter(line => line && !/^(DNSH (Umum|Khusus|–|-)|Kriteria Aspek Sosial)/.test(line));
+const storageKey = 'tkbi_assessment_v2';
+const parse = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+};
+function initialState() {
+  const legacy = parse('tkbi_rekap_approved_records', []);
+  const records = (Array.isArray(legacy) ? legacy : []).flatMap((row, index) => {
+    const group = groupCode(row.grup);
+    if (!groups.includes(group)) return [];
+    const dateMatch = String(row.approvedAt).match(/(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}:\d{2})/);
+    const date = dateMatch ? new Date(dateMatch[3] + '-' + dateMatch[2] + '-' + dateMatch[1] + 'T' + dateMatch[4] + ':00+07:00').toISOString() : timestamp();
+    const category = value => categories.find(item => String(value).toLowerCase().includes(item.toLowerCase())) || value || '';
+    const debtor = debtors.find(item => item.id === row.noCif);
+    return [{ id: 'legacy-' + index, debtorId: row.noCif, name: row.namaDebitur, group, loan: '',
+      region: debtor?.region, area: debtor?.area, branch: debtor?.branch, kbli: row.kbli, lbut: row.lbut,
+      sector: row.sektorTkbi, sectorLbut: row.sektorLbut, previous: category(row.kategoriTerakhir), result: category(row.kategoriTkbi),
+      outstanding: row.osPembiayaan, emission: { total: row.totalEmisi, financed: row.emisiPembiayaan, tier: row.emisiTier },
+      status: 'approved', createdAt: date, approvedAt: date, approver: row.approvedBy, events: [], path: [] }];
+  });
+  return { records, criteria: defaultCriteria, mapping: {}, inbox: [], saved: {}, pending: [] };
+}
+function readState() {
+  const state = parse(storageKey, null) || initialState();
+  return state.demoSeeded ? state : seedDemo(state);
+}
+function updateState(action) {
+  const state = readState();
+  action(state);
+  localStorage.setItem(storageKey, JSON.stringify(state));
+  return state;
+}
+function transact(action) {
+  return navigator.locks ? navigator.locks.request(storageKey, () => updateState(action)) :
+    Promise.resolve().then(() => updateState(action));
+}
+function notify(state, recipient, sender, title, body, at = timestamp(), assessment = null) {
+  state.inbox.unshift({ id: uid(), recipient, sender, title, body, at, read: false, debtor: assessment?.name, cif: assessment?.debtorId, result: assessment?.result });
+}
+function notifyDue(state, now = new Date()) {
+  const date = localDate(now);
+  const bucket = (date.hour >= '16' ? date.dayKey : localDate(new Date(+now - 86400000)).dayKey) + 'T16:00:00+07:00';
+  for (const code of Object.keys(segments)) {
+    const due = state.pending.filter(item => item.code === code && item.at <= new Date(bucket).toISOString());
+    if (due.length) releaseBatch(state, due, code, 'Rekap pengiriman terjadwal pukul 16.00 WIB', now.toISOString());
+  }
+}
+function releaseBatch(state, items, code, title, at) {
+  notify(state, 'ESG', 'Financing Risk · ' + code, title,
+    items.length + ' penilaian diteruskan oleh ' + code + '. Buka Tinjauan Penilaian untuk memeriksa antrean.', at);
+  const ids = new Set(items.map(item => item.id));
+  state.pending = state.pending.filter(item => !ids.has(item.id));
+}
+function enqueueBatch(state, code, record) {
+  state.pending.push({ code, at: timestamp(), id: uid(), recordId: record.id });
+  const pending = state.pending.filter(item => item.code === code);
+  if (pending.length >= 5) releaseBatch(state, pending.slice(0, 5), code, 'Lima penilaian diteruskan ke ESG', timestamp());
+}
+function stepDefinitions(record) {
+  const fail = categories[2];
+  const social = record.method === 'SDT' ? '3' : '5';
+  const rule = (title, question, yes, no, help = '') => ({ title, question, yes, no, help });
+  const detail = record.criteriaDetail || {};
+  if (record.method === 'Konsumtif') {
+    const product = productData[record.product];
+    const questions = [...product.questions];
+    if (record.product === 'vehicle') {
+      const oldLimit = record.lbut === '00210' && record.assessmentDate <= '2025-12-31';
+      questions[1] = oldLimit ? 'Apakah emisi CO₂ knalpot kendaraan M1/N1 ≤ 50 gCO₂e/v-km?' :
+        'Apakah emisi CO₂ langsung dari knalpot 0 gCO₂e/v-km (BEV)?';
+    }
+    const resultAfterThird = answers => ['product1', 'product2', 'product3'].every(key => answers[key]?.yes === true)
+      ? categories[0] : 'transitionAvailable';
+    return {
+      product1: rule('Tahap 1 · TSC Hijau EO 1', questions[0], 'product2', 'product2'),
+      product2: rule('Tahap 1 · TSC Hijau EO 1', questions[1], 'product3', 'product3'),
+      product3: rule('Tahap 1 · TSC Hijau EO 1', questions[2], resultAfterThird, resultAfterThird),
+      transitionAvailable: rule('Tahap 2 · Ketersediaan TSC Transisi', 'Apakah TSC Transisi tersedia untuk produk ini?',
+        'productTransition', fail),
+      productTransition: rule('Tahap 2 · Pemenuhan TSC Transisi', 'Apakah seluruh kriteria TSC Transisi produk terpenuhi?',
+        categories[1], fail, detail.transition),
+    };
+  }
+  const sdt = record.method === 'SDT';
+  const rules = {
+    green: rule('Tahap 1 · EO Utama Hijau', 'Apakah kriteria teknis Hijau untuk EO Utama terpenuhi?',
+      'dnshGreen', sdt ? fail : 'transition', sdt ? detail.sdt : detail.green),
+    transition: rule('Tahap 3 · EO Transisi', 'Apakah kriteria teknis Transisi untuk EO Utama terpenuhi?',
+      'dnshTransition', fail, detail.transition),
+    socialGreen: rule('Tahap ' + social + ' · Aspek Sosial Hijau', 'Apakah seluruh aspek sosial yang berlaku terpenuhi?',
+      categories[0], fail, detail.social),
+    socialTransition: rule('Tahap ' + social + ' · Aspek Sosial Transisi', 'Apakah seluruh aspek sosial yang berlaku terpenuhi?',
+      categories[1], fail, detail.social),
+  };
+  if (!sdt) {
+    rules.green.technical = detail.technicalGreen;
+    rules.transition.technical = detail.technicalTransition;
+  }
+  for (const [key, number, label] of [['Green', '2', 'Hijau'], ['Transition', '4', 'Transisi']]) {
+    rules['dnsh' + key] = rule('Tahap ' + number + ' · DNSH ' + label,
+      'Apakah DNSH untuk EO lainnya terpenuhi?', 'social' + key, 'rmtDone' + key, detail['dnsh' + key]);
+    rules['rmtDone' + key] = rule('Tahap ' + number + 'a · RMT ' + label,
+      'Apakah RMT telah dilaksanakan saat penilaian?', 'rmtImpact' + key, 'rmtPlan' + key, detail.rmtDone);
+    rules['rmtImpact' + key] = rule('Tahap ' + number + 'b · Dampak setelah RMT',
+      'Apakah aktivitas ekonomi tidak lagi merugikan EO lainnya?', 'social' + key, 'rmtPlan' + key, detail.rmtImpact);
+    rules['rmtPlan' + key] = { ...rule('Tahap ' + number + 'c · Rencana RMT',
+      'Apakah terdapat rencana implementasi RMT dalam kurun waktu maksimal 5 tahun?',
+      'socialTransition', fail, detail.rmtPlan), plan: true };
+  }
+  return rules;
+}
+// AND joins requirements within an alternative. OR starts another alternative.
+function criteriaSatisfied(items) {
+  let groupFulfilled = true;
+  let anyFulfilled = false;
+  for (const item of items) {
+    groupFulfilled = groupFulfilled && item.yes === true;
+    if (item.operator === 'ATAU') {
+      anyFulfilled ||= groupFulfilled;
+      groupFulfilled = true;
+    }
+  }
+  return anyFulfilled || groupFulfilled;
+}
+function assessmentItems(step, answers) {
+  const items = criterionItems(step.help);
+  return items.map((text, i) => ({ text, yes: answers[i + 1] === 'YA',
+    ...(step.technical?.[i]?.operator === 'ATAU' && i < items.length - 1 ? { operator: 'ATAU' } : {}) }));
+}
+
+function walk(record, answers) {
+  const rules = stepDefinitions(record);
+  const path = [];
+  let next = record.method === 'Konsumtif' ? 'product1' : 'green';
+  while (rules[next]) {
+    const step = rules[next];
+    const answer = answers[next];
+    const validPlan = !(step.plan && answer?.yes) ||
+      (answer.plan?.trim() && Number.isFinite(answer.duration) && answer.duration > 0 && answer.duration <= 5);
+    if (typeof answer?.yes !== 'boolean' || !validPlan) return { path, next, step };
+    path.push({ key: next, title: step.title, question: step.question, help: step.help, ...answer });
+    next = answer.yes ? step.yes : step.no;
+    if (typeof next === 'function') next = next(answers);
+  }
+  return { path, result: next };
+}
+function criterionSnapshot(state, record) {
+  const matching = state.criteria.filter(item => item.sector === record.sector && item.eo === record.eo &&
+    (item.method || 'TSC') === record.method && item.status !== 'Draf');
+  const master = matching.find(item => item.kbli && item.kbli === record.kbli.split(' ')[0]) ||
+    matching.find(item => !item.kbli);
+  const generic = originalDemo.criteria;
+  const dnsh = (route, eo) => {
+    const link = master?.dnshLinks?.[route === 'Hijau' ? 'green' : 'transition'];
+    const selected = (state.dnshCatalog || []).find(rule => rule.id === link);
+    if (selected?.items?.length) return ['DNSH Khusus · ' + selected.topicTitle, ...selected.items].join('\n');
+    if (link === 'UMUM' && state.dnshCatalog?.some(rule => rule.scope === 'UMUM')) {
+      return ['DNSH Umum', ...state.dnshCatalog.filter(rule => rule.scope === 'UMUM' &&
+        rule.eoTag !== eo.slice(0,4).replace(' ', '')).flatMap(rule => rule.items)].join('\n');
+    }
+    const config = link === 'UMUM' ? null : state.mapping[JSON.stringify([record.sector, eo, route])];
+    if (config?.type === 'Khusus') return 'DNSH Khusus · ' + record.sector + '\n' + config.text;
+    return 'DNSH Umum\n' + generic.DNSH.groups
+      .filter(group => !group.header.includes(eo.slice(0, 4).replace(' ', '')))
+      .flatMap(group => [group.header, ...group.items]).join('\n');
+  };
+  return {
+    technicalGreen: master?.technicalGreen, technicalTransition: master?.technicalTransition,
+    green: master?.green || 'Gunakan kriteria teknis Hijau yang berlaku untuk aktivitas ini dan catat bukti penilaian.',
+    transition: master?.transition || 'Gunakan kriteria Transisi yang berlaku untuk aktivitas ini dan catat rujukannya.',
+    transitionEo: master?.transitionEo || record.eo,
+    sdt: master?.green || generic.SDT_EO.items.join('\n'), social: generic.SOCIAL.groups.flatMap(group => [group.header, ...group.items]).join('\n'),
+    dnshGreen: dnsh('Hijau', record.eo),
+    dnshTransition: dnsh('Transisi', master?.transitionEo || record.eo),
+    rmtDone: generic.RMT_2A.items.join('\n'), rmtImpact: generic.RMT_2B.items.join('\n'),
+    rmtPlan: generic.RMT_2C.items.join('\n'),
+  };
+}
+
+function reportingCutoff(period) {
+  const date = period.match(/^(\d{2})_(\d{2})_(\d{4})$/);
+  if (date) return date[3] + '-' + date[2] + '-' + date[1];
+  const label = period.match(/^([A-Z]{3}|Q[1-4])[_ ](\d{4})/i);
+  if (!label) return '';
+  const months = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
+  const token = label[1].toUpperCase();
+  const month = token.startsWith('Q') ? Number(token[1]) * 3 : months.indexOf(token) + 1;
+  if (!month) return '';
+  const lastDay = new Date(Date.UTC(Number(label[2]), month, 0)).getUTCDate();
+  return [label[2], String(month).padStart(2, '0'), lastDay].join('-');
+}
