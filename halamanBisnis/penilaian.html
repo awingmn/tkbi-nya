@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<script src="../assets/demo-data.js"></script>
+<script src="../assets/model.js"></script>
+<script src="../assets/seed.js"></script>
+<script src="../assets/export.js"></script>
+<script src="../assets/integration.js"></script>
+<script src="../assets/guard.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TKBI ASSESSMENT — Penilaian &amp; Update Penilaian Nasabah</title>
+
+    <!-- Tailwind CSS CDN dengan Fallback CSS Mandiri Lengkap -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../assets/halamanBisnis-penilaian-1.js"></script>
+
+    <!-- Self-Contained CSS Design System (100% Berjalan Offline & Online) -->
+    <link rel="stylesheet" href="../assets/halamanBisnis-penilaian-1.css">
+<link rel="stylesheet" href="../assets/navigation.css">
+</head>
+
+<body>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobileBackdrop" onclick="toggleSidebar()" class="is-hidden fixed inset-0 bg-slate-900/50 z-30 lg:hidden">
+    </div>
+
+    <div class="app-shell">
+
+        <!-- ===================================================================== -->
+        <!-- 1. LEFT SIDEBAR NAVIGATION (#006072, 250PX FIXED WIDTH)               -->
+        <!-- ===================================================================== -->
+        <aside id="sidebar" class="app-sidebar">
+            <div>
+                <!-- Brand Logo -->
+                <div class="px-5 py-5 border-b border-white/15 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                            <svg class="tkbi-brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h20M4 3v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3M12 17v4m-6 0h12M8 13v-2m4 2V8m4 5V6"/></svg>
+                        </div>
+                        <div>
+                            <div class="brand-logo-tkbi">TKBI</div>
+                            <div class="brand-logo-assessment">ASSESSMENT</div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="toggleSidebar()"
+                        class="lg:hidden p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 bg-transparent border-0 cursor-pointer"
+                        aria-label="Tutup Menu">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Vertical Menu Items Unit Bisnis -->
+                <nav class="px-3 py-5 space-y-1.5" aria-label="Menu Utama">
+                    <!-- Menu: Overview -->
+                    <button onclick="window.location.href='overview.html'"
+                        class="tkbi-menu-item">
+                        <span class="flex items-center gap-3">
+                            <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                            <span id="navReviewText">Ikhtisar</span>
+                        </span>
+                        <span id="navReviewBadge"
+                            class="px-2 py-0.5 text-xs font-bold rounded-full bg-white/15 text-teal-50">63</span>
+                    </button>
+
+                    <!-- Menu: Review -->
+                    <button onclick="window.location.href='penilaian.html'"
+                        class="tkbi-menu-item" aria-current="page">
+                        <span class="flex items-center gap-3">
+                            <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M9 15l1-4 8-8a2.8 2.8 0 0 1 4 4l-8 8-5 1z"/></svg>
+                            <span>Penilaian Nasabah</span>
+                        </span>
+                        <span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>
+                    </button>
+
+                    <!-- Menu: Rekap (ACTIVE WHITE PILL WITH AMBER #F59E0B TEXT) -->
+                    <button onclick="window.location.href='rekap.html'"
+                        class="tkbi-menu-item">
+                        <span class="flex items-center gap-3">
+                            <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
+                            <span id="navReviewText">Rekapitulasi</span>
+                        </span>
+                        <span id="navReviewBadge"
+                            class="px-2 py-0.5 text-xs font-bold rounded-full bg-white/15 text-teal-50">63</span>
+                    </button>
+
+                    <!-- Menu: Riwayat -->
+                    <button onclick="window.location.href='riwayat.html'"
+                        class="tkbi-menu-item">
+                        <span class="flex items-center gap-3">
+                            <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 6v6h4"/></svg>
+                            <span>Riwayat Klasifikasi</span>
+                        </span>
+                    </button>
+
+                    <!-- Menu: Pesan Masuk -->
+                    <button onclick="window.location.href='pesanMasuk.html'"
+                        class="tkbi-menu-item">
+                        <span class="flex items-center gap-3">
+                            <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                            <span>Pesan Masuk</span>
+                        </span>
+                        <span
+                            class="px-2 py-0.5 text-xs font-bold rounded-full bg-rose-500 text-white shadow-sm">8</span>
+                    </button>
+                </nav>
+            </div>
+
+        </aside>
+
+        <!-- ===================================================================== -->
+        <!-- 2. MAIN WORKSPACE COLUMN                                              -->
+        <!-- ===================================================================== -->
+        <div class="app-workspace">
+
+            <!-- TOP HEADER BAR -->
+            <header class="app-header tkbi-account-header">
+                <div class="header-inner max-w-[1560px] mx-auto flex flex-wrap items-center justify-between gap-3 tkbi-header-layout">
+
+                    <!-- Left: Mobile Hamburger + Dynamic Breadcrumb -->
+                    <div class="header-left flex items-center gap-3 tkbi-header-title">
+                        <button type="button" onclick="toggleSidebar()"
+                            class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 bg-white cursor-pointer"
+                            aria-label="Buka Menu">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                        <div class="header-title-wrap">
+                            <nav class="tkbi-header-breadcrumb flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                                <button type="button" onclick="resetToStage1()"
+                                    class="text-[#006072] font-bold hover:underline bg-transparent border-0 p-0 cursor-pointer">Penilaian Nasabah</button>
+                                <span>/</span>
+                                <span id="breadcrumbCurrent" class="font-semibold text-slate-700">Form Penilaian
+                                    TKBI</span>
+                            </nav>
+                            <h1 id="headerPageTitle"
+                                class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight m-0 mt-0.5">
+                                Form Penilaian Taksonomi Keuangan Berkelanjutan Indonesia
+                            </h1>
+                        </div>
+                    </div>
+
+                    <!-- Right Controls -->
+                    <div class="header-controls flex flex-wrap items-center gap-2 sm:gap-2.5 tkbi-header-controls">
+                        <div class="tkbi-header-tools">
+                            <!-- Panduan TKBI Button -->
+                            <button type="button" onclick="openModal('guideModal')"
+                                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold border border-slate-300 cursor-pointer transition-colors">
+                                <svg class="w-4 h-4 text-[#006072]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                </svg>
+                                <span>Panduan TKBI</span>
+                            </button>
+
+                            <!-- Notification Bell with Dropdown -->
+                            <div class="relative">
+                                <button type="button" onclick="toggleBellDropdown()"
+                                    class="relative p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-600 cursor-pointer transition-colors"
+                                    aria-label="Notifikasi">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#F59E0B" stroke="#B45309"
+                                        stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                                    </svg>
+                                    <span
+                                        class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">4</span>
+                                </button>
+
+                                <div id="bellDropdown"
+                                    class="is-hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden">
+                                    <div
+                                        class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Notifikasi
+                                            Unit Bisnis</span>
+                                        <span class="text-[11px] font-extrabold text-[#006072]">4 Baru</span>
+                                    </div>
+                                    <div class="divide-y divide-slate-100 text-xs">
+                                        <div class="p-3.5 hover:bg-slate-50">
+                                            <span
+                                                class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">Selesai
+                                                Dinilai</span>
+                                            <p class="font-bold text-slate-800 m-0 mt-1">PT Bangsaku (CB1G)</p>
+                                            <p class="text-slate-500 m-0 mt-0.5">Telah selesai dinilai (Hijau). Klik ikon
+                                                pensil jika ingin memperbarui data.</p>
+                                        </div>
+                                        <div class="p-3.5 hover:bg-slate-50">
+                                            <span
+                                                class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">Drafting</span>
+                                            <p class="font-bold text-slate-800 m-0 mt-1">PT Bangga Padamu (CB1G)</p>
+                                            <p class="text-slate-500 m-0 mt-0.5">Penilaian masih berstatus draft. Lanjutkan
+                                                pengisian kriteria DNSH.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Authenticated Account Dropdown -->
+                        <div class="relative tkbi-header-account" id="accountMenuWrapper">
+                            <button id="accountMenuBtn" type="button" onclick="toggleAccountMenu()"
+                                aria-expanded="false" aria-controls="accountMenuPanel"
+                                class="tkbi-account-profile flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-[#006072] hover:bg-[#004856] text-white border border-[#004856] cursor-pointer transition-colors">
+                                <span id="headerAvatarInitials"
+                                    class="tkbi-account-avatar w-9 h-9 rounded-xl bg-white/15 border border-white/20 text-amber-300 font-black text-sm flex items-center justify-center shrink-0">RP</span>
+                                <span class="tkbi-account-identity text-left leading-tight hidden sm:block min-w-0">
+                                    <span id="headerUserTitle"
+                                        class="tkbi-account-name block text-sm font-extrabold truncate max-w-[150px]">Rendra
+                                        Pratama</span>
+                                    <span id="headerUserSubtitle"
+                                        class="tkbi-account-role block text-[11px] text-teal-100 truncate max-w-[150px]">Unit Bisnis •
+                                        CB1</span>
+                                </span>
+                                <svg id="accountMenuChevron" class="tkbi-account-chevron w-4 h-4 shrink-0 transition-transform"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                                </svg>
+                            </button>
+                            <div id="accountMenuPanel" class="account-menu-panel" hidden>
+                                <div class="px-4 py-3 bg-slate-50 border-b border-slate-200">
+                                    <div class="flex items-center justify-between gap-2"><span id="accountMenuUnit"
+                                            class="inline-flex px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#006072] text-[10px] font-extrabold">UNIT
+                                            BISNIS • CB1</span><span class="text-[10px] text-emerald-700 font-bold">●
+                                            Sesi Aktif</span></div>
+                                    <div id="accountMenuName" class="mt-2 text-sm font-extrabold text-slate-900">Rendra
+                                        Pratama</div>
+                                    <div id="accountMenuEmail" class="mt-0.5 text-xs text-slate-500 break-all">
+                                        dept1.cb1g@bank.co.id</div>
+                                </div>
+                                <div class="px-4 py-3 text-xs text-teal-900 bg-teal-50/70">Hak akses penilaian dibatasi
+                                    sesuai grup akun Unit Bisnis yang sedang login.</div>
+                                <button type="button" onclick="handleLogout()"
+                                    class="w-full flex items-center gap-2.5 px-4 py-3 text-left text-sm font-bold text-rose-700 hover:bg-rose-50 bg-white border-0 cursor-pointer">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75" />
+                                    </svg>
+                                    Keluar (Logout)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="tkbi-header-secondary">
+                <div class="tkbi-header-secondary-row">
+                            <!-- Sync EOD Status Badge -->
+                            <div
+                                class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                                <span>Sync EOD: <strong>20 Nov 2026 &bull; 00:15 WIB</strong></span>
+                            </div>
+                </div>
+            </div>
+
+            <!-- =================================================================== -->
+            <!-- MAIN CONTENT WORKSPACE                                              -->
+            <!-- =================================================================== -->
+            <main class="flex-1 p-4 sm:p-6 max-w-[1560px] w-full mx-auto space-y-5">
+
+                <!-- ================================================================= -->
+                <!-- SUB-MENU BANNER: MODE UPDATE PENILAIAN (AKTIF SAAT KLIK PENSIL)   -->
+                <!-- ================================================================= -->
+                <section id="updateModeBanner"
+                    class="is-hidden rounded-2xl bg-amber-50 border-2 border-amber-400 p-4 sm:p-5 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.3">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span
+                                        class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-extrabold uppercase tracking-wider">
+                                        Sub-Menu: Update Penilaian Nasabah (Re-Assessment)
+                                    </span>
+                                    <span id="updatePrevBadge"
+                                        class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-extrabold">
+                                        Klasifikasi Sebelumnya: HIJAU
+                                    </span>
+                                </div>
+                                <h2 id="updateDebtorHeading"
+                                    class="text-sm sm:text-base font-extrabold text-slate-900 m-0 mt-1">
+                                    Memperbarui Penilaian: PT Bangsaku (CB1G)
+                                </h2>
+                                <p id="updatePrevMeta" class="text-xs text-slate-600 m-0 mt-0.5">
+                                    Penilai Sebelumnya: Asyrafi Malik Ibrahim &bull; Tanggal Penilaian Awal: 28 Sep 2026
+                                </p>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="cancelUpdateMode()"
+                            class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-300 text-xs font-bold cursor-pointer transition-colors">
+                            &#10005; Batalkan Mode Update
+                        </button>
+                    </div>
+
+                    <!-- Mandatory Update Reason + Quick Step Jumpers -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-2 border-t border-amber-200/80 items-end">
+                        <div class="lg:col-span-7">
+                            <label for="updateReasonInput" class="block text-xs font-extrabold text-slate-800 mb-1">
+                                Alasan Perubahan / Update Penilaian <span class="text-rose-600">* (Wajib diisi)</span>
+                            </label>
+                            <input id="updateReasonInput" type="text" oninput="appState.updateReason = this.value"
+                                placeholder="Contoh: Pembaruan dokumen sertifikasi ISPO & laporan emisi Scope 1-2 terbaru dari debitur"
+                                class="w-full px-3.5 py-2 rounded-xl border border-amber-400 bg-white text-xs sm:text-sm text-slate-900 focus:border-[#006072] focus:outline-none" />
+                        </div>
+
+                        <div class="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-2">
+                            <span class="text-[11px] font-bold text-slate-600 mr-1">Lompat ke Tahap:</span>
+                            <button type="button" onclick="goToStage(2)"
+                                class="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 text-[#006072] border border-teal-300 text-xs font-bold cursor-pointer">
+                                1. Data Emisi GRK
+                            </button>
+                            <button type="button" onclick="startCriteriaFlow()"
+                                class="px-3 py-1.5 rounded-lg bg-white hover:bg-teal-50 text-[#006072] border border-teal-300 text-xs font-bold cursor-pointer">
+                                2. Kriteria Penilaian
+                            </button>
+                            <button type="button" onclick="goToSummaryStage()"
+                                class="px-3 py-1.5 rounded-lg bg-[#006072] hover:bg-[#004856] text-white border-0 text-xs font-bold cursor-pointer">
+                                3. Ringkasan Hasil
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================================================================= -->
+                <!-- TAHAP 1: IDENTITAS GRUP, HIERARKI WILAYAH, & PILIHAN DEBITUR      -->
+                <!-- ================================================================= -->
+                <section id="stage1Section" class="surface-card p-5 sm:p-7 space-y-6">
+                    <div class="tkbi-banner-header">
+                        <span>FORM PENILAIAN TKBI</span>
+                        <span class="text-[11px] font-semibold normal-case text-teal-50">Tahap 1 dari 4 &bull; Identitas
+                            Debitur &amp; Aktivitas Ekonomi</span>
+                    </div>
+
+                    <div class="max-w-4xl mx-auto space-y-4">
+
+                        <!-- ROW 1: NAMA GRUP* (Searchable Dropdown) -->
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start">
+                            <label class="md:col-span-4 text-xs sm:text-sm font-extrabold text-slate-900 pt-2">
+                                NAMA GRUP<span class="text-rose-600">*</span>
+                            </label>
+
+                            <div class="md:col-span-8 relative" id="groupDropdownContainer">
+                                <button type="button" onclick="toggleCustomDropdown('groupDropdownMenu')"
+                                    class="tkbi-select-trigger">
+                                    <span id="selectedGroupLabel">CB1G</span>
+                                    <svg class="w-4 h-4 text-slate-800 shrink-0" viewBox="0 0 24 24"
+                                        fill="currentColor">
+                                        <path d="M7 10l5 5 5-5z" />
+                                    </svg>
+                                </button>
+
+                                <!-- Searchable Group Dropdown Panel -->
+                                <div id="groupDropdownMenu" class="is-hidden custom-dropdown-panel">
+                                    <div class="dropdown-search-bar">
+                                        <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="11" cy="11" r="8" />
+                                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                                        </svg>
+                                        <input id="groupSearchInput" type="text"
+                                            placeholder="Cari Group (CB1G, SMG, CM1, PFG, MAG)..."
+                                            oninput="renderGroupOptions()" />
+                                    </div>
+                                    <div id="groupOptionsList"
+                                        class="max-h-56 overflow-y-auto divide-y divide-slate-200 text-xs font-bold">
+                                        <!-- Populated via JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ROW 2 (CONDITIONAL): REGION* (Muncul untuk SMG, CM1, CM2, PFG (CF1), MAG (CF2)) -->
+                        <div id="regionFieldRow"
+                            class="is-hidden grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start">
+                            <label class="md:col-span-4 text-xs sm:text-sm font-extrabold text-slate-900 pt-2">
+                                REGION<span class="text-rose-600">*</span>
+                            </label>
+
+                            <div class="md:col-span-8 relative" id="regionDropdownContainer">
+                                <button type="button" onclick="toggleCustomDropdown('regionDropdownMenu')"
+                                    class="tkbi-select-trigger">
+                                    <span id="selectedRegionLabel">Jakarta 1</span>
+                                    <svg class="w-4 h-4 text-slate-800 shrink-0" viewBox="0 0 24 24"
+                                        fill="currentColor">
+                                        <path d="M7 10l5 5 5-5z" />
+                                    </svg>
+                                </button>
+
+                                <div id="regionDropdownMenu" class="is-hidden custom-dropdown-panel">
+                                    <div class="dropdown-search-bar">
+                                        <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="11" cy="11" r="8" />
+                                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                                        </svg>
+                                        <input id="regionSearchInput" type="text" placeholder="Cari Region..."
+                                            oninput="renderHierarchyOptions('REGION')" />
+                                    </div>
+                                    <div id="regionOptionsList"
+                                        class="max-h-48 overflow-y-auto divide-y divide-slate-200 text-xs font-bold">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ROW 3 (CONDITIONAL): AREA* (Muncul untuk SMG, CM1, CM2, PFG (CF1), MAG (CF2)) -->
+                        <div id="areaFieldRow"
+                            class="is-hidden grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start">
+                            <label class="md:col-span-4 text-xs sm:text-sm font-extrabold text-slate-900 pt-2">
+                                AREA<span class="text-rose-600">*</span>
+                            </label>
+
+                            <div class="md:col-span-8 relative" id="areaDropdownContainer">
+                                <button type="button" onclick="toggleCustomDropdown('areaDropdownMenu')"
+                                    class="tkbi-select-trigger">
+                                    <span id="selectedAreaLabel">Area 2</span>
+                                    <svg class="w-4 h-4 text-slate-800 shrink-0" viewBox="0 0 24 24"
+                                        fill="currentColor">
+                                        <path d="M7 10l5 5 5-5z" />
+                                    </svg>
+                                </button>
+
+                                <div id="areaDropdownMenu" class="is-hidden custom-dropdown-panel">
+                                    <div class="dropdown-search-bar">
+                                        <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="11" cy="11" r="8" />
+                                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                                        </svg>
+                                        <input id="areaSearchInput" type="text" placeholder="Cari Area..."
+                                            oninput="renderHierarchyOptions('AREA')" />
+                                    </div>
+                                    <div id="areaOptionsList"
+                                        class="max-h-48 overflow-y-auto divide-y divide-slate-200 text-xs font-bold">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ROW 4 (CONDITIONAL): CABANG* (Hanya muncul untuk Konsumtif: PFG (CF1), MAG (CF2)) -->
+                        <div id="cabangFieldRow"
+                            class="is-hidden grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start">
+                            <label class="md:col-span-4 text-xs sm:text-sm font-extrabold text-slate-900 pt-2">
+                                CABANG<span class="text-rose-600">*</span>
+                            </label>
+
+                            <div class="md:col-span-8 relative" id="cabangDropdownContainer">
+                                <button type="button" onclick="toggleCustomDropdown('cabangDropdownMenu')"
+                                    class="tkbi-select-trigger">
+                                    <span id="selectedCabangLabel">Cabang 3 Kelapa Gading</span>
+                                    <svg class="w-4 h-4 text-slate-800 shrink-0" viewBox="0 0 24 24"
+                                        fill="currentColor">
+                                        <path d="M7 10l5 5 5-5z" />
+                                    </svg>
+                                </button>
+
+                                <div id="cabangDropdownMenu" class="is-hidden custom-dropdown-panel">
+                                    <div class="dropdown-search-bar">
+                                        <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="11" cy="11" r="8" />
+                                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                                        </svg>
+                                        <input id="cabangSearchInput" type="text" placeholder="Cari Cabang..."
+                                            oninput="renderHierarchyOptions('CABANG')" />
+                                    </div>
+                                    <div id="cabangOptionsList"
+                                        class="max-h-48 overflow-y-auto divide-y divide-slate-200 text-xs font-bold">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ROW 5: NAMA DEBITUR* (Searchable + Color Status Legend + Pencil Icon on Green Rows) -->
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start">
+                            <label class="md:col-span-4 text-xs sm:text-sm font-extrabold text-slate-900 pt-2">
+                                NAMA DEBITUR<span class="text-rose-600">*</span>
+                            </label>
+
+                            <div class="md:col-span-8 flex items-start gap-2">
+                                <div class="relative flex-1" id="debtorDropdownContainer">
+                                    <button type="button" onclick="toggleCustomDropdown('debtorDropdownMenu')"
+                                        class="tkbi-select-trigger">
+                                        <span id="selectedDebtorLabel" class="text-slate-700">Nama Debitur</span>
+                                        <svg class="w-4 h-4 text-slate-800 shrink-0" viewBox="0 0 24 24"
+                                            fill="currentColor">
+                                            <path d="M7 10l5 5 5-5z" />
+                                        </svg>
+                                    </button>
+
+                                    <!-- Color-Coded Debtor List Dropdown -->
+                                    <div id="debtorDropdownMenu" class="is-hidden custom-dropdown-panel">
+                                        <div class="dropdown-search-bar">
+                                            <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <circle cx="11" cy="11" r="8" />
+                                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                                            </svg>
+                                            <input id="debtorSearchInput" type="text"
+                                                placeholder="Cari Nama Debitur / CIF..."
+                                                oninput="renderDebtorOptions()" />
+                                        </div>
+                                        <div id="debtorOptionsList" class="max-h-64 overflow-y-auto text-xs font-bold">
+                                            <!-- Rendered dynamically with Grey / Yellow / Green + Pencil Icon on Green -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Info Icon (i) with Color Status Legend Popover -->
+                                <div class="relative pt-1.5" id="legendInfoContainer">
+                                    <button type="button" onclick="toggleLegendPopover()"
+                                        class="w-6 h-6 rounded-full border border-slate-600 text-slate-800 hover:bg-slate-100 flex items-center justify-center text-xs font-serif font-extrabold cursor-pointer bg-white"
+                                        title="Legenda Warna Status Penilaian Debitur"
+                                        aria-label="Legenda Warna Status Penilaian">
+                                        i
+                                    </button>
+
+                                    <div id="legendPopover"
+                                        class="is-hidden absolute right-0 bottom-full mb-2 w-64 p-3 rounded-xl bg-[#4FD1C5] border border-[#006072] shadow-xl z-40 text-[11px] font-bold text-slate-900 space-y-1.5">
+                                        <div class="flex items-center gap-2">
+                                            <span
+                                                class="w-3.5 h-3.5 border border-slate-700 bg-[#FFC107] inline-block shrink-0"></span>
+                                            <span>: Masih drafting</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span
+                                                class="w-3.5 h-3.5 border border-slate-700 bg-[#34D399] inline-block shrink-0"></span>
+                                            <span>: Sudah dilakukan penilaian (klik <strong>&#9998;</strong> untuk
+                                                update)</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span
+                                                class="w-3.5 h-3.5 border border-slate-700 bg-[#D9D9D9] inline-block shrink-0"></span>
+                                            <span>: Belum diisi sama sekali</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AUTO-FILLED FIELDS WITH RED "OTOMATIS TERISI" LABEL -->
+                        <!-- 1. Kategori Usaha -->
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start">
+                            <label class="md:col-span-4 text-xs sm:text-sm font-bold text-slate-800 pt-1.5">
+                                Kategori Usaha
+                            </label>
+                            <div class="md:col-span-8">
+                                <div id="autoKategoriUsaha" class="tkbi-autofill-box">Non UMKM</div>
+                                <span class="autofill-tag">OTOMATIS TERISI</span>
+                            </div>
+                        </div>
+
+                        <!-- 2. Analisis Selanjutnya -->
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start">
+                            <label class="md:col-span-4 text-xs sm:text-sm font-bold text-slate-800 pt-1.5">
+                                Analisis Selanjutnya
+                            </label>
+                            <div class="md:col-span-8">
+                                <div id="autoAnalisisSelanjutnya" class="tkbi-autofill-box">Analisis TSC</div>
+                                <span class="autofill-tag">OTOMATIS TERISI</span>
+                            </div>
+                        </div>
+
+                        <!-- 2b. Kategori Sektor Konsumtif (Hanya muncul untuk Grup Konsumtif PFG/MAG) -->
+                        <div id="konsumtifCategoryRow"
+                            class="is-hidden grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start">
+                            <label class="md:col-span-4 text-xs sm:text-sm font-bold text-slate-800 pt-1.5">
+                                Kategori Sektor Konsumtif
+                            </label>
+                            <div class="md:col-span-8">
+                                <div id="autoKonsumtifSector" class="tkbi-autofill-box text-[#006072]">-</div>
+                                <span class="autofill-tag">OTOMATIS TERISI SESUAI FASILITAS DEBITUR</span>
+                            </div>
+                        </div>
+
+                        <!-- 3. Kode Sektor KBLI -->
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start">
+                            <label class="md:col-span-4 text-xs sm:text-sm font-bold text-slate-800 pt-1.5">
+                                Kode Sektor KBLI
+                            </label>
+                            <div class="md:col-span-8">
+                                <div id="autoKodeKbli" class="tkbi-autofill-box text-slate-500">-</div>
+                                <span class="autofill-tag">OTOMATIS TERISI</span>
+                            </div>
+                        </div>
+
+                        <!-- 4. Sektor -->
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start">
+                            <label class="md:col-span-4 text-xs sm:text-sm font-bold text-slate-800 pt-1.5">
+                                Sektor
+                            </label>
+                            <div class="md:col-span-8">
+                                <div id="autoSektor" class="tkbi-autofill-box text-slate-500">-</div>
+                                <span class="autofill-tag">OTOMATIS TERISI</span>
+                            </div>
+                        </div>
+
+                        <!-- 5. EO Utama dari TSC / SDT / Konsumtif -->
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start">
+                            <label id="eoUtamaFieldLabel"
+                                class="md:col-span-4 text-xs sm:text-sm font-bold text-slate-800 pt-1.5">
+                                EO Utama dari TSC
+                            </label>
+                            <div class="md:col-span-8">
+                                <div id="autoEoUtama" class="tkbi-autofill-box text-slate-500">-</div>
+                                <span class="autofill-tag">OTOMATIS TERISI</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Bottom Right Next Button -->
+                    <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <p id="stage1HintText" class="text-xs text-slate-500 m-0">
+                            Pilih <strong>NAMA DEBITUR</strong> terlebih dahulu untuk melanjutkan ke tahap input data
+                            emisi GRK.
+                        </p>
+                        <button type="button" id="btnStage1Next" disabled onclick="goToStage(2)"
+                            class="btn-teal-action px-6 py-2.5">
+                            <span>Selanjutnya</span>
+                            <span>&rarr;</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- ================================================================= -->
+                <!-- SHARED DEBTOR SUMMARY HEADER (MUNCUL DI TAHAP 2 & TAHAP 3+)       -->
+                <!-- ================================================================= -->
+                <section id="sharedDebtorSummaryCard" class="is-hidden surface-card p-4 sm:p-5 space-y-3">
+                    <div class="tkbi-banner-header">
+                        <span>FORM PENILAIAN TKBI</span>
+                        <span id="currentStageStepBadge"
+                            class="px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold">
+                            Tahap 2 &bull; Data Emisi GRK
+                        </span>
+                    </div>
+
+                    <div
+                        class="grid grid-cols-1 md:grid-cols-2 border border-slate-300 rounded-xl overflow-hidden bg-white text-xs">
+                        <!-- Left Column -->
+                        <div class="divide-y divide-slate-200 md:border-r md:border-slate-200">
+                            <div class="p-3 flex items-start gap-2.5">
+                                <span class="text-slate-500 mt-0.5">&#127970;</span>
+                                <div>
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">NAMA
+                                        DEBITUR</div>
+                                    <div id="sumNamaDebitur" class="font-bold text-slate-900 mt-0.5">PT Bangsa Bunga
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-3 flex items-start gap-2.5">
+                                <span class="text-slate-500 mt-0.5">&#128188;</span>
+                                <div>
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">
+                                        KATEGORI USAHA</div>
+                                    <div id="sumKategoriUsaha" class="font-bold text-slate-900 mt-0.5">Non UMKM</div>
+                                </div>
+                            </div>
+                            <div class="p-3 flex items-start gap-2.5">
+                                <span class="text-slate-500 mt-0.5">&#127919;</span>
+                                <div>
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">EO
+                                        UTAMA</div>
+                                    <div id="sumEoUtama" class="font-bold text-slate-900 mt-0.5">EO 2</div>
+                                </div>
+                            </div>
+                            <div class="p-3 flex items-start gap-2.5">
+                                <span
+                                    class="w-4 h-4 rounded-full bg-slate-900 text-white inline-flex items-center justify-center text-[10px] font-serif font-bold shrink-0 mt-0.5">i</span>
+                                <div>
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">
+                                        DEFINISI AKTIVITAS</div>
+                                    <div id="sumDefinisi" class="text-slate-700 mt-0.5 leading-relaxed">
+                                        Budidaya tanaman pertanian semusim dengan pengelolaan lahan terukur dan
+                                        dokumentasi rantai pasok.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="divide-y divide-slate-200 border-t md:border-t-0 border-slate-200">
+                            <div class="p-3 flex items-start gap-2.5">
+                                <span class="text-slate-500 mt-0.5">&#128101;</span>
+                                <div>
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">NAMA
+                                        GRUP</div>
+                                    <div id="sumNamaGrup" class="font-bold text-slate-900 mt-0.5">CB1G</div>
+                                </div>
+                            </div>
+                            <div class="p-3 flex items-start gap-2.5">
+                                <span class="text-slate-500 mt-0.5">&#127758;</span>
+                                <div>
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">
+                                        SEKTOR</div>
+                                    <div id="sumSektor" class="font-bold text-slate-900 mt-0.5">Pertanian, Kehutanan,
+                                        dan Perikanan (AFF)</div>
+                                </div>
+                            </div>
+                            <div class="p-3 flex items-start gap-2.5">
+                                <span class="text-slate-500 mt-0.5">&#128202;</span>
+                                <div>
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">Kode
+                                        Sektor KBLI</div>
+                                    <div id="sumKodeKbli" class="font-bold text-slate-900 mt-0.5">01111 - Pertanian
+                                        Jagung</div>
+                                </div>
+                            </div>
+                            <div class="p-3 flex items-start gap-2.5">
+                                <span class="text-slate-500 mt-0.5">&#128269;</span>
+                                <div>
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">
+                                        METODE ANALISIS</div>
+                                    <div id="sumMetodeAnalisis" class="font-extrabold text-[#006072] mt-0.5">Analisis
+                                        TSC</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================================================================= -->
+                <!-- TAHAP 2: DATA PERHITUNGAN EMISI GAS RUMAH KACA (SLIDES 8, 9, 10)  -->
+                <!-- ================================================================= -->
+                <section id="stage2EmissionSection" class="is-hidden surface-card p-5 sm:p-7 space-y-5">
+
+                    <!-- Pertanyaan Utama Emisi -->
+                    <div
+                        class="p-5 sm:p-6 rounded-xl border-2 border-[#00A8A8]/50 bg-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <h2 class="text-sm sm:text-base font-extrabold text-slate-900 m-0">
+                            Apakah sudah terdapat data perhitungan Emisi dari debitur?
+                        </h2>
+
+                        <div class="flex items-center gap-6 shrink-0">
+                            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                                <input type="radio" name="hasEmissionRadio" value="YA"
+                                    onchange="handleEmissionAvailabilityChange('YA')"
+                                    class="w-5 h-5 accent-[#006072] cursor-pointer" />
+                                <span class="text-sm sm:text-base font-extrabold text-slate-900">Ya</span>
+                            </label>
+
+                            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                                <input type="radio" name="hasEmissionRadio" value="TIDAK"
+                                    onchange="handleEmissionAvailabilityChange('TIDAK')"
+                                    class="w-5 h-5 accent-[#006072] cursor-pointer" />
+                                <span class="text-sm sm:text-base font-extrabold text-slate-900">Tidak</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- SUB-FORM JIKA MEMILIH "YA" (INPUT REAL-TIME DEBITUR - SLIDE 9) -->
+                    <div id="emissionFormYa"
+                        class="is-hidden p-5 sm:p-6 rounded-xl border-2 border-[#00A8A8]/50 bg-white space-y-4">
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 m-0">
+                            Silahkan input data Emisi Gas Rumah Kaca
+                        </h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 text-xs">
+                            <!-- Column 1 -->
+                            <div class="space-y-3.5">
+                                <div>
+                                    <label for="emScope1Input" class="block font-bold text-slate-900 mb-1">
+                                        Emisi Scope 1 (tCO2e) <span class="text-rose-600 text-[10px]">*(Wajib
+                                            diisi)</span>
+                                    </label>
+                                    <input id="emScope1Input" type="number" min="0" step="any" value="0"
+                                        oninput="recalcEmissionYa()" class="tkbi-input-editable" />
+                                    <span class="autofill-tag">*(Isi dengan "0" jika data tidak tersedia)</span>
+                                </div>
+
+                                <div>
+                                    <label for="emScope2Input" class="block font-bold text-slate-900 mb-1">
+                                        Emisi Scope 2 (tCO2e) <span class="text-rose-600 text-[10px]">*(Wajib
+                                            diisi)</span>
+                                    </label>
+                                    <input id="emScope2Input" type="number" min="0" step="any" value="0"
+                                        oninput="recalcEmissionYa()" class="tkbi-input-editable" />
+                                    <span class="autofill-tag">*(Isi dengan "0" jika data tidak tersedia)</span>
+                                </div>
+
+                                <div>
+                                    <label for="emScope3Input" class="block font-bold text-slate-900 mb-1">
+                                        Emisi Scope 3 (tCO2e) <span class="text-rose-600 text-[10px]">*(Wajib
+                                            diisi)</span>
+                                    </label>
+                                    <input id="emScope3Input" type="number" min="0" step="any" value="0"
+                                        oninput="recalcEmissionYa()" class="tkbi-input-editable" />
+                                    <span class="autofill-tag">*(Isi dengan "0" jika data tidak tersedia)</span>
+                                </div>
+                            </div>
+
+                            <!-- Column 2 -->
+                            <div class="space-y-3.5">
+                                <div>
+                                    <label for="emReductionInput" class="block font-bold text-slate-900 mb-1">
+                                        Jumlah Pengurangan Emisi (tCO2e) <span class="text-rose-600 text-[10px]">*(Wajib
+                                            diisi)</span>
+                                    </label>
+                                    <input id="emReductionInput" type="number" min="0" step="any" value="0"
+                                        oninput="recalcEmissionYa()" class="tkbi-input-editable" />
+                                    <span class="autofill-tag">*(Isi dengan "0" jika data tidak tersedia)</span>
+                                </div>
+
+                                <div>
+                                    <label class="block font-bold text-slate-900 mb-1">
+                                        Total Emisi Debitur (tCO2e)
+                                    </label>
+                                    <div id="emTotalYaDisplay" class="tkbi-autofill-box font-extrabold text-slate-900">0
+                                    </div>
+                                    <span class="autofill-tag">Otomatis Terisi</span>
+                                </div>
+
+                                <div>
+                                    <label for="emVerifierSelect" class="block font-bold text-slate-900 mb-1">
+                                        Verifikator Emisi Pembiayaan <span class="text-rose-600 text-[10px]">*(Wajib
+                                            diisi)</span>
+                                    </label>
+                                    <select id="emVerifierSelect" onchange="syncEmissionToState()"
+                                        class="tkbi-input-editable cursor-pointer">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="YA">YA</option>
+                                        <option value="TIDAK">TIDAK</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Column 3 -->
+                            <div class="space-y-3.5 flex flex-col justify-between">
+                                <div>
+                                    <label for="emTierSelect" class="block font-bold text-slate-900 mb-1">
+                                        Kualitas Data Emisi <span class="text-rose-600 text-[10px]">*(Wajib
+                                            diisi)</span>
+                                    </label>
+                                    <select id="emTierSelect" onchange="syncEmissionToState()"
+                                        class="tkbi-input-editable cursor-pointer">
+                                        <option value="">-- Pilih Kualitas Data Emisi --</option>
+                                        <option value="Tier 1">Tier 1 (Data emisi disampaikan oleh nasabah / calon
+                                            nasabah dan terverifikasi oleh pihak ketiga)</option>
+                                        <option value="Tier 2">Tier 2 (Data emisi didapatkan dari laporan publik,
+                                            misalnya laporan keuangan, sustainability report, dan lain sebagainya)
+                                        </option>
+                                        <option value="Tier 3">Tier 3 (Data emisi dihitung menggunakan data aktivitas
+                                            fisik nasabah dengan faktor emisi spesifik)</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex justify-end pt-4">
+                                    <button type="button" onclick="saveEmissionDraft()"
+                                        class="btn-teal-action px-6 py-2">
+                                        Simpan
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUB-FORM JIKA MEMILIH "TIDAK" (PROYEKSI OTOMATIS ESG TIER 4 - SLIDE 10) -->
+                    <div id="emissionFormTidak"
+                        class="is-hidden p-5 sm:p-6 rounded-xl border-2 border-[#00A8A8]/50 bg-white space-y-4">
+                        <div
+                            class="p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs sm:text-sm font-bold text-slate-900">
+                            Data emisi telah diproyeksikan otomatis oleh ESG. Data ini bersifat estimasi sektoral dan
+                            bukan kondisi real-time dari debitur.
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 text-xs">
+                            <!-- Column 1 -->
+                            <div class="space-y-3.5">
+                                <div>
+                                    <label for="projRevenueInput" class="block font-bold text-slate-900 mb-1">
+                                        Pendapatan Nasabah (Rp) <span class="text-rose-600 text-[10px]">*(Wajib
+                                            diisi)</span>
+                                    </label>
+                                    <input id="projRevenueInput" type="number" min="0" step="1000000" value="800000000"
+                                        oninput="recalcEmissionProjected()" class="tkbi-input-editable" />
+                                </div>
+
+                                <div>
+                                    <label for="projAssetInput" class="block font-bold text-slate-900 mb-1">
+                                        Aset (Rp) <span class="text-rose-600 text-[10px]">*(Wajib diisi)</span>
+                                    </label>
+                                    <input id="projAssetInput" type="number" min="0" step="1000000" value="1000000000"
+                                        oninput="recalcEmissionProjected()" class="tkbi-input-editable" />
+                                    <span class="autofill-tag">*(Isi dengan "0" jika data tidak tersedia)</span>
+                                </div>
+
+                                <div>
+                                    <label class="block font-bold text-slate-900 mb-1">Emisi Scope 1 (tCO2e)</label>
+                                    <div id="projScope1Display" class="tkbi-autofill-box">120</div>
+                                    <span class="autofill-tag">Otomatis Terisi</span>
+                                </div>
+                            </div>
+
+                            <!-- Column 2 -->
+                            <div class="space-y-3.5">
+                                <div>
+                                    <label class="block font-bold text-slate-900 mb-1">Emisi Scope 2 (tCO2e)</label>
+                                    <div id="projScope2Display" class="tkbi-autofill-box">450</div>
+                                    <span class="autofill-tag">Otomatis Terisi</span>
+                                </div>
+
+                                <div>
+                                    <label class="block font-bold text-slate-900 mb-1">Emisi Scope 3 (tCO2e)</label>
+                                    <div id="projScope3Display" class="tkbi-autofill-box">630</div>
+                                    <span class="autofill-tag">Otomatis Terisi</span>
+                                </div>
+
+                                <div>
+                                    <label class="block font-bold text-slate-900 mb-1">Jumlah Pengurangan Emisi
+                                        (tCO2e)</label>
+                                    <div id="projReductionDisplay" class="tkbi-autofill-box">80</div>
+                                    <span class="autofill-tag">Otomatis Terisi</span>
+                                </div>
+                            </div>
+
+                            <!-- Column 3 -->
+                            <div class="space-y-3.5 flex flex-col justify-between">
+                                <div class="space-y-3.5">
+                                    <div>
+                                        <label class="block font-bold text-slate-900 mb-1">Total Emisi Debitur
+                                            (tCO2e)</label>
+                                        <div id="projTotalDisplay"
+                                            class="tkbi-autofill-box font-extrabold text-slate-900">1200</div>
+                                        <span class="autofill-tag">Otomatis Terisi</span>
+                                    </div>
+
+                                    <div>
+                                        <label class="block font-bold text-slate-900 mb-1">
+                                            Verifikator Emisi Pembiayaan <span class="text-rose-600 text-[10px]">*(Tidak
+                                                dapat diubah)</span>
+                                        </label>
+                                        <div class="tkbi-autofill-box text-slate-700">Tidak</div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block font-bold text-slate-900 mb-1">
+                                            Kualitas Data Emisi <span class="text-rose-600 text-[10px]">*(Tidak dapat
+                                                diubah)</span>
+                                        </label>
+                                        <div class="tkbi-autofill-box text-slate-700">Tier 4</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-end pt-2">
+                                    <button type="button" onclick="saveEmissionDraft()"
+                                        class="btn-teal-action px-6 py-2">
+                                        Simpan
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Navigation -->
+                    <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs text-slate-500">Pilih <strong>Ya</strong> atau <strong>Tidak</strong> untuk
+                            mengaktifkan tombol Selanjutnya.</span>
+                        <div class="flex items-center gap-2.5">
+                            <button type="button" onclick="resetToStage1()" class="btn-grey-action">
+                                <span>&#8634;</span>
+                                <span>Kembali Ke Awal</span>
+                            </button>
+                            <button type="button" id="btnStage2Next" disabled onclick="startCriteriaFlow()"
+                                class="btn-teal-action">
+                                <span>Selanjutnya</span>
+                                <span>&rarr;</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================================================================= -->
+                <!-- TAHAP 3+: DECISION TREE KRITERIA (TSC / SDT / KONSUMTIF)          -->
+                <!-- ================================================================= -->
+                <section id="stage3CriteriaSection" class="is-hidden surface-card p-5 sm:p-7 space-y-5">
+
+                    <!-- Flow Progress & Quick Simulation Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="criteriaFlowBadge"
+                                class="px-3 py-1 rounded-full bg-[#006072] text-white text-xs font-extrabold uppercase">
+                                ALUR TSC &bull; LANGKAH 1
+                            </span>
+                            <span id="criteriaFlowSubtext" class="text-xs font-semibold text-slate-600">
+                                Penilaian Kriteria Teknis (Technical Screening Criteria)
+                            </span>
+                        </div>
+
+                        <!-- 1-Click Simulation Helper for Testers -->
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <span class="font-bold text-slate-500">Isi Otomatis (Simulasi):</span>
+                            <button type="button" onclick="simulateCriteriaStep('ALL_YA')"
+                                class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold cursor-pointer">
+                                &#10003; Lolos (YA Semua)
+                            </button>
+                            <button type="button" onclick="simulateCriteriaStep('ANY_TIDAK')"
+                                class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 font-bold cursor-pointer">
+                                &#10005; Tidak Terpenuhi (TIDAK)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Konsumtif Category Switcher (Only visible when Flow = KONSUMTIF) -->
+                    <div id="konsumtifCategorySwitcher"
+                        class="is-hidden p-3.5 rounded-xl bg-teal-50 border border-teal-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+                        <div>
+                            <span class="font-extrabold text-[#006072] block">Penilaian Konsumtif (Pilih 1 Sektor Produk
+                                Debitur):</span>
+                            <span class="text-slate-600">Sesuai alur Konsumtif, penilaian hanya dilakukan pada 1
+                                kategori pembiayaan nasabah tanpa DNSH, RMT, maupun Aspek Sosial.</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="btnKonsumtifCat_2a" onclick="switchKonsumtifCategory('2a')"
+                                class="px-3 py-1.5 rounded-lg font-bold border cursor-pointer">
+                                2a. Rumah Berkelanjutan
+                            </button>
+                            <button type="button" id="btnKonsumtifCat_2b" onclick="switchKonsumtifCategory('2b')"
+                                class="px-3 py-1.5 rounded-lg font-bold border cursor-pointer">
+                                2b. Kendaraan Listrik
+                            </button>
+                            <button type="button" id="btnKonsumtifCat_2c" onclick="switchKonsumtifCategory('2c')"
+                                class="px-3 py-1.5 rounded-lg font-bold border cursor-pointer">
+                                2c. Produk Ramah Lingkungan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Criteria Checklist Body -->
+                    <div id="criteriaDynamicContainer"
+                        class="p-4 sm:p-5 rounded-xl border-2 border-[#00A8A8]/50 bg-white space-y-5">
+                        <!-- Rendered dynamically via JS according to active step -->
+                    </div>
+
+                    <!-- Live Interim Result Box -->
+                    <div id="interimStatusContainer"
+                        class="px-4 py-2.5 rounded-lg bg-slate-100 border border-slate-300 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="font-bold text-slate-600">
+                            Hasil Penilaian Sementara:
+                            <strong id="interimStatusText" class="ml-1.5 text-slate-800">Belum Lengkap</strong>
+                        </span>
+                        <span id="interimNextBranchHint" class="text-[11px] font-semibold text-[#006072]">
+                            Lengkapi pilihan YA / TIDAK pada setiap butir di atas.
+                        </span>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <button type="button" onclick="resetToStage1()" class="btn-grey-action">
+                            <span>&#8634;</span>
+                            <span>Kembali Ke Awal</span>
+                        </button>
+
+                        <div class="flex items-center gap-2.5">
+                            <button type="button" onclick="handleCriteriaPrevStep()"
+                                class="px-4 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-400 text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
+                                <span>&larr;</span>
+                                <span>Sebelumnya</span>
+                            </button>
+                            <button type="button" id="btnCriteriaNextStep" onclick="handleCriteriaNextStep()"
+                                class="btn-teal-action">
+                                <span>Selanjutnya</span>
+                                <span>&rarr;</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================================================================= -->
+                <!-- TAHAP AKHIR A: RINGKASAN HASIL PENILAIAN (SLIDE 18)               -->
+                <!-- ================================================================= -->
+                <section id="stage4SummarySection" class="is-hidden surface-card p-5 sm:p-7 space-y-5">
+
+                    <!-- Update Comparison Banner (Only shown when in Update Mode) -->
+                    <div id="updateComparisonBox"
+                        class="is-hidden p-4 rounded-xl bg-amber-50 border border-amber-300 space-y-2 text-xs">
+                        <div class="font-extrabold text-amber-900 uppercase tracking-wider">
+                            Ringkasan Perubahan Hasil Update Penilaian
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="p-2.5 rounded-lg bg-white border border-amber-200">
+                                <span class="text-slate-500 block">Klasifikasi Sebelumnya:</span>
+                                <strong id="cmpPrevResult" class="text-sm text-slate-900">TRANSISI</strong>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-white border border-amber-200">
+                                <span class="text-slate-500 block">Klasifikasi Terbaru (Update):</span>
+                                <strong id="cmpNewResult" class="text-sm text-[#006072]">HIJAU</strong>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-white border border-amber-200">
+                                <span class="text-slate-500 block">Alasan Perubahan:</span>
+                                <strong id="cmpReasonText" class="text-slate-800">-</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Aktivitas Table (Matches Slide 18) -->
+                    <div class="border border-slate-300 rounded-xl overflow-hidden bg-white p-4 sm:p-6 space-y-4">
+                        <h2 class="text-sm sm:text-base font-extrabold text-rose-700 m-0">
+                            Ringkasan Aktivitas
+                        </h2>
+
+                        <div class="divide-y divide-slate-200 text-xs">
+                            <div class="py-2.5 grid grid-cols-12">
+                                <span class="col-span-5 sm:col-span-4 font-semibold text-slate-700">Nama Group</span>
+                                <span id="resNamaGroup" class="col-span-7 sm:col-span-8 font-bold text-slate-900">:
+                                    CB1G</span>
+                            </div>
+                            <div class="py-2.5 grid grid-cols-12">
+                                <span class="col-span-5 sm:col-span-4 font-semibold text-slate-700">Nama Debitur</span>
+                                <span id="resNamaDebitur" class="col-span-7 sm:col-span-8 font-bold text-slate-900">: PT
+                                    Bangsa Bunga</span>
+                            </div>
+                            <div class="py-2.5 grid grid-cols-12">
+                                <span class="col-span-5 sm:col-span-4 font-semibold text-slate-700">Skala Usaha</span>
+                                <span id="resSkalaUsaha" class="col-span-7 sm:col-span-8 font-bold text-slate-900">: Non
+                                    UMKM</span>
+                            </div>
+                            <div class="py-2.5 grid grid-cols-12">
+                                <span class="col-span-5 sm:col-span-4 font-semibold text-slate-700">Sektor</span>
+                                <span id="resSektor" class="col-span-7 sm:col-span-8 font-bold text-slate-900">:
+                                    Pertanian, Kehutanan, dan Kelautan (AFF)</span>
+                            </div>
+                            <div class="py-2.5 grid grid-cols-12">
+                                <span class="col-span-5 sm:col-span-4 font-semibold text-slate-700">KBLI Level 1</span>
+                                <span id="resKbli1" class="col-span-7 sm:col-span-8 font-medium text-slate-800">: A -
+                                    Pertanian, Kehutanan dan Perikanan (AFF)</span>
+                            </div>
+                            <div class="py-2.5 grid grid-cols-12">
+                                <span class="col-span-5 sm:col-span-4 font-semibold text-slate-700">KBLI Level 2</span>
+                                <span id="resKbli2" class="col-span-7 sm:col-span-8 font-medium text-slate-800">: 01 -
+                                    Pertanian Tanaman, Peternakan, Perburuan dan Kegiatan YBDI</span>
+                            </div>
+                            <div class="py-2.5 grid grid-cols-12">
+                                <span class="col-span-5 sm:col-span-4 font-semibold text-slate-700">KBLI Level 3</span>
+                                <span id="resKbli3" class="col-span-7 sm:col-span-8 font-medium text-slate-800">: 011 -
+                                    Pertanian Tanaman Semusim</span>
+                            </div>
+                            <div class="py-2.5 grid grid-cols-12">
+                                <span class="col-span-5 sm:col-span-4 font-semibold text-slate-700">KBLI Level 4</span>
+                                <span id="resKbli4" class="col-span-7 sm:col-span-8 font-medium text-slate-800">: 0111 -
+                                    Pertanian Serealia (Bukan Padi), Aneka Kacang dan Biji-Bijian Penghasil
+                                    Minyak</span>
+                            </div>
+                            <div class="py-2.5 grid grid-cols-12">
+                                <span class="col-span-5 sm:col-span-4 font-semibold text-slate-700">KBLI Level 5</span>
+                                <span id="resKbli5" class="col-span-7 sm:col-span-8 font-bold text-slate-900">: 01111 -
+                                    Pertanian Jagung</span>
+                            </div>
+                            <div class="py-2.5 grid grid-cols-12">
+                                <span id="resEoLabel"
+                                    class="col-span-5 sm:col-span-4 font-semibold text-slate-700">Tujuan EO Utama</span>
+                                <span id="resEoValue" class="col-span-7 sm:col-span-8 font-bold text-slate-900">: EO
+                                    2</span>
+                            </div>
+                        </div>
+
+                        <!-- Result Classification Full-Width Banner -->
+                        <div class="pt-3 space-y-2">
+                            <div id="resHeadlineText" class="text-xs sm:text-sm font-extrabold text-slate-900">
+                                Hasil Penilaian: Transisi
+                            </div>
+                            <div id="resLargeBanner" class="result-banner-transisi">
+                                TRANSISI
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3 Action Buttons at Bottom-Right (Selesai, Detail ->, Unduh ↓) -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <button type="button" onclick="handleCriteriaPrevStep()" class="btn-grey-action">
+                            <span>&larr;</span>
+                            <span>Kembali ke Penilaian</span>
+                        </button>
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button type="button" id="btnFinishAssessment" onclick="openConfirmFinishModal()"
+                                class="btn-teal-action px-5 py-2.5">
+                                <span>Selesai</span>
+                            </button>
+                            <button type="button" onclick="openDetailedReportView()"
+                                class="px-5 py-2.5 rounded-lg bg-amber-400 hover:bg-amber-500 text-white text-xs font-extrabold border-0 cursor-pointer inline-flex items-center gap-1.5 shadow-2xs">
+                                <span>Detail</span>
+                                <span>&rarr;</span>
+                            </button>
+                            <button type="button" onclick="downloadAssessmentReport()"
+                                class="px-5 py-2.5 rounded-lg bg-amber-400 hover:bg-amber-500 text-white text-xs font-extrabold border-0 cursor-pointer inline-flex items-center gap-1.5 shadow-2xs">
+                                <span>Unduh</span>
+                                <span>&darr;</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================================================================= -->
+                <!-- TAHAP AKHIR B: LAPORAN DETAIL HASIL PENILAIAN (SLIDES 19 & 20)    -->
+                <!-- ================================================================= -->
+                <section id="stage4ReportDetailSection" class="is-hidden surface-card p-5 sm:p-7 space-y-6">
+
+                    <!-- Printable Report Container -->
+                    <div
+                        class="max-w-4xl mx-auto border border-slate-300 rounded-xl overflow-hidden bg-white shadow-sm">
+                        <!-- Dark Green Header Banner (Matches Slide 19) -->
+                        <div class="bg-[#065F46] text-white px-6 py-5 text-center">
+                            <h2 id="repMainTitle"
+                                class="text-base sm:text-lg font-extrabold tracking-wide uppercase m-0">
+                                LAPORAN HASIL PENILAIAN TSC / TKBI
+                            </h2>
+                            <p id="repSubtitle" class="text-xs text-emerald-100 m-0 mt-1">
+                                Taksonomi Keuangan Berkelanjutan Indonesia (TKBI) - Technical Screening Criteria
+                            </p>
+                        </div>
+
+                        <div class="p-6 sm:p-8 space-y-6 text-xs">
+                            <!-- Ringkasan Aktivitas + Data Emisi -->
+                            <div>
+                                <h3 class="text-sm font-extrabold text-[#065F46] border-b border-slate-200 pb-2 mb-3">
+                                    Ringkasan Aktivitas &amp; Profil Emisi GRK
+                                </h3>
+
+                                <div class="divide-y divide-slate-100">
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">Nama Group</span>
+                                        <span id="repGroup" class="col-span-7 text-slate-900">CB1G</span>
+                                    </div>
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">Nama Debitur</span>
+                                        <span id="repDebtor" class="col-span-7 font-bold text-slate-900">PT Bangsa
+                                            Bunga</span>
+                                    </div>
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">Skala Usaha</span>
+                                        <span id="repScale" class="col-span-7 text-slate-900">Non UMKM</span>
+                                    </div>
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">Sektor</span>
+                                        <span id="repSector" class="col-span-7 text-slate-900">Pertanian, Kehutanan dan
+                                            Kelautan (AFF)</span>
+                                    </div>
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">KBLI Level 1</span>
+                                        <span id="repKbli1" class="col-span-7 text-slate-800">A - Pertanian, Kehutanan
+                                            dan Perikanan (AFF)</span>
+                                    </div>
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">KBLI Level 2</span>
+                                        <span id="repKbli2" class="col-span-7 text-slate-800">01 - Pertanian Tanaman,
+                                            Peternakan, Perburuan dan Kegiatan YBDI</span>
+                                    </div>
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">KBLI Level 3</span>
+                                        <span id="repKbli3" class="col-span-7 text-slate-800">011 - Pertanian Tanaman
+                                            Semusim</span>
+                                    </div>
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">KBLI Level 4</span>
+                                        <span id="repKbli4" class="col-span-7 text-slate-800">0111 - Pertanian Serealia
+                                            (Bukan Padi)</span>
+                                    </div>
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">KBLI Level 5</span>
+                                        <span id="repKbli5" class="col-span-7 font-bold text-slate-900">01111 -
+                                            Pertanian Jagung</span>
+                                    </div>
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">Tujuan EO Utama /
+                                            Kategori</span>
+                                        <span id="repEo" class="col-span-7 font-bold text-slate-900">EO 2</span>
+                                    </div>
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">Emisi Cakupan 1</span>
+                                        <span id="repScope1" class="col-span-7 font-mono text-slate-900">120
+                                            tCO2e</span>
+                                    </div>
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">Emisi Cakupan 2</span>
+                                        <span id="repScope2" class="col-span-7 font-mono text-slate-900">450
+                                            tCO2e</span>
+                                    </div>
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">Emisi Cakupan 3</span>
+                                        <span id="repScope3" class="col-span-7 font-mono text-slate-900">630
+                                            tCO2e</span>
+                                    </div>
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">Total Emisi Debitur</span>
+                                        <span id="repTotalEmission"
+                                            class="col-span-7 font-mono font-bold text-slate-900">1200 tCO2e</span>
+                                    </div>
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">Jumlah Pengurangan
+                                            Emisi</span>
+                                        <span id="repReduction" class="col-span-7 font-mono text-slate-900">80
+                                            tCO2e</span>
+                                    </div>
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">Total Emisi Pembiayaan per
+                                            Rekening / Fasilitas</span>
+                                        <span id="repFinancedEmission"
+                                            class="col-span-7 font-mono font-bold text-[#006072]">360 tCO2e</span>
+                                    </div>
+                                    <div class="py-2 grid grid-cols-12">
+                                        <span class="col-span-5 font-bold text-slate-700">Kualitas Data Emisi &amp;
+                                            Verifikator</span>
+                                        <span id="repTierVerifier" class="col-span-7 font-semibold text-slate-900">Tier
+                                            4 &bull; Verifikator: Tidak</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Highlighted Classification Banner (Slide 20) -->
+                            <div id="repBannerBox" class="p-4 rounded-xl bg-amber-400 text-white text-center space-y-1">
+                                <div id="repBannerSmall" class="text-xs font-bold">Hasil Penilaian: TRANSISI</div>
+                                <div id="repBannerLarge" class="text-lg font-black tracking-wider underline">TRANSISI
+                                </div>
+                            </div>
+
+                            <!-- Hasil Per-Posisi Penilaian Table (Slide 20) -->
+                            <div class="space-y-2.5">
+                                <h3 id="repPositionTitle" class="text-sm font-extrabold text-[#065F46] m-0">
+                                    Hasil Per-Posisi Penilaian
+                                </h3>
+
+                                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                                    <table class="w-full text-left border-collapse">
+                                        <thead>
+                                            <tr
+                                                class="bg-slate-100 border-b border-slate-200 text-[#065F46] font-extrabold">
+                                                <th class="py-2.5 px-3.5">Kategori</th>
+                                                <th class="py-2.5 px-3.5">Kriteria Penilaian</th>
+                                                <th class="py-2.5 px-3.5">Detail Keterangan</th>
+                                                <th class="py-2.5 px-3.5 text-center w-36">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="repPositionsTableBody" class="divide-y divide-slate-200">
+                                            <!-- Rendered dynamically via JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Back to Summary Button -->
+                    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+                        <button type="button" onclick="backToSummaryView()"
+                            class="px-4 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-400 text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
+                            <span>&larr;</span>
+                            <span>Sebelumnya</span>
+                        </button>
+
+                        <button type="button" onclick="downloadAssessmentReport()" class="btn-teal-action">
+                            <span>Unduh Laporan</span>
+                            <span>&darr;</span>
+                        </button>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- MODAL 1: KONFIRMASI SIMPAN PENILAIAN / UPDATE PENILAIAN                 -->
+    <!-- ======================================================================= -->
+    <div id="confirmFinishModal" class="is-hidden modal-backdrop">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-[#006072] text-white flex items-center justify-between">
+                <h3 id="confirmModalTitle" class="text-base font-bold m-0">Konfirmasi Penyelesaian Penilaian</h3>
+                <button type="button" onclick="closeModal('confirmFinishModal')"
+                    class="text-white/80 hover:text-white bg-transparent border-0 cursor-pointer text-2xl leading-none">&times;</button>
+            </div>
+            <div class="p-6 space-y-3 text-xs sm:text-sm text-slate-700">
+                <p id="confirmModalBody" class="m-0 leading-relaxed"></p>
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                    Setelah disimpan, status nasabah pada dropdown <strong>NAMA DEBITUR</strong> akan berubah menjadi
+                    <strong>Hijau (Sudah dilakukan penilaian)</strong> beserta ikon pensil (<strong>&#9998;</strong>)
+                    untuk keperluan pembaruan di kemudian hari.
+                </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2.5">
+                <button type="button" onclick="closeModal('confirmFinishModal')"
+                    class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold cursor-pointer">
+                    Batal
+                </button>
+                <button type="button" onclick="finalizeAndSaveDebtorAssessment()" class="btn-teal-action px-5 py-2">
+                    Ya, Simpan &amp; Kirim ke Review
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- MODAL 2: PANDUAN TKBI (REFERENSI 3 ALUR & TIER EMISI)                   -->
+    <!-- ======================================================================= -->
+    <div id="guideModal" class="is-hidden modal-backdrop">
+        <div
+            class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-[#006072] text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold m-0">Panduan Alur Penilaian TKBI (TSC, SDT, &amp;
+                        Konsumtif)</h3>
+                    <p class="text-xs text-teal-100 m-0 mt-0.5">Referensi Cepat Unit Bisnis &bull; Taksonomi Keuangan
+                        Berkelanjutan Indonesia</p>
+                </div>
+                <button type="button" onclick="closeModal('guideModal')"
+                    class="text-white/80 hover:text-white bg-transparent border-0 cursor-pointer text-2xl leading-none">&times;</button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 space-y-1">
+                        <span class="font-extrabold text-[#006072] block">1. Alur TSC (Wholesale)</span>
+                        <p class="m-0 leading-relaxed">
+                            Cek <strong>EO Utama Hijau</strong> &rarr; jika Tidak, cek <strong>EO Utama
+                                Transisi</strong> (rencana 5 tahun). Kemudian wajib lolos <strong>DNSH</strong> (atau
+                            RMT 2a/2b/2c) dan <strong>Aspek Sosial</strong>.
+                        </p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
+                        <span class="font-extrabold text-amber-900 block">2. Alur SDT (Nasabah UMKM)</span>
+                        <p class="m-0 leading-relaxed">
+                            Cek <strong>EO Utama SDT</strong> &rarr; jika Tidak, langsung <em>Tidak Memenuhi
+                                Klasifikasi</em>. Jika Ya, lanjut <strong>DNSH</strong> (jika lolos via RMT 2c 5 tahun
+                            menjadi <em>Transisi</em>) dan <strong>Aspek Sosial</strong>.
+                        </p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+                        <span class="font-extrabold text-emerald-900 block">3. Alur Konsumtif (PFG / MAG)</span>
+                        <p class="m-0 leading-relaxed">
+                            Hanya menilai <strong>1 kategori produk</strong> debitur (2a. Rumah Berkelanjutan, 2b.
+                            Kendaraan Listrik, atau 2c. Produk Ramah Lingkungan) tanpa DNSH, RMT, maupun Sosial.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <span class="font-extrabold text-slate-900 block">Kualitas Data Emisi GRK (Tier 1 &ndash; Tier
+                        4)</span>
+                    <ul class="m-0 pl-4 space-y-1">
+                        <li><strong>Tier 1:</strong> Data emisi langsung dari nasabah dan terverifikasi pihak ketiga
+                            independen.</li>
+                        <li><strong>Tier 2:</strong> Data emisi dari laporan publik resmi (Sustainability Report /
+                            Annual Report).</li>
+                        <li><strong>Tier 3:</strong> Dihitung dari data aktivitas fisik nasabah menggunakan faktor emisi
+                            spesifik.</li>
+                        <li><strong>Tier 4:</strong> Estimasi sektoral otomatis oleh sistem ESG berdasarkan Pendapatan
+                            &amp; Aset nasabah.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button type="button" onclick="closeModal('guideModal')" class="btn-teal-action px-5 py-2">Tutup
+                    Panduan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- TOP-RIGHT TOAST NOTIFICATION CONTAINER                                  -->
+    <!-- ======================================================================= -->
+    <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none">
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- JAVASCRIPT ENGINE: 3 FLOWCHARTS (TSC, SDT, KONSUMTIF) + UPDATE MODE     -->
+    <!-- ======================================================================= -->
+    <script src="../assets/halamanBisnis-penilaian-2.js"></script>
+<script src="../assets/assessment-bridge.js"></script>
+<script src="../assets/session-profile.js"></script>
+</body>
+
+</html>

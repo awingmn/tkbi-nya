@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<script src="../assets/demo-data.js"></script>
+<script src="../assets/model.js"></script>
+<script src="../assets/seed.js"></script>
+<script src="../assets/export.js"></script>
+<script src="../assets/integration.js"></script>
+<script src="../assets/guard.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TKBI ASSESSMENT — Dashboard Monitoring Portofolio (Unit ESG)</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Tailwind Configuration for Brand Colors & Font -->
+  <script src="../assets/halamanESG-overview-1.js"></script>
+
+  <link rel="stylesheet" href="../assets/halamanESG-overview-1.css">
+<link rel="stylesheet" href="../assets/navigation.css">
+</head>
+
+<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-tealBrand selection:text-white">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobileBackdrop" onclick="toggleSidebar()"
+    class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden transition-opacity"></div>
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- ===================================================================== -->
+    <!-- 1. SIDEBAR NAVIGASI (DEEP TEAL #006072)                               -->
+    <!-- ===================================================================== -->
+    <aside id="sidebar"
+      class="fixed inset-y-0 left-0 z-40 w-64 bg-[#006072] text-white flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-200 ease-in-out shadow-xl lg:shadow-none">
+      <div>
+        <!-- Brand Header -->
+        <div class="px-5 py-6 border-b border-white/15 flex items-center justify-between">
+          <div class="w-full text-center lg:text-left">
+            <div class="inline-flex items-center gap-2.5">
+              <div
+                class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shadow-inner">
+                <svg class="tkbi-brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h20M4 3v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3M12 17v4m-6 0h12M8 13v-2m4 2V8m4 5V6"/></svg>
+              </div>
+              <div class="leading-tight tracking-tight">
+                <span class="block text-lg font-extrabold brand-logo-top">TKBI</span>
+                <span class="block text-sm font-extrabold tracking-wider brand-logo-bottom">ASSESSMENT</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="toggleSidebar()"
+            class="lg:hidden p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10" aria-label="Tutup Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Navigation Menu List (Unit ESG) -->
+        <nav class="px-3 py-5 space-y-1.5" aria-label="Menu Utama">
+          <!-- Menu: Overview (Active) -->
+          <button onclick="window.location.href='overview.html'"
+            class="tkbi-menu-item" aria-current="page">
+            <span class="flex items-center gap-3">
+              <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span>Ikhtisar</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>
+          </button>
+
+          <!-- Menu: Kelola Kriteria (Khusus Role ESG) -->
+          <button id="menuKelolaKriteria" onclick="window.location.href='kelolaKriteria.html'"
+            class="tkbi-menu-item">
+            <span class="flex items-center gap-3">
+              <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/><path fill="currentColor" d="M8 4v4m8 2v4m-6 2v4"/></svg>
+              <span>Kelola Kriteria</span>
+            </span>
+            <span
+              class="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/15 text-teal-100 font-semibold">ESG</span>
+          </button>
+
+          <!-- Menu: Review -->
+          <button onclick="window.location.href='review.html'"
+            class="tkbi-menu-item">
+            <span class="flex items-center gap-3">
+              <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+              <span id="navReviewText">Validasi ESG</span>
+            </span>
+            <span id="navReviewBadge"
+              class="px-2 py-0.5 text-xs font-bold rounded-full bg-white/15 text-teal-50">189</span>
+          </button>
+
+          <!-- Menu: Rekap -->
+          <button onclick="window.location.href='rekap.html'"
+            class="tkbi-menu-item">
+            <span class="flex items-center gap-3">
+              <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
+              <span>Rekapitulasi</span>
+            </span>
+            <span id="navRekapBadge"
+              class="px-2 py-0.5 text-xs font-bold rounded-full bg-white/15 text-teal-50">2.900</span>
+          </button>
+
+          <!-- Menu: Riwayat -->
+          <button onclick="window.location.href='riwayat.html'"
+            class="tkbi-menu-item">
+            <span class="flex items-center gap-3">
+              <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 6v6h4"/></svg>
+              <span>Riwayat Klasifikasi</span>
+            </span>
+          </button>
+
+          <!-- Menu: Pesan Masuk -->
+          <button onclick="window.location.href='pesanMasuk.html'"
+            class="tkbi-menu-item">
+            <span class="flex items-center gap-3">
+              <svg class="tkbi-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <span>Pesan Masuk</span>
+            </span>
+            <span id="navInboxBadge"
+              class="px-2 py-0.5 text-xs font-bold rounded-full bg-rose-500 text-white shadow-sm">12</span>
+          </button>
+        </nav>
+      </div>
+
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN CONTENT WRAPPER                                                  -->
+    <!-- ===================================================================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- =================================================================== -->
+      <!-- 2. TOP HEADER BAR MODERN (NAMA AKUN ESG DI POJOK KANAN + LOGOUT)     -->
+      <!-- =================================================================== -->
+      <header class="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 sm:px-6 py-3 shadow-sm tkbi-account-header">
+        <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-4 tkbi-header-layout">
+
+          <!-- Left: Mobile Toggle + Breadcrumb & Dynamic Title -->
+          <div class="flex items-center gap-3 min-w-0 tkbi-header-title">
+            <button onclick="toggleSidebar()"
+              class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 shrink-0"
+              aria-label="Buka Menu">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+              </svg>
+            </button>
+            <div class="min-w-0">
+              <div class="tkbi-header-breadcrumb flex items-center gap-1.5 text-xs font-medium text-slate-500 truncate">
+                <span class="text-[#006072] font-semibold">Overview ESG</span>
+                <span>/</span>
+                <span id="headerScopeBreadcrumb" class="truncate">All Group (Konsolidasi Nasional)</span>
+              </div>
+              <h1 class="text-sm sm:text-base xl:text-lg font-bold text-slate-900 tracking-tight truncate">
+                Dashboard Monitoring Portofolio TKBI — Unit ESG
+              </h1>
+            </div>
+          </div>
+
+          <!-- Right: Sync Status, Panduan TKBI, Notification Bell, Logged-In ESG Profile -->
+          <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 ml-auto tkbi-header-controls">
+            <div class="tkbi-header-tools">
+                <!-- Tombol Panduan TKBI -->
+                <button onclick="openGuideModal()"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-semibold border border-slate-200 transition-colors whitespace-nowrap">
+                  <svg class="w-4 h-4 text-[#006072] shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                  </svg>
+                  <span class="hidden sm:inline">Panduan TKBI</span>
+                </button>
+
+                <!-- Ikon Lonceng Notifikasi dengan Badge -->
+                <div class="relative">
+                  <button onclick="toggleNotificationPopover()"
+                    class="relative p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-600 transition-colors"
+                    aria-label="Notifikasi">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M5.85 3.5a.75.75 0 00-1.117-1 9.719 9.719 0 00-2.348 4.876.75.75 0 001.479.248A8.219 8.219 0 015.85 3.5zM19.267 2.5a.75.75 0 10-1.118 1 8.22 8.22 0 011.987 4.124.75.75 0 001.48-.248A9.72 9.72 0 0019.266 2.5z" />
+                      <path fill-rule="evenodd"
+                        d="M12 2.25A6.75 6.75 0 005.25 9v.75a8.217 8.217 0 01-2.119 5.52.75.75 0 00.298 1.206c1.544.57 3.16.99 4.831 1.243a3.75 3.75 0 107.48 0 24.583 24.583 0 004.83-1.244.75.75 0 00.298-1.205 8.217 8.217 0 01-2.118-5.52V9A6.75 6.75 0 0012 2.25zM9.75 18c0-.034 0-.067.002-.1a25.05 25.05 0 004.496 0l.002.1a2.25 2.25 0 11-4.5 0z"
+                        clip-rule="evenodd" />
+                    </svg>
+                    <span id="bellBadge"
+                      class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">4</span>
+                  </button>
+
+                  <!-- Notification Popover -->
+                  <div id="notifPopover"
+                    class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden">
+                    <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                      <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Notifikasi Unit ESG</span>
+                      <span class="text-[11px] font-semibold text-[#006072]">Nasional (All Group)</span>
+                    </div>
+                    <div id="notifList" class="divide-y divide-slate-100 max-h-72 overflow-y-auto text-xs">
+                      <!-- Populated dynamically by JS -->
+                    </div>
+                    <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-center">
+                      <button onclick="window.location.href='pesanMasuk.html'"
+                        class="text-xs font-semibold text-[#006072] hover:underline">Lihat Semua di Pesan Masuk →</button>
+                    </div>
+                  </div>
+                </div>
+            </div>
+            <!-- Profil Akun Unit ESG yang Sedang Login + Dropdown Logout (Pojok Kanan) -->
+            <div class="relative tkbi-header-account" id="accountMenuWrapper">
+              <button id="accountMenuBtn" type="button" onclick="toggleAccountMenu()" aria-expanded="false"
+                aria-haspopup="true"
+                class="tkbi-account-profile inline-flex items-center gap-2.5 pl-2.5 pr-3 py-1.5 rounded-xl bg-[#006072] hover:bg-[#004856] text-white border border-[#004856] shadow-sm transition-colors cursor-pointer">
+                <span id="headerUserAvatar"
+                  class="tkbi-account-avatar w-7 h-7 rounded-lg bg-white/15 border border-white/25 text-[#F59E0B] text-xs font-extrabold flex items-center justify-center shrink-0">
+                  AM
+                </span>
+                <div class="tkbi-account-identity text-left hidden md:block leading-tight">
+                  <div id="headerUserName" class="tkbi-account-name text-xs font-bold text-white max-w-[180px] truncate">
+                    Asyrafi M. W.
+                  </div>
+                  <div id="headerUserRole" class="tkbi-account-role text-[10px] font-medium text-teal-100 max-w-[180px] truncate">
+                    Supporting Unit • ESG
+                  </div>
+                </div>
+                <svg id="accountChevronIcon" class="tkbi-account-chevron w-4 h-4 text-teal-100 shrink-0 transition-transform duration-150"
+                  fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </button>
+
+              <!-- Dropdown Info Akun Login & Logout -->
+              <div id="accountDropdown"
+                class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden">
+                <div class="px-4 py-3.5 bg-slate-50 border-b border-slate-200 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span
+                      class="px-2 py-0.5 rounded-md bg-teal-100 text-[#006072] text-[10px] font-extrabold uppercase">
+                      Unit ESG • Pelaporan OJK
+                    </span>
+                    <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Sesi Aktif
+                    </span>
+                  </div>
+                  <p id="dropdownUserName" class="text-sm font-extrabold text-slate-900 pt-1">Asyrafi M. W.</p>
+                  <p id="dropdownUserEmail" class="text-xs font-mono text-slate-600 truncate">esg.tkbi@bank.co.id</p>
+                  <p class="text-[11px] text-slate-500">NIP PIC: <span id="dropdownUserNip"
+                      class="font-mono font-semibold text-slate-700">19880412</span></p>
+                </div>
+
+                <div class="p-2.5 space-y-2">
+                  <div
+                    class="px-3 py-2 rounded-xl bg-teal-50/80 border border-teal-200/80 text-[11px] text-teal-900 leading-snug">
+                    Hak akses <strong>Unit ESG (Nasional)</strong>: Seluruh filter segmen, grup Risk, dan unit bisnis
+                    terbuka penuh untuk konsolidasi pelaporan <strong>APOLO OJK</strong>.
+                  </div>
+                  <button type="button" onclick="handleLogout()"
+                    class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold transition-colors cursor-pointer">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2"
+                      viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                    </svg>
+                    <span>Keluar (Logout)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </header>
+      <div class="tkbi-header-secondary">
+          <div class="tkbi-header-secondary-row">
+                <!-- Badge Status Sinkronisasi Harian -->
+                <div
+                  class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800 whitespace-nowrap"
+                  title="Data Snapshot DAS/DDM terakhir berhasil disinkronisasi">
+                  <span class="relative flex h-2 w-2">
+                    <span
+                      class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  </span>
+                  <span>Sync EOD: <strong>20 Nov 2026 • 00:15 WIB</strong></span>
+                </div>
+          </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- MAIN DASHBOARD BODY                                                 -->
+      <!-- =================================================================== -->
+      <main class="flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto space-y-6">
+
+        <!-- ESG National Consolidation Info Banner -->
+        <div
+          class="rounded-2xl bg-teal-50 border border-teal-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-teal-900">
+          <div class="flex items-center gap-2.5">
+            <span class="p-1.5 rounded-lg bg-[#006072] text-white shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+              </svg>
+            </span>
+            <span>
+              <strong>Akses Penuh Unit ESG (Konsolidasi Pelaporan OJK &amp; APOLO):</strong> Seluruh filter segmen
+              (<strong>Wholesale, Komersial, Konsumtif, UMKM</strong>), grup Risk (<strong>CRR, CMR, CRG, SRG</strong>),
+              dan 9 unit bisnis terbuka penuh.
+            </span>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-teal-200 text-xs font-extrabold text-[#006072]">
+            All Filter Unlocked • Pelapor APOLO OJK
+          </span>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 3. FILTER BAR TERPADU (SEMUA SLICER TERBUKA PENUH UNTUK ESG)      -->
+        <!-- ================================================================= -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
+          <div class="tkbi-overview-toolbar">
+
+            <!-- Slicer Dropdowns (All 4 Unlocked) -->
+            <div class="tkbi-overview-filters">
+              <!-- Filter 1: Segmen Pembiayaan -->
+              <div>
+                <label for="filterSegmen"
+                  class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1 whitespace-nowrap">Segmen
+                  Pembiayaan</label>
+                <select id="filterSegmen" onchange="onSegmenChange()"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:border-[#006072] focus:bg-white focus:outline-none">
+                  <option value="ALL">Semua Segmen (4 Segmen)</option>
+                  <option value="Wholesale">Wholesale (CB1, CB2, CB3)</option>
+                  <option value="Komersial">Komersial (CM1, CM2)</option>
+                  <option value="Konsumtif">Konsumtif (MAG, PFA)</option>
+                  <option value="UMKM">UMKM (SMG)</option>
+                </select>
+              </div>
+
+              <!-- Filter 2: Grup Financing Risk -->
+              <div>
+                <label for="filterRiskGroup"
+                  class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1 whitespace-nowrap">Grup
+                  Financing Risk</label>
+                <select id="filterRiskGroup" onchange="onRiskGroupChange()"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:border-[#006072] focus:bg-white focus:outline-none">
+                  <option value="ALL">Semua Grup Risk (CRR, CMR, CRG, SRG)</option>
+                  <option value="CRR">CRR — Corporate Risk (Wholesale)</option>
+                  <option value="CMR">CMR — Commercial Risk (Komersial)</option>
+                  <option value="CRG">CRG — Consumer Risk (Konsumtif)</option>
+                  <option value="SRG">SRG — SME &amp; Micro Risk (UMKM)</option>
+                </select>
+              </div>
+
+              <!-- Filter 3: Unit Grup Bisnis -->
+              <div>
+                <label for="filterGrup"
+                  class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1 whitespace-nowrap">Unit
+                  / Grup Bisnis</label>
+                <select id="filterGrup" onchange="updateDashboard()"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:border-[#006072] focus:bg-white focus:outline-none">
+                  <!-- Populated dynamically with all 9 groups (or filtered by Segmen/Risk) -->
+                </select>
+              </div>
+
+              <!-- Filter 4: Periode Pelaporan -->
+              <div>
+                <label for="filterPeriode"
+                  class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1 whitespace-nowrap">Periode
+                  Pelaporan</label>
+                <select id="filterPeriode" onchange="updateDashboard()"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:border-[#006072] focus:bg-white focus:outline-none">
+                  <option value="NOV_2026">Nov 2026 (EOD Terkini)</option>
+                  <option value="OKT_2026">Okt 2026 (Bulanan)</option>
+                  <option value="Q3_2026">Q3 2026 (Triwulan OJK)</option>
+                  <option value="30_07_2025">30/07/2025 (Baseline Pilot)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Action Buttons: Reset & Export APOLO OJK -->
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button onclick="resetFilters()"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                </svg>
+                <span>Reset</span>
+              </button>
+
+              
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. 4 KARTU KPI UTAMA (EXECUTIVE SUMMARY CARDS)                    -->
+        <!-- ================================================================= -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+
+          <!-- KPI 1: Total Outstanding Eligible -->
+          <div
+            class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Outstanding Eligible</p>
+                <h2 id="kpiOutstandingShort"
+                  class="text-xl 2xl:text-2xl font-extrabold text-slate-900 mt-1.5 whitespace-nowrap">Rp 71,11 T</h2>
+              </div>
+              <div class="p-2.5 rounded-xl bg-teal-50 text-[#006072] shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z" />
+                </svg>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <p id="kpiOutstandingFull" class="text-xs font-medium text-slate-600">
+                Rp 71.114.761.250.418 • <strong class="text-slate-800">2.900 Fasilitas LD</strong>
+              </p>
+            </div>
+          </div>
+
+          <!-- KPI 2: Progress Pengisian & Approval -->
+          <div
+            class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Progress Pengisian &amp;
+                  Approval</p>
+                <div class="flex items-baseline gap-2 mt-1.5 flex-wrap">
+                  <h2 id="kpiProgressPct" class="text-xl 2xl:text-2xl font-extrabold text-slate-900 whitespace-nowrap">
+                    28% Terisi</h2>
+                  <span id="kpiProgressCount" class="text-xs font-semibold text-slate-500 whitespace-nowrap">(801 /
+                    2.900 LD)</span>
+                </div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-amber-50 text-amber-600 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+            </div>
+            <div
+              class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+              <span id="kpiStatusEsg" class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">Approved ESG
+                (418)</span>
+              <span id="kpiStatusRisk" class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800">Review Risk (189)</span>
+              <span id="kpiStatusRm" class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">Draft/Revisi RM
+                (194)</span>
+            </div>
+          </div>
+
+          <!-- KPI 3: Portofolio Hijau & Transisi -->
+          <div
+            class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Portofolio Hijau &amp; Transisi
+                </p>
+                <div class="flex items-baseline gap-2 mt-1.5">
+                  <h2 id="kpiGreenTransPct"
+                    class="text-xl 2xl:text-2xl font-extrabold text-emerald-700 whitespace-nowrap">85%</h2>
+                  <span class="text-xs font-bold text-slate-600">Terklasifikasi</span>
+                </div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-50 text-emerald-600 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                </svg>
+              </div>
+            </div>
+            <div
+              class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold text-slate-600">
+              <span id="kpiClassHijau" class="text-emerald-700">● 53% Hijau</span>
+              <span id="kpiClassTransisi" class="text-amber-600">● 32% Transisi</span>
+              <span id="kpiClassTmk" class="text-slate-500">● 10% Tidak Memenuhi</span>
+              <span id="kpiClassTpd" class="text-[#1E3A5F]">● 5% TPD</span>
+            </div>
+          </div>
+
+          <!-- KPI 4: Kualitas Data Emisi GRK (CRMS) -->
+          <div
+            class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Kualitas Data Emisi GRK (CRMS)
+                </p>
+                <div class="flex items-baseline gap-2 mt-1.5">
+                  <h2 id="kpiEmisiPct" class="text-xl 2xl:text-2xl font-extrabold text-slate-900 whitespace-nowrap">78%
+                    Terisi</h2>
+                  <span class="text-xs font-semibold text-slate-500 whitespace-nowrap">(Tier 1–4)</span>
+                </div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" />
+                </svg>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <button onclick="openExceptionModal()"
+                class="w-full text-left inline-flex items-center justify-between px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[11px] font-bold transition-colors">
+                <span id="kpiExceptionBadge">⚠️ 128 LD Exception (Belum Ada Data Emisi)</span>
+                <span>Detail →</span>
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 5. GRID VISUALISASI GRAFIK INTERAKTIF (2x2 DENGAN CHART.JS)       -->
+        <!-- ================================================================= -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+          <!-- Grafik 1: Komposisi Klasifikasi TKBI (Donut Chart + Toggle) -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Komposisi Klasifikasi TKBI</h3>
+                <p class="text-xs text-slate-500">Distribusi hasil penilaian portofolio terisi</p>
+              </div>
+              <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                <button id="toggleClassLd" onclick="setClassificationMode('LD')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-[#006072] shadow-sm transition-all">
+                  Jumlah Fasilitas (LD)
+                </button>
+                <button id="toggleClassRp" onclick="setClassificationMode('RP')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                  Nominal Outstanding (Rp)
+                </button>
+              </div>
+            </div>
+            <div class="relative h-64 sm:h-72 w-full flex items-center justify-center">
+              <canvas id="chartKlasifikasi"></canvas>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm bg-[#16A34A] shrink-0"></span>
+                <span class="font-medium text-slate-700">Hijau</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm bg-[#EAB308] shrink-0"></span>
+                <span class="font-medium text-slate-700">Transisi</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm bg-[#94A3B8] shrink-0"></span>
+                <span class="font-medium text-slate-700">Tidak Memenuhi</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm bg-[#1E3A5F] shrink-0"></span>
+                <span class="font-medium text-slate-700">TPD</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grafik 2: Pipeline Status Alur Kerja (Workflow Progress) -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Pipeline Status Alur Kerja (Workflow Progress)</h3>
+                <p class="text-xs text-slate-500">Sebaran antrean penilaian lintas unit (Unit Bisnis ➔ Risk ➔ ESG)</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold shrink-0">Total: <span
+                  id="chartPipelineTotal">2.900</span> LD</span>
+            </div>
+            <div class="relative h-64 sm:h-72 w-full">
+              <canvas id="chartPipeline"></canvas>
+            </div>
+            <div
+              class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
+              <span>Mekanisme: <strong>Group-Scoped Pool &amp; Claim Task</strong></span>
+              <span class="text-[#006072] font-semibold">Target SLA Validasi Akhir ESG: H+2</span>
+            </div>
+          </div>
+
+          <!-- Grafik 3: Distribusi Kualitas Data Emisi Debitur (Tier 1 - Tier 4 CRMS) -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Distribusi Kualitas Data Emisi Debitur (CRMS)</h3>
+                <p class="text-xs text-slate-500">Klasifikasi Tier 1–4 berdasarkan Panduan CRMS &amp; Form T1</p>
+              </div>
+              <button onclick="openGuideModal()"
+                class="text-xs font-semibold text-[#006072] hover:underline shrink-0">Definisi Tier ↗</button>
+            </div>
+            <div class="relative h-64 sm:h-72 w-full">
+              <canvas id="chartEmisi"></canvas>
+            </div>
+            <div
+              class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
+              <span>Penggabungan Data Emisi: <strong>Level CIF (Debitur) &amp; Level LD</strong></span>
+              <span class="text-rose-600 font-semibold">Exception dipantau harian</span>
+            </div>
+          </div>
+
+          <!-- Grafik 4: Top 5 Sektor Ekonomi (KBLI / LBUT) Berdasarkan Outstanding -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Top 5 Sektor Ekonomi (KBLI / LBUT)</h3>
+                <p class="text-xs text-slate-500">Komposisi klasifikasi TKBI berdasarkan Nominal Outstanding (Rp
+                  Triliun)</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-[#006072] text-xs font-bold shrink-0">Mapping LBUT →
+                KBLI</span>
+            </div>
+            <div class="relative h-64 sm:h-72 w-full">
+              <canvas id="chartSektor"></canvas>
+            </div>
+            <div
+              class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
+              <span>KBLI digunakan sebagai dasar penentuan kriteria teknis (TSC/SDT)</span>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 6. TABEL MONITORING RINCIAN PER GRUP BISNIS (SELURUH SEGMEN)      -->
+        <!-- ================================================================= -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+
+          <!-- Table Header & Local Search / Status Filter -->
+          <div class="p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Monitoring Rincian Penilaian Per Grup Bisnis
+                  (Semua Segmen)</h3>
+                <span id="activeRowFilterPill"
+                  class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+                  <span id="activeRowFilterText">Filter Aktif: CB1G</span>
+                  <button onclick="clearGroupSelection()" class="hover:text-amber-950 font-extrabold">✕</button>
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Klik pada baris grup bisnis mana pun untuk memfilter visualisasi
+                dashboard secara interaktif</p>
+            </div>
+
+            <!-- Local Search & Progress Status Filter -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <div class="relative">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none"
+                  stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                </svg>
+                <input id="tableSearchInput" oninput="renderGroupTable()" type="text"
+                  placeholder="Cari grup, risk, atau segmen..."
+                  class="w-full sm:w-64 pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-[#006072] focus:outline-none" />
+              </div>
+
+              <select id="tableStatusFilter" onchange="renderGroupTable()"
+                class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 focus:border-[#006072] focus:outline-none">
+                <option value="ALL">Semua Status Progress</option>
+                <option value="HIGH">Optimal (≥ 80%)</option>
+                <option value="MEDIUM">Sedang (50% – 79%)</option>
+                <option value="LOW">Perlu Perhatian (&lt; 50%)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Responsive Table Wrapper -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#0F293A] text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4 font-bold">Unit Bisnis</th>
+                  <th class="py-3.5 px-4 font-bold">Grup Risk</th>
+                  <th class="py-3.5 px-4 font-bold">Segmen</th>
+                  <th class="py-3.5 px-4 font-bold text-right">Total Outstanding Eligible (Rp)</th>
+                  <th class="py-3.5 px-4 font-bold text-right">Wajib Diisi</th>
+                  <th class="py-3.5 px-4 font-bold text-right">Telah Terisi</th>
+                  <th class="py-3.5 px-4 font-bold text-right">Belum Terisi</th>
+                  <th class="py-3.5 px-4 font-bold min-w-[160px]">Komposisi TKBI</th>
+                  <th class="py-3.5 px-4 font-bold min-w-[180px]">Workflow (RM / Risk / ESG)</th>
+                  <th class="py-3.5 px-4 font-bold min-w-[160px]">Progress Pengisian (%)</th>
+                </tr>
+              </thead>
+              <tbody id="groupTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm">
+                <!-- Rows rendered dynamically by JS -->
+              </tbody>
+              <tfoot id="groupTableFoot"
+                class="bg-amber-200/90 border-t-2 border-slate-400 font-extrabold text-slate-900 text-xs sm:text-sm">
+                <!-- Grand Total rendered dynamically by JS -->
+              </tfoot>
+            </table>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: PANDUAN TKBI & REFERENSI KUALITAS DATA EMISI CRMS              -->
+  <!-- ======================================================================= -->
+  <div id="guideModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div
+      class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-[#006072] text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold">Referensi Klasifikasi TKBI &amp; Kualitas Data Emisi (CRMS)</h3>
+          <p class="text-xs text-teal-100">Acuan standar penilaian Unit Bisnis (RM), Financing Risk, dan ESG</p>
+        </div>
+        <button onclick="closeGuideModal()" class="p-1.5 rounded-lg hover:bg-white/15 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-6 text-xs sm:text-sm">
+        <div>
+          <h4 class="font-bold text-slate-900 uppercase tracking-wider text-xs mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#006072]"></span>
+            1. Kategori Hasil Klasifikasi TKBI
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="inline-block px-2 py-0.5 rounded bg-[#16A34A] text-white font-bold text-xs mb-1">HIJAU
+                (Berkelanjutan)</span>
+              <p class="text-slate-700 text-xs leading-relaxed">Kegiatan ekonomi yang memenuhi kriteria teknis (TSC),
+                prinsip <em>Do No Significant Harm</em> (DNSH), serta aspek sosial secara penuh.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+              <span class="inline-block px-2 py-0.5 rounded bg-[#EAB308] text-slate-900 font-bold text-xs mb-1">TRANSISI
+                (Kuning)</span>
+              <p class="text-slate-700 text-xs leading-relaxed">Kegiatan dalam proses transisi menuju rendah karbon
+                dengan rencana mitigasi risiko (RMT) yang terukur sesuai peta jalan dekarbonisasi.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-300">
+              <span class="inline-block px-2 py-0.5 rounded bg-[#94A3B8] text-white font-bold text-xs mb-1">TIDAK
+                MEMENUHI KLASIFIKASI</span>
+              <p class="text-slate-700 text-xs leading-relaxed">Kegiatan usaha yang belum memenuhi ambang batas kriteria
+                teknis maupun standar minimum perlindungan lingkungan/sosial.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
+              <span class="inline-block px-2 py-0.5 rounded bg-[#1E3A5F] text-white font-bold text-xs mb-1">TPD (Tidak
+                Dapat Dinilai)</span>
+              <p class="text-slate-700 text-xs leading-relaxed">Fasilitas atau sektor yang berada di luar cakupan
+                kriteria teknis TKBI periode berjalan atau belum tersedia data pendukung minimum.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 uppercase tracking-wider text-xs mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>
+            2. Kualitas Data Emisi Debitur (Panduan CRMS &amp; Form T1)
+          </h4>
+          <div class="space-y-2.5">
+            <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
+              <span class="font-bold text-[#006072]">Tier 1 (Full Scope &amp; Verified):</span>
+              <span class="text-slate-700"> Data emisi yang diperoleh dari debitur secara langsung kepada bank atau
+                dipublikasikan dalam laporan tahunan/keberlanjutan yang mencakup total emisi karbon <strong>Cakupan 1,
+                  Cakupan 2, dan Cakupan 3 (Cakupan Penuh)</strong> dan <strong>telah diverifikasi oleh pihak
+                  ketiga</strong>.</span>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
+              <span class="font-bold text-[#006072]">Tier 2 (Partial Scope):</span>
+              <span class="text-slate-700"> Data emisi diperoleh dari debitur secara langsung atau dipublikasikan dalam
+                laporan tahunan/keberlanjutan yang mencakup emisi karbon Cakupan 1, Cakupan 2, dan Cakupan 3
+                <strong>(bukan Cakupan Penuh)</strong> dan telah/belum diverifikasi oleh pihak ketiga.</span>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
+              <span class="font-bold text-[#006072]">Tier 3 (Estimasi Kalkulator Karbon):</span>
+              <span class="text-slate-700"> Data emisi diperoleh dengan mengestimasi total emisi karbon debitur
+                menggunakan metodologi internasional berdasarkan informasi pendukung debitur (misalnya menggunakan
+                <strong>kalkulator karbon</strong> sesuai kegiatan operasional/ekonomi debitur).</span>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
+              <span class="font-bold text-[#006072]">Tier 4 (Proxy Sektor / Perusahaan Serupa):</span>
+              <span class="text-slate-700"> Data emisi diperoleh dengan mengestimasi emisi karbon debitur berdasarkan
+                <strong>nilai emisi perusahaan lain</strong> yang memiliki karakteristik sama atau beroperasi di sektor
+                yang sama.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button onclick="closeGuideModal()"
+          class="px-4 py-2 rounded-xl bg-[#006072] hover:bg-[#004856] text-white text-xs sm:text-sm font-semibold">Tutup
+          Panduan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: EXCEPTION LIST DATA EMISI (CIF + NOMOR LD)                     -->
+  <!-- ======================================================================= -->
+  <div id="exceptionModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div
+      class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-rose-700 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold">Daftar Pengecualian (Exception List) — Belum Ada Data Emisi</h3>
+          <p class="text-xs text-rose-100">Hasil validasi batch EOD Nasional (Key Matching: CIF + Nomor LD)</p>
+        </div>
+        <button onclick="closeExceptionModal()" class="p-1.5 rounded-lg hover:bg-white/15 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm">
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
+          <strong>Catatan Sistem:</strong> Fasilitas pembiayaan di bawah ini telah memiliki klasifikasi TKBI atau masuk
+          dalam snapshot DAS/DDM harian, namun data emisi debitur pada level <strong>CIF</strong> maupun rekening
+          <strong>LD</strong> belum dilengkapi.
+        </div>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-700 uppercase font-bold">
+              <tr>
+                <th class="py-2.5 px-3">CIF</th>
+                <th class="py-2.5 px-3">Nomor LD</th>
+                <th class="py-2.5 px-3">Nama Debitur</th>
+                <th class="py-2.5 px-3">Unit Bisnis</th>
+                <th class="py-2.5 px-3">Grup Risk</th>
+                <th class="py-2.5 px-3">Klasifikasi</th>
+                <th class="py-2.5 px-3">Status Emisi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-2.5 px-3 font-mono">88219401</td>
+                <td class="py-2.5 px-3 font-mono">0021-8934-1108</td>
+                <td class="py-2.5 px-3 font-semibold">PT Agro Nusantara Sejahtera</td>
+                <td class="py-2.5 px-3"><span
+                    class="px-2 py-0.5 rounded bg-lime-100 text-lime-900 font-bold">CB1G</span></td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-teal-50 text-[#006072] font-bold">CRR</span>
+                </td>
+                <td class="py-2.5 px-3"><span class="text-emerald-700 font-bold">Hijau</span></td>
+                <td class="py-2.5 px-3"><span
+                    class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold">Missing (Tier 1–4)</span></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-mono">88220912</td>
+                <td class="py-2.5 px-3 font-mono">0021-8934-1142</td>
+                <td class="py-2.5 px-3 font-semibold">PT Energi Surya Mandiri</td>
+                <td class="py-2.5 px-3"><span
+                    class="px-2 py-0.5 rounded bg-lime-100 text-lime-900 font-bold">CB2G</span></td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-teal-50 text-[#006072] font-bold">CRR</span>
+                </td>
+                <td class="py-2.5 px-3"><span class="text-amber-600 font-bold">Transisi</span></td>
+                <td class="py-2.5 px-3"><span
+                    class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold">Missing (Tier 1–4)</span></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-mono">88231540</td>
+                <td class="py-2.5 px-3 font-mono">0021-8934-1199</td>
+                <td class="py-2.5 px-3 font-semibold">CV Karya Baja Konstruksi</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-lime-100 text-lime-900 font-bold">CM1</span>
+                </td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-teal-50 text-[#006072] font-bold">CMR</span>
+                </td>
+                <td class="py-2.5 px-3"><span class="text-amber-600 font-bold">Transisi</span></td>
+                <td class="py-2.5 px-3"><span
+                    class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold">Missing (Tier 1–4)</span></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-mono">88241102</td>
+                <td class="py-2.5 px-3 font-mono">0021-8934-1304</td>
+                <td class="py-2.5 px-3 font-semibold">Pembiayaan Griya Hijau Klaster A</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-lime-100 text-lime-900 font-bold">MAG</span>
+                </td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-teal-50 text-[#006072] font-bold">CRG</span>
+                </td>
+                <td class="py-2.5 px-3"><span class="text-emerald-700 font-bold">Hijau</span></td>
+                <td class="py-2.5 px-3"><span
+                    class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold">Missing (Tier 1–4)</span></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-mono">88249011</td>
+                <td class="py-2.5 px-3 font-mono">0021-8934-1275</td>
+                <td class="py-2.5 px-3 font-semibold">UD Sumber Pangan Makmur</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-lime-100 text-lime-900 font-bold">SMG</span>
+                </td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-teal-50 text-[#006072] font-bold">SRG</span>
+                </td>
+                <td class="py-2.5 px-3"><span class="text-emerald-700 font-bold">Hijau</span></td>
+                <td class="py-2.5 px-3"><span
+                    class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold">Missing (Tier 1–4)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <button
+          onclick="showToast('Mengunduh file Exception_List_Emisi_TKBI_Nasional.xlsx...', 'info'); closeExceptionModal();"
+          class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold">
+          Unduh Daftar Lengkap (.xlsx)
+        </button>
+        <button onclick="closeExceptionModal()"
+          class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- TOAST NOTIFICATION CONTAINER (NON-BLOCKING FEEDBACK, NO ALERT())        -->
+  <!-- ======================================================================= -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT: DATA MODEL, CHARTS, FILTERING, & INTERACTIVITY              -->
+  <!-- ======================================================================= -->
+  <script src="../assets/halamanESG-overview-2.js"></script>
+<script src="../assets/overview-bridge.js"></script>
+<script src="../assets/session-profile.js"></script>
+</body>
+
+</html>
