@@ -1,0 +1,460 @@
+@media (min-width: 1024px) {
+  #sidebar { position: sticky; top: 0; height: 100dvh; align-self: flex-start; overflow-y: auto; }
+}
+body > div header.app-header, body > div header.sticky { top: 0; }
+#sidebar svg { flex-shrink: 0; }
+.tkbi-history-filters { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+.tkbi-history-filters > * { min-width: 0; max-width: 100%; }
+.tkbi-recap-wide th, .tkbi-recap-wide td { min-width: 9rem; white-space: normal; }
+.tkbi-recap-wide th:nth-child(2), .tkbi-recap-wide td:nth-child(2) { min-width: 12rem; }
+#sidebar > div:first-child svg { aspect-ratio: 1; shape-rendering: geometricPrecision; }
+.tkbi-history-search-row { flex: 1 1 24rem; }
+.tkbi-history-search-row > .tkbi-history-search { width: auto; min-width: 0; flex: 1 1 15rem; }
+.tkbi-history-filters input { min-width: 0; width: 100%; }
+
+#sidebar .tkbi-brand-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #f59e0b;
+}
+#sidebar .tkbi-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: .5rem;
+  padding: .75rem 1rem;
+  border: 0;
+  border-radius: .75rem;
+  background: transparent;
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+#sidebar .tkbi-menu-item:hover {
+  background: #ffffff1a;
+}
+#sidebar .tkbi-menu-item[aria-current="page"] {
+  background: #fff;
+  color: #006072;
+  box-shadow: 0 2px 4px #00485655;
+}
+#sidebar .tkbi-menu-item:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+#sidebar .tkbi-menu-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #ffffffe6;
+}
+#sidebar .tkbi-menu-item[aria-current="page"] .tkbi-menu-icon {
+  color: #b56b00;
+}
+
+.tkbi-overview-toolbar { display: flex; flex-direction: column; gap: 1rem; }
+.tkbi-overview-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  align-items: end;
+  gap: .75rem;
+  min-width: 0;
+}
+.tkbi-overview-toolbar > :last-child { min-width: 0; }
+.tkbi-territory-filters { display: contents; }
+.tkbi-overview-filters :is(div, label, select) { min-width: 0; }
+.tkbi-overview-filters label { white-space: normal; overflow-wrap: anywhere; }
+.tkbi-overview-filters select { width: 100%; max-width: 100%; }
+.tkbi-history-filters > * { flex-wrap: wrap; }
+.tkbi-history-filters select { max-width: 100%; min-width: 0; }
+
+/* Keep each quarter's label, status and balance inside the same card. */
+#quarterlyStepperGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .8rem;
+}
+#quarterlyStepperGrid .tkbi-quarter-card { min-width: 0; height: 100%; gap: .35rem; }
+#quarterlyStepperGrid .tkbi-quarter-card > div { flex-wrap: wrap; gap: .35rem; }
+#selectedQuarterDetailBox { overflow-wrap: anywhere; }
+
+@media (min-width: 1024px) {
+  body[data-tkbi-inbox] #sidebar { position: fixed; inset: 0 auto 0 0; height: 100dvh; }
+  body[data-tkbi-inbox] .app-shell { padding-left: var(--tkbi-inbox-sidebar-width, 250px); }
+}
+
+
+body[data-tkbi-inbox="risk"], body[data-tkbi-inbox="esg"] { --tkbi-inbox-sidebar-width: 240px; }
+
+.tkbi-criteria-controls { margin-left: auto; justify-content: flex-end; }
+.tkbi-dnsh-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; margin-top: .8rem; }
+.tkbi-dnsh-links select { max-width: 100%; }
+
+/* Shared page header and account profile. */
+header.tkbi-account-header {
+  height: auto;
+  min-height: 4rem;
+  padding: .625rem 1.5rem;
+}
+.tkbi-account-header .tkbi-header-layout {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: .55rem 1rem;
+  width: 100%;
+}
+.tkbi-account-header .tkbi-header-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.tkbi-account-header .tkbi-header-title > div {
+  min-width: 0;
+}
+.tkbi-account-header .tkbi-header-breadcrumb {
+  display: none !important;
+}
+.tkbi-account-header .tkbi-header-title h1 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.tkbi-account-header .tkbi-header-controls,
+.tkbi-account-header .tkbi-header-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .5rem;
+  min-width: 0;
+}
+.tkbi-account-header .tkbi-header-controls {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  margin-left: auto;
+}
+.tkbi-account-header .tkbi-header-tools {
+  flex-wrap: nowrap;
+}
+.tkbi-header-tools > * {
+  flex-shrink: 0;
+}
+.tkbi-header-secondary {
+  padding: .4rem 1.5rem;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+.tkbi-header-secondary-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  max-width: 1600px;
+  margin-inline: auto;
+}
+.tkbi-header-secondary-row > *,
+.tkbi-header-secondary-row select {
+  min-width: 0;
+  max-width: 100%;
+}
+.tkbi-header-secondary-row label[for="groupContextSelector"] {
+  white-space: normal;
+}
+.tkbi-account-header .tkbi-header-account {
+  flex: 0 0 auto;
+  width: min(15rem, 54vw);
+  max-width: min(15rem, 54vw);
+}
+.tkbi-account-header .tkbi-account-profile {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .375rem .625rem;
+  border: 1px solid #004856;
+  border-radius: .75rem;
+  background: #006072;
+  color: white;
+  font-family: system-ui, sans-serif;
+  text-align: left;
+}
+.tkbi-account-header button.tkbi-account-profile:hover {
+  background: #004856;
+}
+.tkbi-account-header .tkbi-account-avatar {
+  display: grid;
+  flex: 0 0 1.875rem;
+  width: 1.875rem;
+  height: 1.875rem;
+  place-items: center;
+  border: 1px solid #ffffff40;
+  border-radius: .5rem;
+  background: #ffffff26;
+  color: #f59e0b;
+  font: 800 .75rem/1 system-ui, sans-serif;
+}
+.tkbi-account-header .tkbi-account-identity {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+}
+.tkbi-account-header :is(.tkbi-account-name, .tkbi-account-role) {
+  display: block;
+  max-width: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tkbi-account-header .tkbi-account-name {
+  color: white;
+  font: 700 .8125rem/1.2 system-ui, sans-serif;
+}
+.tkbi-account-header .tkbi-account-role {
+  color: #ccfbf1;
+  font: 500 .6875rem/1.25 system-ui, sans-serif;
+}
+.tkbi-account-header .tkbi-account-chevron {
+  flex: 0 0 .875rem;
+  width: .875rem;
+  height: .875rem;
+  color: #ccfbf1;
+}
+.tkbi-header-account :is(#accountDropdown, #accountDropdownMenu, #accountMenuPanel) {
+  max-width: calc(100vw - 2rem);
+}
+@media (max-width: 767px) {
+  header.tkbi-account-header,
+  .tkbi-header-secondary {
+    padding-inline: .875rem;
+  }
+  .tkbi-account-header .tkbi-header-layout {
+    flex-wrap: wrap;
+  }
+  .tkbi-account-header .tkbi-header-title {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .tkbi-account-header .tkbi-header-tools > :is(a, button) {
+    display: inline-flex;
+    padding: .5rem;
+  }
+  .tkbi-account-header .tkbi-header-tools > :is(a, button) > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.tkbi-header-account #accountMenuPanel.account-menu-panel {
+  right: 0;
+  left: auto;
+}
+
+#sidebar :is(.brand-logo-tkbi, .brand-logo-top, .brand-logo-assessment, .brand-logo-bottom) {
+  font-family: "Inter", Arial, sans-serif;
+  color: #fff;
+  text-shadow: none;
+}
+#sidebar :is(.brand-logo-tkbi, .brand-logo-top) {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.035em;
+  position: relative;
+  width: fit-content;
+}
+#sidebar :is(.brand-logo-assessment, .brand-logo-bottom) {
+  font-size: .66rem;
+  font-weight: 600;
+  letter-spacing: .09em;
+  line-height: 1.4;
+}
+
+#sidebar :is(.brand-logo-tkbi, .brand-logo-top)::after {
+  content: "";
+  position: absolute;
+  width: .65rem;
+  height: .65rem;
+  top: -.25rem;
+  right: -.73rem;
+  background: #ffbc58;
+  clip-path: polygon(50% 0, 68% 30%, 100% 50%, 68% 70%, 50% 100%, 32% 70%, 0 50%, 32% 30%);
+  transform: rotate(16deg);
+}
+#sidebar :is(.brand-logo-assessment, .brand-logo-bottom) { color: #ffcf81; }
+
+/* Give the filters a full row before wrapping the search and actions. */
+.tkbi-filter-toolbar { display: grid; gap: .75rem; }
+.tkbi-filter-controls,
+.tkbi-filter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; min-width: 0; }
+.tkbi-filter-controls > div,
+.tkbi-filter-controls select { min-width: 0; max-width: 100%; }
+.tkbi-filter-actions > div { min-width: min(100%, 12rem); }
+.tkbi-filter-controls select,
+select.tkbi-filter-select {
+  background-color: #006072;
+  background-image: none;
+  color: #fff;
+  min-height: 2.5rem;
+}
+.tkbi-filter-controls select:hover,
+select.tkbi-filter-select:hover { background-color: #004f60; }
+.tkbi-filter-controls select option,
+select.tkbi-filter-select option { background: #fff; color: #0f172a; }
+
+/* BSI identity and TKBI overview */
+#sidebar .bsi-sidebar-brand { text-align:left; line-height:1; color:#fff; }
+#sidebar .bsi-wordmark {display:inline-flex;align-items:flex-start;position:relative;font-family:Arial,sans-serif;font-size:45px;font-weight:800;letter-spacing:-3px;line-height:1;}
+#sidebar .bsi-wordmark i {width:17px;height:17px;background:#f4ac3e;clip-path:polygon(50% 0,65% 29%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%);transform:rotate(16deg);margin-left:1px;margin-top:-2px;}
+#sidebar .bsi-bank-name {font:600 9px/1.4 Arial,sans-serif;letter-spacing:.25px;}
+#sidebar .bsi-app-name {font:600 16px/1.3 Inter,Arial,sans-serif;margin-top:9px;letter-spacing:.15px;}
+.tkbi-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tkbi-kpi,.tkbi-chart{background:white;border:1px solid #dce3e8;border-radius:18px;padding:20px;box-shadow:0 1px 3px #0f172a08;min-width:0}
+.tkbi-kpi h3{font-size:12px;text-transform:uppercase;letter-spacing:.045em;color:#64748b;font-weight:800;min-height:34px}
+.tkbi-kpi-value>strong{display:block;font-size:clamp(18px,2vw,29px);font-weight:800;color:#0f172a;margin:8px 0}
+.tkbi-kpi-value small{display:block;color:#64748b;font-size:12px;overflow-wrap:anywhere;line-height:1.45;margin-top:7px}
+.tkbi-class-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:10px}
+.tkbi-class-kpi>div{background:color-mix(in srgb,var(--class-color) 7%,white);border:1px solid color-mix(in srgb,var(--class-color) 25%,white);border-radius:9px;padding:9px 5px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;color:var(--class-color)}
+.tkbi-class-kpi strong{font-size:20px;font-weight:800}.tkbi-class-kpi span{font-size:10px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}.tkbi-class-kpi small{font-size:10px;color:var(--class-color)}
+.tkbi-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tkbi-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.tkbi-chart-heading h3{font-weight:800;color:#0f172a;font-size:16px}
+.tkbi-chart-heading select{border:1px solid #b8c9d2;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;color:white;background:#006072}
+.tkbi-chart-bars{display:grid;gap:14px}.tkbi-bar-row{display:grid;gap:5px}.tkbi-bar-label{font-size:12px;font-weight:650;color:#334155}
+.tkbi-bar-track{position:relative;min-height:32px;background:#edf2f5;border-radius:7px;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;padding:5px 9px}
+.tkbi-bar-fill{position:absolute;inset:0 auto 0 0;opacity:.85;border-radius:7px}
+.tkbi-bar-number{position:relative;font-size:12px;font-weight:800;color:#0f172a;background:rgba(255,255,255,.91);padding:2px 6px;border-radius:5px;white-space:nowrap}
+.tkbi-monitor-table th{background:#0f293a;color:#fff;text-align:left;font-size:11px;font-weight:800;padding:14px 11px;text-transform:uppercase}
+.tkbi-monitor-table th small{display:block;text-transform:none;font-size:10px;line-height:1.35;font-weight:500;color:#dce7ec;margin-top:6px;min-width:150px}
+.tkbi-monitor-table td{padding:13px 11px;font-size:12px;border-bottom:1px solid #e2e8f0}
+.tkbi-monitor-table tbody tr:hover{background:#f0f9f9}.tkbi-monitor-table tfoot{background:#e5f1f2;font-weight:800}
+.tkbi-table-link{color:#006072;font-weight:800}.tkbi-composition{display:flex;flex-wrap:wrap;gap:8px;font-weight:800;white-space:nowrap}
+.tkbi-progress-track{height:7px;border-radius:5px;background:#dfe7eb;overflow:hidden;margin-top:8px;min-width:65px}.tkbi-progress-track>div{height:100%;background:#0d9488}
+@media(max-width:1250px){.tkbi-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.tkbi-kpi-grid,.tkbi-chart-grid{grid-template-columns:1fr}}
+
+/* Ikhtisar — preserve the original chart shapes, palette and monitoring bars. */
+.tkbi-chart-plot {min-height:280px;display:flex;align-items:center;justify-content:center;min-width:0;width:100%}
+.tkbi-chart-heading {margin-bottom:12px}
+.tkbi-donut {display:block;width:100%;max-width:550px;height:auto;overflow:visible;font-family:Inter,Arial,sans-serif}
+.tkbi-donut-label {font-size:12px;font-weight:650;fill:#334155}
+.tkbi-donut-value {font-size:13px;font-weight:800;fill:#0f172a}
+.tkbi-donut-total {font-size:18px;font-weight:800;fill:#0f172a}
+.tkbi-donut-unit {font-size:11px;fill:#64748b}
+.tkbi-horizontal {width:100%;display:grid;align-content:center;gap:19px;min-height:260px}
+.tkbi-h-row {display:grid;grid-template-columns:minmax(105px,31%) minmax(0,1fr);gap:10px;align-items:center}
+.tkbi-h-label {font-size:11px;font-weight:650;color:#1e293b;line-height:1.35;text-align:right}
+.tkbi-h-plot {position:relative;display:flex;align-items:center;min-height:32px;padding-right:clamp(48px,24%,100px);background:transparent}
+.tkbi-h-bar {height:28px;border-radius:8px;flex-shrink:0;max-width:100%;min-width:0}
+.tkbi-h-value {font-size:11px;line-height:1.2;white-space:nowrap;margin-left:5px;color:#1e293b;font-weight:800}
+.tkbi-horizontal-coverage {gap:36px}
+.tkbi-horizontal-coverage .tkbi-h-plot{padding-right:clamp(78px,38%,145px)}
+.tkbi-vertical {width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch;padding:20px 0 0}
+.tkbi-v-column {min-width:0;display:flex;flex-direction:column;align-items:center}
+.tkbi-v-plot {height:200px;width:100%;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.tkbi-v-bar {position:relative;display:block;width:min(44px,62%);border-radius:8px 8px 0 0;min-height:0}
+.tkbi-v-value {position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;color:#1e293b;line-height:1.15;text-align:center;width:max-content;max-width:calc(100vw / 5);white-space:nowrap}
+.tkbi-v-label {font-size:11px;font-weight:650;color:#475569;text-align:center;line-height:1.3;height:42px;padding-top:7px}
+.tkbi-v-label small {display:block;font-size:9px;font-weight:500;color:#64748b}
+.tkbi-monitor-table {min-width:930px}
+.tkbi-monitor-table th {padding:14px 16px;font-size:12px;letter-spacing:.03em}
+.tkbi-monitor-table td {padding:12px 16px;font-size:12px}
+.tkbi-monitor-table :is(th,td):nth-child(4),.tkbi-monitor-table :is(th,td):nth-child(5),.tkbi-monitor-table :is(th,td):nth-child(6),.tkbi-monitor-table :is(th,td):nth-child(7) {text-align:right}
+.tkbi-monitor-table tfoot td {text-align:right}
+.tkbi-monitor-table tfoot td:first-child {text-align:left}
+.tkbi-monitor-table tfoot {background:#fbe29b;color:#0f172a;border-top:2px solid #94a3b8;font-weight:800}
+.tkbi-monitor-table .tkbi-monitor-group {background:rgba(217,249,157,.7);border-right:1px solid #e2e8f0;font-weight:800;color:#0f172a}
+.tkbi-monitor-table .tkbi-table-link {font-weight:800;color:#0f172a}
+.tkbi-monitor-table tr[data-group-row] {cursor:pointer}
+.tkbi-monitor-table .tkbi-monitor-selected {background:#fffbeb;box-shadow:inset 0 0 0 1px #fbbf24}
+.tkbi-monitor-risk {display:inline-block;background:#f0fdfa;border:1px solid #99f6e4;color:#006072;border-radius:5px;font-size:11px;font-weight:800;padding:3px 7px}
+.tkbi-monitor-os {font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+.tkbi-monitor-filled {font-weight:750;color:#047857}
+.tkbi-monitor-composition {min-width:144px}
+.tkbi-composition-track {height:10px;border-radius:99px;background:#e2e8f0;overflow:hidden;display:flex;width:100%}
+.tkbi-composition-track>div {height:100%}
+.tkbi-monitor-composition .tkbi-composition {display:flex;justify-content:space-between;gap:8px;font-size:10px;margin-top:5px;font-weight:700}
+.tkbi-monitor-progress {display:flex;align-items:center;gap:9px;min-width:115px}
+.tkbi-monitor-progress .tkbi-progress-track {flex:1;margin:0;min-width:55px;height:10px;background:#e2e8f0}
+.tkbi-monitor-progress .tkbi-progress-track>div {border-radius:99px;background:var(--progress-color)}
+.tkbi-monitor-progress.good {--progress-color:#059669;--progress-bg:#ecfdf5;--progress-text:#047857;--progress-border:#a7f3d0}
+.tkbi-monitor-progress.mid {--progress-color:#f59e0b;--progress-bg:#fffbeb;--progress-text:#92400e;--progress-border:#fde68a}
+.tkbi-monitor-progress.low {--progress-color:#f43f5e;--progress-bg:#fff1f2;--progress-text:#be123c;--progress-border:#fecdd3}
+.tkbi-progress-badge {font-size:11px;font-weight:800;border:1px solid var(--progress-border);background:var(--progress-bg);color:var(--progress-text);padding:3px 6px;border-radius:5px;min-width:43px;text-align:center}
+.tkbi-monitor-table tfoot .tkbi-progress-badge {background:#0f172a;color:#fcd34d;border-color:#0f172a}
+.tkbi-monitor-table .tkbi-monitor-empty{text-align:center;padding:26px;color:#64748b}
+@media(max-width:1020px){.tkbi-chart-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.tkbi-chart{padding:15px}.tkbi-chart-plot{min-height:215px}.tkbi-horizontal{gap:14px}.tkbi-h-row{grid-template-columns:minmax(84px,32%) minmax(0,1fr);gap:7px}.tkbi-h-label,.tkbi-h-value,.tkbi-v-label,.tkbi-v-value{font-size:10px}.tkbi-vertical{gap:4px}.tkbi-v-label small{font-size:8px}.tkbi-v-plot{height:170px}}
+.tkbi-coverage-chart{width:100%;padding:0 12px 18px;display:grid;gap:14px}
+.tkbi-coverage-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tkbi-coverage-value{display:flex;flex-direction:column;gap:5px;min-width:0}
+.tkbi-coverage-value:last-child{text-align:right;align-items:flex-end}
+.tkbi-coverage-value span{display:flex;align-items:center;gap:5px;color:#475569;font-size:11px;font-weight:650;line-height:1.3}
+.tkbi-coverage-value i{width:10px;height:10px;flex-shrink:0;border-radius:2px}
+.tkbi-coverage-value strong{color:#0f172a;font-size:13px;font-weight:800;line-height:1.3}
+.tkbi-coverage-stack{display:flex;height:44px;border-radius:8px;background:#e2e8f0;overflow:hidden}
+.tkbi-coverage-stack>div{height:100%}
+@media(max-width:1200px){.tkbi-chart-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.tkbi-coverage-chart{padding:0}.tkbi-coverage-value strong{font-size:11px}}
+/* Keep chart palette while using darker text for readable KPI figures. */
+.tkbi-class-kpi>div:nth-child(1) :is(strong,span,small){color:#047857}
+.tkbi-class-kpi>div:nth-child(2) :is(strong,span,small){color:#92400e}
+.tkbi-class-kpi>div:nth-child(3) :is(strong,span,small){color:#475569}
+
+/* Ikhtisar: KPI dan diagram */
+#sidebar .bsi-app-name{color:#fff;font-weight:800}
+#sidebar .bsi-app-name span{color:#ffcf81;font-weight:700}
+.tkbi-kpi-grid{grid-template-columns:1fr 1fr 1.04fr 1.24fr;gap:14px}
+.tkbi-kpi{display:flex;flex-direction:column;min-width:0;padding:17px 16px;border-radius:16px}
+.kpi-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.kpi-head h3{line-height:1.45;font-size:11px;letter-spacing:.05em;color:#64748b;min-height:0;font-weight:700}
+.kpi-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;flex:none}
+.kpi-icon svg{height:20px;width:20px}
+.icon-0{background:#f0fdfa;color:#006072}.icon-1{background:#fffbeb;color:#d97706}.icon-2{background:#ecfdf5;color:#059669}
+.tkbi-kpi-value{display:flex;flex-direction:column;flex:1;justify-content:space-between;gap:14px;margin-top:6px}
+.tkbi-kpi-value>strong,.kpi-rate strong{font-weight:800;font-size:clamp(20px,1.6vw,26px);line-height:1.24;color:#0f172a;margin:0}
+.kpi-rate{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 7px}
+.kpi-rate span{font-size:12px;color:#64748b;font-weight:600}
+.kpi-detail{border-top:1px solid #f1f5f9;padding-top:11px;color:#475569;font-size:12px;font-weight:500;line-height:1.5}
+.kpi-detail b{color:#1e293b;white-space:nowrap}
+.kpi-tags{display:flex;flex-wrap:wrap;gap:5px}
+.kpi-tags span{font-size:11px;padding:2px 6px;border-radius:5px;background:#e0f2fe;color:#075985;font-weight:600}
+.kpi-tags span+span{background:#d1fae5;color:#065f46}
+.portfolio-rows{display:grid;gap:4px;flex:1}
+.portfolio-rows>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border-radius:7px;padding:6px 8px;font-size:12px;font-weight:650;line-height:1.3;color:#047857;background:#ecfdf5}
+.portfolio-rows>div:nth-child(2){color:#a16207;background:#fffbeb}
+.portfolio-rows>div:nth-child(3){color:#475569;background:#f1f5f9}
+.portfolio-rows strong{font-size:15px;font-weight:800}
+.portfolio-rows b{min-width:40px;text-align:right;white-space:nowrap;font-size:11px}
+#monitoringTable .tkbi-monitor-table thead th{text-align:center;vertical-align:middle;line-height:1.45;letter-spacing:.02em;padding:13px 10px;text-wrap:balance}
+#monitoringTable th small{text-align:center;line-height:1.5;min-width:166px;text-transform:none}
+#monitoringTable tbody td:nth-child(-n+3),#monitoringTable tbody td:nth-child(n+5):nth-child(-n+7),#monitoringTable tfoot td:nth-child(n+3):nth-child(-n+5){text-align:center}
+.tkbi-chart{display:flex;flex-direction:column;padding:18px}
+.tkbi-chart-heading{margin-bottom:9px}
+.tkbi-chart-plot{min-height:0;flex:1;container-type:inline-size}
+.tkbi-donut{width:100%;max-width:650px}
+.tkbi-horizontal{min-height:0;gap:clamp(14px,3.7cqw,26px)}
+.tkbi-h-row{grid-template-columns:30% minmax(0,1fr)}
+.tkbi-h-label,.tkbi-h-value,.tkbi-v-label,.tkbi-v-value{font-size:clamp(11px,2.1cqw,14px)}
+.tkbi-h-plot{padding-right:45px}
+.tkbi-chart:has(select option[value="os"]:checked) .tkbi-h-plot{padding-right:95px}
+.tkbi-h-bar{height:clamp(27px,5.5cqw,40px)}
+.tkbi-vertical{padding-top:30px}
+.tkbi-v-plot{height:clamp(155px,32cqw,235px)}
+.tkbi-v-bar{width:min(65px,65%)}
+.tkbi-v-value{white-space:normal;width:18cqw;max-width:none;text-wrap:balance}
+.tkbi-v-label small{font-size:10px}
+#chartTrend{flex-direction:column;align-items:stretch;gap:20px}
+.trend-period{font-size:12px;font-weight:600;color:#475569;text-align:center}
+@media(max-width:1260px){.tkbi-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1050px) and (max-width:1200px){.tkbi-chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.tkbi-kpi-grid{grid-template-columns:1fr}.tkbi-kpi-value{gap:12px}.tkbi-chart{padding:14px}.tkbi-h-label,.tkbi-h-value{font-size:10px}}
