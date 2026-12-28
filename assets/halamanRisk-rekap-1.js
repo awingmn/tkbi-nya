@@ -1,0 +1,23 @@
+tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        tealBrand: {
+                            DEFAULT: '#006072',
+                            dark: '#004856',
+                            light: '#007B91',
+                            soft: '#E6F3F5',
+                        },
+                        amberAccent: {
+                            DEFAULT: '#F59E0B',
+                            dark: '#D97706',
+                            soft: '#FEF3C7',
+                        }
+                    }
+                }
+            }
+        };

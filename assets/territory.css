@@ -1,0 +1,26 @@
+#panel_TAB_REGION{color:#173347;font:14px/1.55 Arial,sans-serif;min-width:0}
+#panel_TAB_REGION article{background:white;padding:clamp(14px,2vw,28px);margin:16px 0;border:1px solid #dfe8eb;border-radius:18px;box-shadow:0 3px 14px #17334708}
+#panel_TAB_REGION h2,#panel_TAB_REGION h3{font-weight:800;font-size:19px}
+#panel_TAB_REGION p{margin:10px 0;color:#486477}
+#panel_TAB_REGION .wr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+#panel_TAB_REGION [hidden]{display:none}
+#panel_TAB_REGION button,#panel_TAB_REGION input,#panel_TAB_REGION select{background:#fff;color:#006172;border:1px solid #bbd5d8;border-radius:10px;padding:9px 14px;font-weight:600;max-width:100%}
+#panel_TAB_REGION button:hover{background:#e5f7f6}
+#panel_TAB_REGION button.wf{background:#006274;color:white;border-color:#006274}
+#panel_TAB_REGION button:disabled{opacity:.45;cursor:default}
+#panel_TAB_REGION .ws>div{flex:1 1 130px;border-radius:12px;padding:14px 18px;background:#eef8f8;color:#175f69}
+#panel_TAB_REGION .ws>div:last-child{background:#fff6e6;color:#915612}
+#panel_TAB_REGION strong{font-size:25px;display:block}
+#panel_TAB_REGION .wt{overflow:auto;max-height:480px;border:1px solid #e0ebee;border-radius:12px}
+#panel_TAB_REGION table{width:100%;border-collapse:collapse;text-align:left;table-layout:auto}
+#panel_TAB_REGION th,#panel_TAB_REGION td{padding:11px 14px;text-align:left;border-bottom:1px solid #e4ecef}
+#panel_TAB_REGION th{background:#eff4f8;position:sticky;top:0}
+#panel_TAB_REGION #wEdit:not(:empty),#panel_TAB_REGION #wPreview:not(:empty){background:#f4faf9;border-radius:14px;padding:16px;margin-top:16px;overflow-wrap:anywhere}
+#panel_TAB_REGION label select{display:block}
+#panel_TAB_REGION #wEdit .wr{align-items:flex-end}
+.master-menu{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.master-menu a{display:inline-flex;align-items:center;padding:.5rem 1rem;border-radius:.5rem;font-size:.875rem;line-height:1.25rem;font-weight:700;background:white;color:#006072;border:1px solid #99f6e4;text-decoration:none}
+.master-menu a:hover{background:#f0fdfa}
+.master-menu a[aria-current="page"]{background:#006072;border-color:#006072;color:white}
+.master-menu a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+#criteriaContent[hidden],#panel_TAB_REGION[hidden],#networkBreadcrumb[hidden],#breadcrumbCurrent[hidden]{display:none!important}
