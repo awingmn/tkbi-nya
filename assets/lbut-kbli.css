@@ -1,0 +1,68 @@
+#panel_MASTER_KBLI { color:#203f4c; min-width:0; font-size:14px; line-height:1.55 }
+#panel_MASTER_KBLI[hidden], #kbliBreadcrumb[hidden], #panel_MASTER_KBLI [hidden] { display:none!important }
+#panel_MASTER_KBLI article { background:#fff; border:1px solid #dce8ea; border-radius:16px; padding:24px; margin:16px 0; box-shadow:0 3px 14px #17334706 }
+#panel_MASTER_KBLI h2 { font-size:22px; font-weight:800; color:#005f70; margin:0 }
+#panel_MASTER_KBLI p { margin:7px 0 12px }
+#panel_MASTER_KBLI .mk-eyebrow { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.12em; color:#63818b; margin:0 0 4px }
+#panel_MASTER_KBLI .mk-heading, #panel_MASTER_KBLI .mk-actions, #panel_MASTER_KBLI .mk-toolbar, #panel_MASTER_KBLI .mk-pagination, #panel_MASTER_KBLI .mk-pagination>div, #panel_MASTER_KBLI .mk-dialog-heading, #panel_MASTER_KBLI .mk-dialog-footer { display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+#panel_MASTER_KBLI .mk-heading, #panel_MASTER_KBLI .mk-dialog-heading, #panel_MASTER_KBLI .mk-pagination { justify-content:space-between }
+#panel_MASTER_KBLI button, #panel_MASTER_KBLI input, #panel_MASTER_KBLI select, #panel_MASTER_KBLI textarea { border:1px solid #c6d8dc; border-radius:9px; background:white; color:#244653; padding:9px 12px; max-width:100%; font:inherit }
+#panel_MASTER_KBLI button { font-weight:700; color:#006072; cursor:pointer; white-space:nowrap }
+#panel_MASTER_KBLI button:hover { background:#edf8f7; border-color:#72aaa9 }
+#panel_MASTER_KBLI button.mk-primary { background:#006072; border-color:#006072; color:white }
+#panel_MASTER_KBLI button.mk-primary:hover { background:#004c5b }
+#panel_MASTER_KBLI button:disabled { opacity:.45; cursor:default }
+#panel_MASTER_KBLI :is(button,a,input,select,textarea):focus-visible { outline:3px solid #edae41; outline-offset:2px }
+#panel_MASTER_KBLI .mk-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:18px 0 }
+#panel_MASTER_KBLI .mk-stats>div { border:1px solid #d9eaea; border-radius:12px; padding:14px 18px; background:#f2f9f8 }
+#panel_MASTER_KBLI .mk-stats strong { display:block; font-size:28px; line-height:1.3; color:#006072; font-variant-numeric:tabular-nums }
+#panel_MASTER_KBLI .mk-stats span { color:#57747e; font-size:12px }
+#panel_MASTER_KBLI .mk-stats .mk-stat-warning { background:#fff9ef; border-color:#f2e4c9 }
+#panel_MASTER_KBLI .mk-stat-warning strong { color:#995c13 }
+#panel_MASTER_KBLI .mk-source { font-size:11px; color:#6b8189; overflow-wrap:anywhere }
+#panel_MASTER_KBLI .mk-source>span+span { padding:0 6px }
+#panel_MASTER_KBLI .mk-note { color:#5b727b; background:#f5f8fa; border-radius:9px; padding:11px 14px; font-size:12px }
+#panel_MASTER_KBLI .mk-tabs { display:flex; gap:20px; border-bottom:1px solid #deeaec; flex-wrap:wrap; margin-bottom:20px }
+#panel_MASTER_KBLI .mk-tabs a { padding:0 0 12px; text-decoration:none; color:#68808b; font-weight:700; border-bottom:3px solid transparent }
+#panel_MASTER_KBLI .mk-tabs a[aria-current] { color:#006072; border-color:#00988d }
+#panel_MASTER_KBLI #mkPendingCount:not(:empty) { background:#fff0d3; color:#9a5811; padding:1px 6px; border-radius:5px; margin-left:3px }
+#panel_MASTER_KBLI .mk-toolbar { margin-bottom:16px }
+#panel_MASTER_KBLI .mk-search { flex:1; min-width:180px }
+#panel_MASTER_KBLI .mk-search input { width:100% }
+#panel_MASTER_KBLI .mk-table { overflow:auto; border:1px solid #e1e9ed; border-radius:10px; max-height:650px }
+#panel_MASTER_KBLI table { width:100%; border-collapse:collapse; text-align:left; font-size:12px }
+#panel_MASTER_KBLI th { background:#f2f6f8; color:#607985; font-size:10px; text-transform:uppercase; letter-spacing:.04em; position:sticky; top:0; z-index:1 }
+#panel_MASTER_KBLI th, #panel_MASTER_KBLI td { padding:12px 14px; border-bottom:1px solid #e8eff1; vertical-align:top; text-align:left }
+#panel_MASTER_KBLI td { min-width:100px; max-width:290px; overflow-wrap:anywhere }
+#panel_MASTER_KBLI tbody tr:last-child td { border-bottom:0 }
+#panel_MASTER_KBLI tbody tr:hover { background:#f9fcfc }
+#panel_MASTER_KBLI code { font:700 13px/1.4 ui-monospace,monospace; color:#164e63; white-space:nowrap }
+#panel_MASTER_KBLI .mk-cell-note, #panel_MASTER_KBLI small { display:block; color:#637b85; line-height:1.5; margin-top:4px }
+#panel_MASTER_KBLI small { font-size:10px }
+#panel_MASTER_KBLI .mk-badge { display:inline-block; font-size:10px; font-weight:700; padding:3px 7px; border-radius:5px; white-space:nowrap; margin:1px 0 }
+#panel_MASTER_KBLI .mk-badge.success { color:#05725b; background:#e4f6ed }
+#panel_MASTER_KBLI .mk-badge.warning { color:#995710; background:#fff2d9 }
+#panel_MASTER_KBLI .mk-badge.muted { color:#657b85; background:#eef2f5 }
+#panel_MASTER_KBLI .mk-pagination { margin-top:16px; font-size:12px; color:#6a7f87 }
+#panel_MASTER_KBLI .mk-empty { padding:36px; text-align:center; color:#7a8d96 }
+#panel_MASTER_KBLI #mkMessage:not(:empty) { padding:12px 15px; margin-bottom:14px; border:1px solid #b5e3d2; background:#effbf6; border-radius:9px; color:#17654a }
+#panel_MASTER_KBLI details summary { cursor:pointer; color:#006072; margin-top:5px }
+#panel_MASTER_KBLI .mk-source-issues { margin-bottom:16px }
+#panel_MASTER_KBLI dialog { width:min(720px,94vw); max-height:90vh; padding:24px; border:1px solid #cadde0; border-radius:16px; margin:auto; box-shadow:0 20px 80px #102e4b40; color:#244653 }
+#panel_MASTER_KBLI dialog::backdrop { background:#16344188; backdrop-filter:blur(2px) }
+#panel_MASTER_KBLI .mk-dialog-heading { margin-bottom:20px }
+#panel_MASTER_KBLI .mk-dialog-heading h2 { font-size:19px }
+#panel_MASTER_KBLI .mk-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px 18px }
+#panel_MASTER_KBLI #mkFields label:not(.mk-checkbox) { display:block; font-size:12px; font-weight:700; margin-bottom:14px }
+#panel_MASTER_KBLI #mkFields label>input:not([type=checkbox]), #panel_MASTER_KBLI #mkFields select, #panel_MASTER_KBLI #mkFields textarea { display:block; width:100%; margin-top:5px; font-weight:400; box-sizing:border-box }
+#panel_MASTER_KBLI input[readonly] { background:#eef4f6; color:#68818a }
+#panel_MASTER_KBLI .mk-checkbox { display:flex; align-items:center; gap:8px; margin:5px 0 14px }
+#panel_MASTER_KBLI .mk-dialog-footer { justify-content:flex-end; border-top:1px solid #e0e9ed; padding-top:18px; margin-top:10px }
+#panel_MASTER_KBLI #mkFormError { color:#b52c3d; font-size:12px }
+#panel_MASTER_KBLI .mk-import-error, #panel_MASTER_KBLI #mkImportError { color:#a1283b; margin:12px 0 }
+#panel_MASTER_KBLI .mk-import-warning { color:#90570e; margin:12px 0 }
+#panel_MASTER_KBLI .mk-import-reason { display:block; font-size:12px; font-weight:700; margin:16px 0 }
+#panel_MASTER_KBLI .mk-import-reason textarea { display:block; width:100%; margin-top:6px; font-weight:400; box-sizing:border-box }
+#panel_MASTER_KBLI #mkImportPreview { scroll-margin-top:100px }
+#panel_MASTER_KBLI .mk-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0) }
+@media(max-width:700px) { #panel_MASTER_KBLI article { padding:16px } #panel_MASTER_KBLI .mk-stats { grid-template-columns:1fr 1fr } #panel_MASTER_KBLI .mk-form-grid { grid-template-columns:1fr } #panel_MASTER_KBLI .mk-tabs { gap:12px; font-size:12px } #panel_MASTER_KBLI .mk-toolbar select { width:100% } }

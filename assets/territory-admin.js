@@ -121,18 +121,26 @@
  criteriaCrumb.id='networkBreadcrumb';
  criteriaCrumb.textContent='Master Data Jaringan';
  crumb.after(criteriaCrumb);
+ const kbliCrumb=crumb.cloneNode(false);
+ kbliCrumb.id='kbliBreadcrumb';
+ kbliCrumb.textContent='Master KBLI';
+ criteriaCrumb.after(kbliCrumb);
  function showMaster(){
   const match=/^#(?:jaringan|wilayah)(?:-([0134]))?$/.exec(location.hash);
   const network=Boolean(match);
-  $('criteriaContent').hidden=network;
+  const kbli=/^#kbli(?:-(?:referensi|penetapan|riwayat))?$/.test(location.hash);
+  $('criteriaContent').hidden=network||kbli;
   panel.hidden=!network;
-  crumb.hidden=network;
+  $('panel_MASTER_KBLI').hidden=!kbli;
+  crumb.hidden=network||kbli;
   criteriaCrumb.hidden=!network;
-  title.textContent=network?'Master Data Jaringan':criteriaTitle;
-  document.title=network?'TKBI Assessment — Master Data Jaringan':originalTitle;
+  kbliCrumb.hidden=!kbli;
+  title.textContent=kbli?'Master KBLI':network?'Master Data Jaringan':criteriaTitle;
+  document.title=kbli?'TKBI Assessment — Master KBLI':network?'TKBI Assessment — Master Data Jaringan':originalTitle;
   $('masterCriteriaLink').removeAttribute('aria-current');
   $('masterNetworkLink').removeAttribute('aria-current');
-  $(network?'masterNetworkLink':'masterCriteriaLink').setAttribute('aria-current','page');
+  $('masterKbliLink').removeAttribute('aria-current');
+  $(kbli?'masterKbliLink':network?'masterNetworkLink':'masterCriteriaLink').setAttribute('aria-current','page');
   if(match?.[1] && tab!==Number(match[1])){tab=Number(match[1]);page=0;render()}
  }
  window.addEventListener('hashchange',showMaster);

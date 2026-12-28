@@ -161,7 +161,7 @@ for (const [cif, group, name] of [
   debtors.push({ ...template, id: cif, customerCif: cif, loan: 'LD' + cif, name, tkbiApplicable: false,
     kbli: '', lbut: '', sector: '', sectorLbut: '', eo: '', definition: '', kbliLevels: [] });
 }
-const subsectorKey = row => JSON.stringify([row.kbli, row.sector, row.product]);
+const subsectorKey = row => JSON.stringify([row.lbut, String(row.kbli || '').split(' ')[0], row.kbliVersion || '2017', row.sector, row.product]);
 const assessmentBatchKey = row => row.assessmentBatch || row.id;
 const assessmentLoans = row => row.facilities?.length ? row.facilities : [row];
 function allocateAssessmentEmission(emission, rows) {

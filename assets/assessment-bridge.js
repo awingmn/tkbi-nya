@@ -31,10 +31,11 @@
   const methodForSelection = () => getFlowType() === 'KONSUMTIF' ? 'Konsumtif' : getFlowType();
   function eoOptions() {
     const row = known.get(facilityButton.value);
-    if (!row || !permitted(row.id) || row.tkbiApplicable === false) return [];
+    if (!row || !permitted(row.id) || row.tkbiApplicable === false || LbutKbli.blocked(row)) return [];
     const configured = assessmentCriteria({ ...row, method: methodForSelection() });
     if(!configured.length && unavailableSector({...row,method:methodForSelection()}))return [];
-    return configured.length ? objectives.filter(eo => configured.some(item => item.eo === eo)) : [row.eo || objectives[0]];
+    return configured.length ? objectives.filter(eo => configured.some(item => item.eo === eo)) :
+      row.mappingStatus === 'mapped' ? [] : [row.eo || objectives[0]];
   }
   const variantSelect=byId('caseChoice');
   function selectedMaster(){
@@ -50,7 +51,8 @@
     const master=selectedMaster(),cases=master?.branches||[];
     const na=cases.find(b=>b.name===variantSelect.value)?.na;
     byId('caseHint').textContent=na?'Kriteria ini tidak berlaku (N/A). Hubungi ESG untuk memastikan jalur penilaian.':'';
-    byId('btnStage1Next').disabled=known.get(facilityButton.value)?.tkbiApplicable!==false&&(!eoSelect.value||!validVariant());
+    const row=known.get(facilityButton.value);
+    byId('btnStage1Next').disabled=Boolean(row&&LbutKbli.blocked(row))||row?.tkbiApplicable!==false&&(!eoSelect.value||!validVariant());
   }
   function loadVariants(selected=''){
     const master=selectedMaster(),cases=master?.branches||[];
@@ -75,7 +77,11 @@
       getSelectedDebtorObj()?.analisis || getSelectedGroupObj().analisisDefault;
     byId('btnStage2Next').firstElementChild.textContent = emissionsOnly ? 'Lihat Ringkasan Emisi' : 'Selanjutnya';
     const hasConfiguredCriteria = row && assessmentCriteria({ ...row, method: methodForSelection() }).length;
-    byId('assessmentEoHint').textContent = emissionsOnly ? outsideTkbi + ' · hanya perhitungan emisi GRK.' : row&&!options.length?'Tidak ada kriteria aktif untuk subsektor ini. Hubungi ESG.': options.length && !hasConfiguredCriteria
+    byId('assessmentEoHint').textContent = emissionsOnly ? outsideTkbi + ' · hanya perhitungan emisi GRK.' :
+      row && LbutKbli.blocked(row) ? 'Konversi LBUT belum ditetapkan. Hubungi ESG untuk menetapkan KBLI rekening ini.' :
+      row?.mappingStatus === 'mapped' && !hasConfiguredCriteria ? 'Kriteria untuk KBLI ini belum aktif. Hubungi ESG untuk melengkapi Master Kriteria.' :
+      row && !options.length ? 'Tidak ada kriteria aktif untuk subsektor ini. Hubungi ESG.' :
+      options.length && !hasConfiguredCriteria
       ? 'EO contoh untuk prototipe.' : '';
     loadVariants();
   }
@@ -140,11 +146,24 @@
     refreshSubsectors();
   }
   function chooseCif(cif, name, update) {
+    LbutKbli.refresh();
+    const currentFacilities = new Map(debtors.map(row => [row.id, row]));
+    for (const row of known.values()) {
+      const current = currentFacilities.get(row.id);
+      for (const field of ['kbli','kbliVersion','sector','sectorLbut','definition','kbliLevels','mappingStatus']) row[field] = current[field];
+      const legacy = DEBTORS_DB.find(item => item.cif === row.id);
+      if (legacy && row.mappingStatus === 'mapped') Object.assign(legacy, { kbliCode: row.kbli, sektor: row.sector, definisi: row.definition, kbliLevels: row.kbliLevels });
+    }
     closeAllDropdowns();
     assessment = null;
     finalResult = undefined;
     cifSelect.value = cif;
     draft = loadDraft(cif);
+    if (draft && !draftMappingCurrent(draft)) {
+      draft = null;
+      try { localStorage.removeItem(draftKey(cif)); } catch { /* A new draft can still be started. */ }
+      showToast('Mapping LBUT berubah. Mulai kembali penilaian CIF ini menggunakan mapping terbaru.', 'info');
+    }
     if (draft && readState().records.some(row => row.assessmentBatch === draft.id)) draft = null;
     if (draft && !draft.emission && draft.rows.length) {
       draft.emission = draft.rows[0].emission;
@@ -184,6 +203,7 @@
   }
   function sectorLabel(row){
     if(row.tkbiApplicable===false)return outsideTkbi;
+    if(LbutKbli.blocked(row))return 'LBUT ' + row.lbut + ' — Perlu penetapan ESG';
     const analysis=DEBTORS_DB.find(d=>d.cif===row.id)?.analisis||'';
     const method=analysis.includes('Konsumtif')?'Konsumtif':analysis.includes('SDT')?'SDT':'TSC';
     const choices=assessmentCriteria({...row,method});
@@ -194,17 +214,25 @@
   function refreshSubsectors() {
     const completed = currentDraft()?.rows || [];
     const remaining = groupsForCif().filter(group => !completed.some(row => row.debtorId === group[0].id));
-    facilityButton.replaceChildren(new Option('Pilih Sub Sektor (KBLI)', ''), ...remaining.map(group =>
-      new Option(sectorLabel(group[0]), group[0].id)));
+    facilityButton.replaceChildren(new Option('Pilih Sub Sektor (KBLI)', ''), ...remaining.map(group => {
+      const option = new Option(sectorLabel(group[0]), group[0].id);
+      option.disabled = LbutKbli.blocked(group[0]);
+      return option;
+    }));
     facilityButton.disabled = remaining.length === 0;
     refreshEos();
     const progress = byId('assessmentSubsectorProgress');
     progress.textContent = cifSelect.value ? (updateMode ? 'Pembaruan · ' : '') + completed.length + ' dari ' + (remaining.length + completed.length) + ' subsektor selesai' : '';
+    const selectedRows = [...known.values()].filter(row => row.customerCif === cifSelect.value && matches(row));
+    const pendingMapping = selectedRows.filter(row => LbutKbli.blocked(row));
+    byId('assessmentMappingHint').textContent = pendingMapping.length ? pendingMapping.length +
+      ' rekening menunggu penetapan KBLI oleh ESG. Rekening yang sudah terpetakan dapat dinilai terlebih dahulu.' :
+      selectedRows.some(row => row.mappingStatus === 'mapped') ? 'KBLI terisi dari Master LBUT → KBLI. Pengelompokan mengikuti LBUT dan KBLI hasil konversi.' : '';
     if (cifSelect.value && completed.length && !remaining.length) {
       finalResult = completed.at(-1).result;
       showResults('stage4SummarySection');
     }
-    if (remaining.length === 1) {
+    if (remaining.length === 1 && !LbutKbli.blocked(remaining[0][0])) {
       facilityButton.value = remaining[0][0].id;
       originalSelect(facilityButton.value);
       if (remaining[0][0].tkbiApplicable === false) {
@@ -445,6 +473,9 @@
   startCriteriaFlow = function () {
     if(!validVariant()){showToast('Pilih cabang aktivitas yang berlaku.', 'info');return}
     const original = getSelectedDebtorObj();
+    if (original && known.has(original.cif) && LbutKbli.blocked(known.get(original.cif))) {
+      showToast('Tunggu penetapan konversi LBUT oleh ESG sebelum melanjutkan.', 'info'); return;
+    }
     const inputs = appState.hasEmission === 'YA' ?
       ['emScope1Input','emScope2Input','emScope3Input','emReductionInput'] : ['projRevenueInput','projAssetInput'];
     if (!draft?.emission && appState.hasEmission && inputs.some(id => {
@@ -475,7 +506,9 @@
     assessment = { ...row, id: uid(), debtorId: row.id, previous: prior?.result || row.previous,
       sectorId:selectedMaster()?.sectorId||'',sector:selectedMaster()?.sector||(methodForSelection()==='TSC'?sourceSector(row.sector):row.sector),
       assessmentBatch: currentDraft().id,variant:variantSelect.value,sourceKbli:row.kbli,
-      facilities: members.map(member => ({ debtorId: member.id, loan: member.loan, outstanding: member.outstanding, lbut: member.lbut })),
+      mappingSnapshot: LbutKbli.snapshot(row),
+      facilities: members.map(member => ({ debtorId: member.id, loan: member.loan, outstanding: member.outstanding,
+        lbut: member.lbut, ...(member.product ? {} : { kbli: member.kbli }), mappingSnapshot: LbutKbli.snapshot(member) })),
       outstanding: members.reduce((sum, member) => sum + member.outstanding, 0),
       method: row.tkbiApplicable === false ? 'Emisi GRK' : methodForSelection(), eo: eoSelect.value, assessor: user.name,
       assessmentDate: localDate().dayKey, events: [] };
@@ -698,6 +731,9 @@
     const cif = cifSelect.value;
     const draft = currentDraft();
     if (!finalResult || !draft || draft.rows.length !== groupsForCif().length) return;
+    if (!draftMappingCurrent(draft)) {
+      showToast('Mapping berubah selama penilaian. Pilih kembali CIF untuk menggunakan mapping terbaru.', 'info'); return;
+    }
     const allocations = allocateAssessmentEmission(draft.emission, draft.rows);
     const rows = draft.rows.map((item, index) => ({ ...item, emission: allocations[index],
       ...(draft.confirmation ? {confirmation:draft.confirmation} : {}),
@@ -720,6 +756,14 @@
     resetGroup(user.code);
     refreshCifs();
   };
+  function draftMappingCurrent(value) {
+    const state = LbutKbli.read();
+    return [...value.rows, value.checkpoint?.assessment].filter(Boolean).every(row =>
+      (row.facilities?.length ? row.facilities : [{ debtorId: row.debtorId, mappingSnapshot: row.mappingSnapshot }]).every(facility => {
+        const current = known.get(facility.debtorId);
+        return current && LbutKbli.isCurrent(current, facility.mappingSnapshot, state);
+      }));
+  }
   for (const type of ['input','change']) {
     byId('stage2EmissionSection').addEventListener(type, () => {
       assessment = null;
