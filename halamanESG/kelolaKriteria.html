@@ -4,8 +4,9 @@
 <head>
 <script src="../assets/demo-data.js"></script>
 <script src="../assets/model.js"></script>
-<script src="../assets/lbut-kbli-data.js"></script>
-<script src="../assets/lbut-kbli.js"></script>
+<script src="../modules/lbut-kbli/assets/lbut-kbli-data.js"></script>
+<script src="../modules/lbut-kbli/assets/lbut-kbli.js"></script>
+
 <script src="../assets/territory.js"></script>
 <script src="../assets/seed.js"></script>
 <script src="../assets/export.js"></script>
@@ -22,7 +23,7 @@
     <!-- Complete Self-Contained CSS Fallback & Design Tokens -->
     <link rel="stylesheet" href="../assets/halamanESG-kelolaKriteria-1.css">
 <link rel="stylesheet" href="../assets/navigation.css">
-<link rel="stylesheet" href="../assets/lbut-kbli.css">
+<link rel="stylesheet" href="../modules/lbut-kbli/assets/lbut-kbli.css">
 <link rel="stylesheet" href="../assets/territory.css"><style>
 #ruleEditorModal>div{max-height:90vh;overflow:auto}
 .ce-box{padding:16px;border:1px solid #a1ddd5;background:#f2fbfa;border-radius:14px;color:#164958;font-size:14px}
@@ -40,7 +41,8 @@
 #enableTransition:checked:before{transform:translateX(21px)}
 #enableTransition:focus-visible{outline:3px solid #e9b642;outline-offset:3px}
 #transitionSettings[hidden],#formTransitionBuilder[hidden]{display:none!important}
-</style></head>
+</style><link rel="stylesheet" href="../assets/lato.css">
+<link rel="stylesheet" href="../assets/sdt.css"></head>
 
 <body>
 
@@ -668,6 +670,7 @@
                                 </div>
 
                                 <section id="caseEditor" class="ce-box"></section>
+                                <section class="ce-box sg" id="sdtEditor" hidden></section>
                                 <!-- Row 3: Teal-Bordered Core Criteria Builder -->
                                 <div class="criteria-teal-frame">
                                     <div id="formCriteriaBuilderBody" class="criteria-scroll-body space-y-2.5">
@@ -686,6 +689,7 @@
                                       <input type="checkbox" role="switch" id="enableTransition" aria-label="Aktifkan EO Transisi" aria-describedby="transitionHelp" aria-controls="formTransitionBuilder">
                                     </label>
                                 </section>
+                                <section class="ce-box sg" id="transitionGroups" hidden></section>
                                 <div id="formTransitionBuilder" class="criteria-teal-frame" hidden>
                                     <div id="formTransitionBody" class="criteria-scroll-body space-y-2.5"></div>
                                     <div id="formTransitionFooter" class="px-5 py-3 border-t border-teal-100 bg-slate-50/70 flex flex-wrap items-center gap-6 text-xs sm:text-sm font-bold text-slate-900"></div>
@@ -1109,8 +1113,8 @@
     </dialog>
     <script src="../assets/halamanESG-kelolaKriteria-2.js"></script>
 <script src="../assets/criteria-bridge.js"></script><script src="../assets/territory-admin.js"></script>
-<script src="../assets/lbut-kbli-import.js"></script>
-<script src="../assets/lbut-kbli-admin.js"></script>
+<script src="../modules/lbut-kbli/assets/lbut-kbli-import.js"></script>
+<script src="../modules/lbut-kbli/assets/lbut-kbli-admin.js"></script>
 <script src="../assets/session-profile.js"></script>
 </body>
 

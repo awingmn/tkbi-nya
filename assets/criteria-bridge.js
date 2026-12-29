@@ -197,6 +197,7 @@
   const matchesSubsector = (row, sector, code) => row.sektor === sector && row.kbli === code;
   let definitionKey;
   function loadDefinition() {
+    if(sectorFormState.customDefinition)return;
     const sector = sectorSelect.value;
     const code = kbliCodes(kbliInput.value).join(', ');
     const key = JSON.stringify([sectorFormState.method,sector,code]);
@@ -238,7 +239,8 @@
     f.tscItems=b.tscItems;
     f.transitionItems=b.transitionItems;
   }
-  $('subName').oninput=e=>sectorFormState.subsector=e.target.value;
+  $('subName').oninput=e=>{sectorFormState.subsector=e.target.value;sectorFormState.customName=true};
+  definition.oninput=()=>{sectorFormState.customDefinition=true};
   function drawBranches(){
     const f=sectorFormState,box=$('caseEditor'),list=f.branches;
     const tsc=f.method==='TSC',consumer=f.method==='Konsumtif';
@@ -248,7 +250,7 @@
     $('subName').value=f.subsector||'';
     $('subNameWrap').hidden=false;
     $('subNameWrap').style.gridColumn='1 / -1';
-    $('kbliFormatHint').textContent='Setiap kode terdiri dari 5 digit. Pisahkan beberapa kode dengan koma.';
+    $('kbliFormatHint').textContent='Masukkan kode lima digit. Pisahkan beberapa kode dengan koma.';
     kbliInput.placeholder=consumer?'Contoh: 68111':tsc?'Contoh: 35101':'Contoh: 41011';
     const current=list[f.selected];
     $('formCriteriaBuilderBody').parentElement.hidden=!!current?.na;
@@ -271,7 +273,7 @@
     const activeBtn=buttons.querySelector('[aria-pressed=true]');
     function add(copy){
       list.push(copy?{...structuredClone(current),name:'Salinan '+current.name}:{
-        name:'Kondisi '+(list.length+1),tscItems:current?[]:f.tscItems,transitionItems:current?[]:f.transitionItems});
+        ...(current?{}:groupFields(f)),name:'Kondisi '+(list.length+1),tscItems:current?[]:f.tscItems,transitionItems:current?[]:f.transitionItems});
       activateBranch(list.length-1);
     }
     action('+ Tambah Cabang',()=>add(false),'primary');
@@ -279,13 +281,75 @@
     action('Salin Cabang',()=>add(true));
     action('Hapus Cabang',()=>{
       if(!confirm('Hapus cabang '+current.name+'?'+(list.length===1?' Butirnya akan menjadi kriteria tanpa cabang.':'')))return false;
-      list.splice(f.selected,1);if(list.length)activateBranch(0);
+      list.splice(f.selected,1);if(list.length)activateBranch(0);else Object.assign(f,groupFields(current));
     },'danger');
     box.insertAdjacentHTML('beforeend','<label class="ce-field">Nama kondisi yang dipilih<input id="caseName" maxlength="120"></label><label><input id="caseNA" type="checkbox"> Tidak berlaku (N/A) — hentikan penilaian untuk kondisi ini</label><small>Butir EO Utama dan EO Transisi di bawah hanya berlaku untuk cabang ini. Jika EO Transisi kosong, jalur transisi dari EO Utama tidak tersedia.</small>');
     $('caseName').value=current.name;
     $('caseName').oninput=e=>{current.name=e.target.value;activeBtn.textContent=current.name||'Tanpa nama'};
     $('caseNA').checked=!!current.na;
     $('caseNA').onchange=e=>{current.na=e.target.checked;renderSectorForm()};
+  }
+  function groupFields(source){
+    return structuredClone({grouped:!!source?.grouped,sdtGroups:source?.sdtGroups||[],transitionConfig:source?.transitionConfig||{}});
+  }
+  function renderGroups(transition=false){
+    const state=sectorFormState,branch=state.branches[state.selected],target=branch||state;
+    const wrap=$(transition?'transitionGroups':'sdtEditor');
+    const main=transition?$('formTransitionBuilder'):$('formCriteriaBuilderBody').parentElement;
+    wrap.hidden=!!branch?.na||(transition?state.method!=='TSC'||!state.transitionEnabled:!['TSC','SDT'].includes(state.method));
+    if(wrap.hidden)return;
+    const f=transition?(target.transitionConfig??={}):target;
+    f.sdtGroups??=[];
+    main.hidden=!!f.grouped;
+    const h=TKBI.html,groups=f.sdtGroups;
+    const btn=(act,name,css='')=>'<button type="button" class="'+css+'" data-sg="'+act+'">'+name+'</button>';
+    function connector(value,i,j){
+      const between=j==null;
+      const title=between?'Antara kelompok '+(i+1)+' dan '+(i+2):'Kelompok '+(i+1)+', antara butir '+(j+1)+' dan '+(j+2);
+      return '<select class="sgLink" aria-label="'+title+'" data-field="'+(between?'groupOp':'operator')+'" data-i="'+i+'" '+(between?'':'data-j="'+j+'"')+'>'+['ATAU','DAN'].map(v=>'<option '+(v===value?'selected':'')+'>'+v+'</option>').join('')+'</select>';
+    }
+    const controls='<div class="sgHead"><b>Susunan EO '+(transition?'Transisi':'Utama')+'</b>'+btn('plain','Daftar biasa',!f.grouped?'sgOn':'')+btn('groups','Kelompok pertanyaan',f.grouped?'sgOn':'')+'</div>';
+    if(!f.grouped)wrap.innerHTML=controls;
+    else wrap.innerHTML=controls+'<small>Pilih penghubung di antara dua butir atau dua kelompok. Sistem menilai setiap kelompok dahulu. Pada tiap tingkat, DAN dihitung sebelum ATAU.</small><div class="sgHead" style="margin-top:10px">'+btn('example','Gunakan contoh ekonomi sirkular (simulasi)')+'</div>'+
+      groups.map((g,i)=>'<div class="sgCard"><div class="sgHead"><b>Kelompok '+(i+1)+'</b>'+btn('delete:'+i,'Hapus kelompok','sgDel')+'</div>'+
+       '<div class="sgHead"><input data-field="name" data-i="'+i+'" aria-label="Nama kelompok '+(i+1)+'" placeholder="Nama kelompok" maxlength="250" value="'+h(g.name)+'"></div>'+
+       g.questions.map((q,j)=>{
+         const field=(k,n,value,area=false)=>'<label>'+n+'<'+(area?'textarea rows="2"':'input type="text"')+' data-i="'+i+'" data-j="'+j+'" data-field="'+k+'" '+(area?'maxlength="4000">'+h(value||'')+'</textarea>':'maxlength="300" value="'+h(value||'')+'">')+'</label>';
+         return '<div class="sgItem">'+field('question',String.fromCharCode(97+j)+'. Pertanyaan',q.question,true)+
+          '<details '+(q.note||q.documentReference?.name?'open':'')+'><summary style="cursor:pointer;font-weight:700">Penjelasan dan dokumen wajib</summary>'+field('note','Penjelasan untuk RM (tanpa jawaban)',q.note,true)+field('doc','Nama dokumen wajib',q.documentReference?.name)+field('terms','Ketentuan dokumen',q.documentReference?.terms,true)+'</details>'+
+          '<div style="text-align:right">'+btn('remove:'+i+':'+j,'Hapus butir','sgDel')+'</div></div>'+(j+1<g.questions.length?connector(pointOp(q,g),i,j):'');
+       }).join('')+btn('add:'+i,'+ Tambah pertanyaan')+'</div>'+(i+1<groups.length?connector(logicOp(g.groupOp),i):'')).join('')+btn('new','+ Tambah kelompok','sgOn');
+    wrap.oninput=e=>{
+      const {field,i,j}=e.target.dataset;if(!field)return;
+      const v=e.target.value,g=groups[i];
+      if(j==null)g[field]=v;
+      else if(field==='doc'||field==='terms'){
+        const q=g.questions[j];q.documentReference||={name:'',terms:''};
+        q.documentReference[field==='doc'?'name':'terms']=v;
+      }else g.questions[j][field]=v;
+    };
+    wrap.onclick=e=>{
+      const action=e.target.dataset.sg;if(!action)return;
+      const [op,i,j]=action.split(':');
+      const empty=()=>({name:'',join:'ATAU',questions:[{question:''}]});
+      if(op==='groups'){
+        f.grouped=true;
+        if(!groups.length)groups.push(empty(),empty());
+      }
+      if(op==='plain')f.grouped=false;
+      if(op==='example'){
+        if(groups.some(g=>g.name||g.questions.some(q=>q.question||q.note||q.documentReference))&&!confirm('Ganti kelompok pada formulir ini dengan contoh ekonomi sirkular?'))return;
+        f.sdtGroups=circularGroups();
+      }
+      if(op==='new')groups.push(empty());
+      if(op==='delete'&&confirm('Hapus kelompok dan semua butirnya dari formulir?'))groups.splice(+i,1);
+      if(op==='add'){
+        if(groups[i].questions.length>=26)return showToast('Tambahkan kelompok baru untuk butir berikutnya.','info');
+        groups[i].questions.push({question:''});
+      }
+      if(op==='remove'&&confirm('Hapus butir ini?'))groups[i].questions.splice(+j,1);
+      renderGroups(transition);
+    };
   }
   const oldOpen = openSectorForm;
   let activeRecord;
@@ -299,11 +363,16 @@
   renderSectorForm = function () {
     if (initializedForm !== sectorFormState) {
       initializedForm = sectorFormState;
+      Object.assign(sectorFormState,groupFields(activeRecord));
+
       sectorFormState.transitionEnabled=activeRecord?.transitionEnabled??(sectorFormState.method==='TSC');
       sectorFormState.transitionItems = structuredClone(activeRecord?.transitionItems ??
         (activeRecord?.transitionText || '').split('\n').filter(Boolean).map(text => ({ text, operator: 'DAN' })));
       sectorFormState.dnshScope = savedDnshScope(activeRecord, masterDnshList);
       sectorFormState.subsector=activeRecord?.subsector||'';
+      sectorFormState.customName=!!activeRecord?.customName;
+      sectorFormState.customDefinition=!!activeRecord?.customDefinition;
+      definition.value=activeRecord?.definition||'';
       sectorFormState.branches=structuredClone(activeRecord?.branches||[]);
       sectorFormState.branchPrompt=activeRecord?.branchPrompt||'Jenis aktivitas';
       if(sectorFormState.branches.length)activateBranch(0);
@@ -323,7 +392,7 @@
     if(f.transitionEnabled)renderTscBuilder($('formTransitionBody'), $('formTransitionFooter'),
       'EO Transisi · '+TKBI.html(f.eoShort),'transitionItems');
     else {$('formTransitionBody').replaceChildren();$('formTransitionFooter').replaceChildren()}
-    drawBranches();
+    drawBranches();renderGroups();renderGroups(true);
     if (sectorFormState.method === 'Konsumtif'){
       $('smartAutoLinkBox').textContent=f.transitionEnabled?'Penilaian Konsumtif mencakup EO Utama dan EO Transisi jika diperlukan.':'Penilaian Konsumtif hanya menggunakan EO Utama.';
       return;
@@ -380,31 +449,40 @@
     }
     kbliInput.value = codes.join(', ');
     const {branches,branchPrompt,subsector}=sectorFormState;
-    if(status==='Aktif'){
-      const lists=branches.length?branches.filter(b=>!b.na).flatMap(b=>[b.tscItems,transitionEnabled?b.transitionItems:[]]):[sectorFormState.tscItems,transitionEnabled?transitionItems:[]];
-      if(lists.some(list=>list.some(item=>item.anyGroup&&list.filter(x=>x.anyGroup===item.anyGroup).length<2))){
-        showToast('Setiap kelompok alternatif memerlukan minimal dua butir.','info');return;
-      }
-    }
     const names=branches.map(b=>b.name.trim().toLowerCase());
     if(branches.length&&(!branchPrompt.trim()||names.includes('')||new Set(names).size!==names.length)){
       showToast('Isi pertanyaan dan nama cabang yang berbeda.','info');return;
     }
-    if(status==='Aktif'&&branches.length&&(!branches.some(b=>!b.na)||branches.some(b=>!b.na&&!b.tscItems.length))){
-      showToast('Isi EO Utama untuk seluruh cabang yang berlaku.','info');return;
+    const active=branches.length?branches.filter(b=>!b.na):[sectorFormState];
+    const checkActive=status==='Aktif';
+    if(checkActive&&!active.length)return showToast('Sediakan minimal satu cabang yang berlaku.','info');
+    let hasTransition=false;
+    for(const part of active){
+      for(const trans of [false,true]){
+        if(trans&&!transitionEnabled)continue;
+        const label=(part.name?part.name+' · ':'')+(trans?'EO Transisi':'EO Utama');
+        const config=trans?part.transitionConfig:part;
+        const list=trans?part.transitionItems:sectorFormState.method==='SDT'?part.sdtItems:part.tscItems;
+        if(config?.grouped){
+          const groups=config.sdtGroups||[];
+          if(!groups.length||groups.some(g=>!g.name.trim()||!g.questions.length||g.questions.some(q=>!q.question?.trim()||q.documentReference?.terms?.trim()&&!q.documentReference.name?.trim())))
+            return showToast(label+' — Lengkapi judul, pertanyaan, dan nama dokumen jika ada ketentuan.','info');
+          if(checkActive&&groups.length<2)return showToast(label+' — Tambahkan minimal dua kelompok atau pilih Daftar biasa.','info');
+          if(trans)hasTransition=true;
+        }else if(checkActive){
+          if(!trans&&!list?.length)return showToast(label+' — Tambahkan minimal satu butir.','info');
+          if(list?.some(item=>item.anyGroup&&list.filter(x=>x.anyGroup===item.anyGroup).length<2))
+            return showToast(label+' — Setiap kelompok alternatif memerlukan minimal dua butir.','info');
+          if(trans&&list?.length)hasTransition=true;
+        }
+      }
     }
-    if(status==='Aktif'&&!branches.length&&!(sectorFormState.method==='SDT'?sectorFormState.sdtItems:sectorFormState.tscItems).length){
-      showToast('Tambahkan minimal satu butir EO Utama.','info');return;
-    }
-    if (status === 'Aktif' && transitionEnabled && !(branches.length?branches.some(b=>!b.na&&b.transitionItems?.length):transitionItems.length)) {
-      showToast('Tambahkan minimal satu butir EO Transisi sebelum mengaktifkan kriteria.', 'info');
-      return;
-    }
+    if(checkActive&&transitionEnabled&&!hasTransition)return showToast('Tambahkan minimal satu butir EO Transisi sebelum mengaktifkan kriteria.','info');
     save(status);
     const raw = sectorCriteriaList.find(row => row.id === rowId) || sectorCriteriaList[0];
     delete raw.transitionText;
     delete raw.dnshLinks;
-    Object.assign(raw, { transitionEnabled,transitionItems, dnshScope, definition: subsectorDefinition,subsector:subsector.trim(),branchPrompt:branchPrompt.trim(),branches:structuredClone(branches) });
+    Object.assign(raw, { customName:!!sectorFormState.customName,customDefinition:!!sectorFormState.customDefinition,...groupFields(branches.length?null:sectorFormState),transitionEnabled,transitionItems, dnshScope, definition: subsectorDefinition,subsector:subsector.trim(),branchPrompt:branchPrompt.trim(),branches:structuredClone(branches) });
     raw.branches.forEach(b=>b.name=b.name.trim());
     const first=raw.branches.find(b=>!b.na);
     if(first){raw.tscItems=first.tscItems;raw.transitionItems=first.transitionItems}

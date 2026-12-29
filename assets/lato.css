@@ -1,0 +1,5 @@
+@font-face{font-family:Lato;src:url(lato/Lato_400Regular.ttf) format("truetype");font-weight:100 500;font-display:swap}
+@font-face{font-family:Lato;src:url(lato/Lato_700Bold.ttf) format("truetype");font-weight:501 1000;font-display:swap}
+@font-face{font-family:Lato;src:url(lato/Lato_400Regular_Italic.ttf) format("truetype");font-weight:100 500;font-style:italic;font-display:swap}
+@font-face{font-family:Lato;src:url(lato/Lato_700Bold_Italic.ttf) format("truetype");font-weight:501 1000;font-style:italic;font-display:swap}
+html,html body,html body *:not(.fa,.fas,.far,.fab,.material-icons,.material-symbols-outlined),input::placeholder,textarea::placeholder,input::file-selector-button{font-family:Lato,sans-serif!important}
