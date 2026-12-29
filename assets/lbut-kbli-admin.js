@@ -122,7 +122,7 @@
       field('mkTarget', 'Kode KBLI tujuan', m.kbli, 'required pattern="[0-9]{5}" maxlength="5" inputmode="numeric" placeholder="Contoh: 35101"') +
       field('mkTargetName', 'Nama aktivitas KBLI', M.reference(m, state)?.name, 'required maxlength="500"') + field('mkFrom', 'Berlaku mulai (opsional)', m.validFrom, 'type="date"') +
       field('mkTo', 'Berlaku sampai (opsional)', m.validTo, 'type="date"') + '</div>' +
-      '<label class="mk-checkbox"><input type="checkbox" id="mkActive" ' + (m.active ? 'checked' : '') + '> Aktifkan pasangan konversi</label>' +
+      '<label class="mk-checkbox"><input type="checkbox" id="mkActive" ' + (m.active ? 'checked' : '') + '> Aktifkan pemetaan ini</label>' +
       '<p class="mk-note">Jika satu LBUT memiliki beberapa KBLI, ESG memilih KBLI untuk setiap rekening. Perubahan pemetaan berlaku untuk semua rekening terkait.</p>',
       (revision, reason) => M.saveMapping({ lbut: value('mkLbut'), lbutName: value('mkLbutName'), kbli: value('mkTarget'),
         kbliName: value('mkTargetName'), validFrom: value('mkFrom'), validTo: value('mkTo'), active: $('mkActive').checked }, id, revision, reason));
