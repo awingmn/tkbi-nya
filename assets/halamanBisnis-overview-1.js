@@ -1,8 +1,8 @@
-tailwind.config = {
+if (window.tailwind) tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            sans: ['Lato', 'sans-serif'],
           },
           colors: {
             tealBrand: {

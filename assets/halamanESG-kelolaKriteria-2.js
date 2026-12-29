@@ -410,7 +410,7 @@
                     const next = items[i + 1];
                     const alternative = next && item.anyGroup && item.anyGroup === next.anyGroup;
                     const operator = alternative || item.operator === 'ATAU' ? 'ATAU' : 'DAN';
-                    const note = item.logicNote ? '<div class="text-[11px] font-semibold text-cyan-800 mt-1">'+TKBI.html(item.logicNote)+'</div>' : '';
+                    const note = item.note?'<small style="white-space:pre-line;display:block">'+TKBI.html(item.note)+'</small>':item.logicNote ? '<div class="text-[11px] font-semibold text-cyan-800 mt-1">'+TKBI.html(item.logicNote)+'</div>' : '';
                     return `<div>
                         <div class="p-3 rounded-xl border ${palette} font-medium text-slate-800" style="overflow-wrap:anywhere;white-space:pre-line"><strong>${i+1}.</strong> ${TKBI.html(item.question || item.text || '')}${refLabel(item.documentReference,item.anyGroup)}${note}</div>
                         ${next ? '<div class="my-1"><span class="logic-operator-pill">'+operator+'</span></div>' : ''}
@@ -418,17 +418,21 @@
                 }).join('');
                 return `<section class="space-y-2"><h4 class="font-extrabold text-[#006072] uppercase text-xs m-0">${TKBI.html(title)}</h4>${cards || '<p class="text-sm text-slate-600">Belum ada butir kriteria.</p>'}</section>`;
             }
+            function groupCards(config,title){
+                if(!config?.grouped)return '';
+                return '<div class="sg"><b>'+title+' · DAN dihitung sebelum ATAU</b>'+config.sdtGroups.map((g,i)=>'<div class="sgCard">'+eoCards((i+1)+'. '+g.name,g.questions.map(q=>({...q,operator:pointOp(q,g)})))+'</div>'+(i+1<config.sdtGroups.length?'<span class="sgOr">'+logicOp(g.groupOp)+'</span>':'')).join('')+'</div>';
+            }
             let coreHTML;
             if (hasBranches) {
                 coreHTML = '<div class="ce-box"><strong>1. '+TKBI.html(row.branchPrompt)+'</strong>'+row.branches.map(b=>{
-                    const main = b.na ? '' : eoCards('EO Utama',b.tscItems);
-                    const transition = !b.na && row.transitionEnabled && b.transitionItems?.length ? eoCards('EO Transisi',b.transitionItems) : '';
+                    const main = b.na ? '' : groupCards(b,'EO Utama')||eoCards('EO Utama',b.tscItems);
+                    const transition = !b.na && row.transitionEnabled ? groupCards(b.transitionConfig,'EO Transisi')||(b.transitionItems?.length?eoCards('EO Transisi',b.transitionItems):'') : '';
                     return '<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">'+TKBI.html(b.name)+(b.na?' (N/A)':'')+'</summary><div class="space-y-4 mt-3">'+main+transition+'</div></details>';
                 }).join('')+'</div>';
             } else {
                 const title = isSdt ? '1. Pertanyaan Decision Tree (SDT)' : '1. Kriteria TSC Inti ('+row.eoUtama+')';
-                coreHTML = eoCards(title, isSdt ? row.sdtItems : row.tscItems);
-                if (hasTransition) coreHTML += eoCards('2. EO Transisi ('+row.eoUtama+')',row.transitionItems);
+                coreHTML = groupCards(row,'1. EO Utama')||eoCards(title,isSdt?row.sdtItems:row.tscItems);
+                if(hasTransition)coreHTML+=groupCards(row.transitionConfig,'2. EO Transisi')||eoCards('2. EO Transisi ('+row.eoUtama+')',row.transitionItems);
             }
             document.getElementById('viewModalSubtitle').textContent += '  •  EO Transisi: '+(row.transitionEnabled?'Aktif':'Nonaktif');
 
@@ -531,13 +535,16 @@
             if(method===sectorFormState.method)return;
             const state=sectorFormState;
             if(state.branches?.length){showToast('Nonaktifkan percabangan sebelum mengganti metode.', 'info');return}
+            state.groupsByMethod??={};
+            state.groupsByMethod[state.method]={grouped:state.grouped,sdtGroups:state.sdtGroups,transitionConfig:state.transitionConfig};
+            Object.assign(state,state.groupsByMethod[method]||{grouped:false,sdtGroups:[],transitionConfig:{}});
             state.transitionByMethod??={};
             state.transitionByMethod[state.method]={enabled:state.transitionEnabled,items:state.transitionItems};
             state.transitionEnabled=state.transitionByMethod[method]?.enabled??(method==='TSC');
             state.transitionItems=state.transitionByMethod[method]?.items||[];
             state.method=method;
             state.kbli='';
-            state.subsector='';
+            state.subsector='';state.customName=state.customDefinition=false;
             document.getElementById('formKbliDefinition').value='';
             state.sektor='';
             renderSectorForm();

@@ -3,7 +3,7 @@ if (window.tailwind) {
                 theme: {
                     extend: {
                         fontFamily: {
-                            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+                            sans: ['Lato', 'sans-serif'],
                         },
                         colors: {
                             tealBrand: {

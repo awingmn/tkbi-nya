@@ -590,7 +590,7 @@
       if (ref) item.documentReference = ref;
     });
     const ref = referenceFor(flow.step.question, flow.step.documentReference);
-    return {yes: answers[0] === 'YA' && criteriaSatisfied(items), items,
+    return {yes: items[0]?.sdtGroup?sdtOutcome(items):answers[0] === 'YA' && criteriaSatisfied(items), items,
       ...(ref ? {documentReference:ref} : {})};
   }
   const isLastSubsector = () => currentDraft().rows.length + 1 === groupsForCif().length;
@@ -620,6 +620,7 @@
       '/' + groupsForCif().length + ' subsektor';
     byId('konsumtifCategorySwitcher').classList.toggle('is-hidden', true);
     const content = byId('criteriaDynamicContainer');
+    const grouped=!!flow.step.technical?.[0]?.sdtGroup;
     const criteria = stepCriterionItems(flow.step);
     const items = [flow.step.question, ...criteria.map((item, index) => {
       const rule = flow.step.technical?.[index];
@@ -637,17 +638,38 @@
         const ref = referenceFor(i ? criteria[i-1] : flow.step.question, rule?.documentReference);
         return html(text) + referenceBox(ref);
       });
-      content.innerHTML = renderSingleGroupCriteriaHTML('TKBI_STEP', html(title), '', rendered);
+      if(grouped){
+        const answers=appState.answers.TKBI_STEP;
+        const blocks=sdtBlocks(flow.step.technical);
+        const groupMarkup=blocks.map(b=>{
+          const rows=b.items.map((q,j)=>{
+            const idx=b.start+j+1;
+            const radio=(v,n)=>'<label><input type="radio" name="sg'+idx+'" data-index="'+idx+'" value="'+v+'" '+(answers[idx]===v?'checked':'')+'>'+n+'</label>';
+            return '<div class="sgItem sgPick" role="group" aria-label="Pertanyaan '+b.id+'.'+q.letter+'"><div><b>'+q.letter+'. </b>'+html(q.question)+(q.note?'<small>'+html(q.note)+'</small>':'')+referenceBox(referenceFor(q.question,q.documentReference))+'</div>'+radio('YA','Ya')+radio('TIDAK','Tidak')+'</div>'+(j+1<b.items.length?'<span class="sgOr">'+logicOp(q.operator??q.join)+'</span>':'');
+          }).join('');
+          const passed=sdtOutcome(assessmentItems(flow.step,answers).slice(b.start,b.start+b.items.length));
+          return '<section class="sgCard"><div class="sgHead"><b>'+b.id+'. '+html(b.name)+'</b>'+(passed===true?'<span class="sgPass">Terpenuhi</span>':passed===false?'<small>Tidak terpenuhi</small>':'')+'</div>'+
+           rows+'</section>'+(b.id<blocks.length?'<span class="sgOr">'+b.groupOp+'</span>':'');
+        }).join('');
+        content.innerHTML='<div class="sg"><h3 style="font-size:18px;color:#006072;font-weight:800">'+html(title)+'</h3><p>Setiap kelompok dinilai dahulu. Pada tiap tingkat, DAN dihitung sebelum ATAU. Jawaban yang belum diisi tidak dihitung sebagai Tidak.</p>'+groupMarkup+'</div>';
+        content.querySelectorAll('input[data-index]').forEach(r=>r.onchange=()=>{
+          if(!r.checked)return;
+          clearConfirmation();answers[+r.dataset.index]=r.value;paint();checkpointDraft();
+          content.querySelector('input[name="'+r.name+'"]:checked')?.focus({preventScroll:true});
+        });
+      }else content.innerHTML = renderSingleGroupCriteriaHTML('TKBI_STEP', html(title), '', rendered);
+
       const updateStatus = () => {
-        const complete = appState.answers.TKBI_STEP.every(Boolean);
-        const fulfilled = complete && appState.answers.TKBI_STEP[0] === 'YA' && criteriaSatisfied(assessmentItems(flow.step, appState.answers.TKBI_STEP));
+        const outcome=grouped?sdtOutcome(assessmentItems(flow.step,appState.answers.TKBI_STEP)):null;
+        const complete = grouped?outcome!==null:appState.answers.TKBI_STEP.every(Boolean);
+        const fulfilled = grouped?outcome:complete && appState.answers.TKBI_STEP[0] === 'YA' && criteriaSatisfied(assessmentItems(flow.step, appState.answers.TKBI_STEP));
         const terminal = complete && walk(assessment, {...decisions,[flow.next]:stepDetail(flow)}).result;
         declaration.hidden = !(isLastSubsector() && (flow.next.startsWith('social') || terminal));
         check.disabled = declaration.hidden;
         const status = byId('interimStatusText');
         status.textContent = !complete ? 'Belum Lengkap' : fulfilled ? 'Terpenuhi' : 'Tidak Terpenuhi';
         status.className = 'ml-1.5 ' + (!complete ? 'text-slate-700' : fulfilled ? 'text-emerald-700' : 'text-rose-700');
-        byId('interimNextBranchHint').textContent = !complete ? 'Jawab semua butir.' : !declaration.hidden ? 'Centang pernyataan sebelum melihat hasil.' : 'Klik Selanjutnya untuk melanjutkan penilaian.';
+        byId('interimNextBranchHint').textContent = !complete ? (grouped?'Lanjutkan hingga hasil kelompok dapat ditentukan.':'Jawab semua butir.') : !declaration.hidden ? 'Centang pernyataan sebelum melihat hasil.' : 'Klik Selanjutnya untuk melanjutkan penilaian.';
       };
       updateStatus();
     };
@@ -673,7 +695,9 @@
   handleCriteriaNextStep = function () {
     const flow = walk(assessment, decisions);
     const answers = appState.answers.TKBI_STEP;
-    if (answers.some(value => !value)) return showToast('Isi seluruh jawaban Ya atau Tidak.', 'info');
+    if(flow.step.technical?.[0]?.sdtGroup){
+      if(sdtOutcome(assessmentItems(flow.step,answers))===null)return showToast('Lengkapi jawaban sampai hasil kelompok dapat ditentukan.','info');
+    }else if (answers.some(value => !value)) return showToast('Isi seluruh jawaban Ya atau Tidak.', 'info');
     const detail = stepDetail(flow);
     if (isLastSubsector() && walk(assessment, {...decisions,[flow.next]:detail}).result) {
       if (!check.checked || declaration.hidden) {

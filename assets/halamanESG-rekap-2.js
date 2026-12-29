@@ -669,17 +669,17 @@
             document.getElementById('dropdownUserNip').textContent = ACTIVE_ESG_PROFILE.nip;
 
             if (activeRole === ACTIVE_REKAP_ROLE_LABEL) {
-                reviewTextEl.textContent = 'Validasi ESG';
-                reviewBadgeEl.textContent = '189';
-                menuKriteriaEl.classList.remove('hidden');
+                if (reviewTextEl) reviewTextEl.textContent = 'Validasi ESG';
+                if (reviewBadgeEl) reviewBadgeEl.textContent = '189';
+                if (menuKriteriaEl) menuKriteriaEl.classList.remove('hidden');
             } else if (activeRole === 'CB1 - Unit Bisnis') {
-                reviewTextEl.textContent = 'Penilaian';
-                reviewBadgeEl.textContent = '13';
-                menuKriteriaEl.classList.add('hidden');
+                if (reviewTextEl) reviewTextEl.textContent = 'Penilaian';
+                if (reviewBadgeEl) reviewBadgeEl.textContent = '13';
+                if (menuKriteriaEl) menuKriteriaEl.classList.add('hidden');
             } else {
-                reviewTextEl.textContent = 'Review';
-                reviewBadgeEl.textContent = '63';
-                menuKriteriaEl.classList.add('hidden');
+                if (reviewTextEl) reviewTextEl.textContent = 'Review';
+                if (reviewBadgeEl) reviewBadgeEl.textContent = '63';
+                if (menuKriteriaEl) menuKriteriaEl.classList.add('hidden');
             }
         }
 

@@ -222,8 +222,72 @@ function powerExamples(){
   add('Penyimpanan listrik termasuk pumped storage',['Pembangunan dan pengoperasian penyimpanan listrik terhubung ke jaringan listrik.'],false);
   return cases;
 }
+// Satu kelompok lengkap cukup. Pertanyaan yang belum dijawab tidak dinilai sebagai Tidak.
+function circularGroups(){
+  const group=(name,questions)=>({name,join:'ATAU',questions:questions.map(x=>typeof x==='string'?{question:x}:x)});
+  return [
+    group('Penerapan prinsip ekonomi sirkular dalam penggunaan sumber daya',[
+      'Apakah aktivitas memperpanjang penggunaan produk melalui penggunaan kembali, perbaikan, produksi ulang, pembongkaran, peningkatan fungsi, atau berbagi produk?',
+      'Apakah aktivitas meningkatkan efisiensi sumber daya alam dengan mendaur ulang bahan baku?',
+      {question:'Apakah produk ditawarkan sebagai layanan untuk mengurangi permintaan produk baru dan bahan bakunya?',note:'Contohnya sewa, pembayaran per penggunaan, langganan, atau skema pengembalian deposit.'},
+      {question:'Apakah aktivitas menggunakan produk, aset, atau teknologi yang dirancang dan diproduksi sesuai prinsip ekonomi sirkular?',note:'Contohnya umur pakai panjang, efisiensi sumber daya, kemudahan perbaikan atau peningkatan fungsi, dan bahan yang dapat didaur ulang atau terurai secara alami.'}
+    ]),
+    group('Pengelolaan limbah yang efektif',[
+      'Apakah aktivitas menggunakan proses pengelolaan limbah yang efektif?',
+      {question:'Apakah aktivitas menerapkan hierarki prioritas pencegahan dan pengelolaan limbah?',note:'1. Pencegahan\n2. Persiapan penggunaan kembali\n3. Daur ulang\n4. Pemulihan lainnya, termasuk pemulihan energi\n5. Pembuangan'},
+      'Apakah aktivitas mencegah peningkatan yang signifikan dalam produksi pembakaran atau pembuangan limbah?'
+    ]),
+    group('Dukungan bagi pemangku kepentingan atau aktivitas lain',[
+      'Apakah aktivitas mendorong pemangku kepentingan atau aktivitas lain untuk mencapai ketahanan sumber daya dan bertransisi ke ekonomi sirkular?'
+    ])
+  ];
+}
+function tscRules(source,transition=false){
+  const config=transition?source.transitionConfig:source;
+  if(config?.grouped)return sdtFlat(config.sdtGroups).map(q=>({...q,text:q.question}));
+  return (transition?source.transitionItems:source.tscItems)||[];
+}
+const logicOp=value=>value==='DAN'?'DAN':'ATAU';
+const pointOp=(q,g)=>logicOp(q.operator??g.join);
+function sdtFlat(groups){
+  return groups.flatMap((g,i)=>g.questions.map((q,j)=>({...q,sdtGroup:i+1,groupTitle:g.name,
+    groupOp:logicOp(g.groupOp),letter:String.fromCharCode(97+j),operator:pointOp(q,g),
+    before:j?pointOp(g.questions[j-1],g):i?logicOp(groups[i-1].groupOp):''})));
+}
+function sdtBlocks(items){
+  const blocks=[];
+  items.forEach((x,i)=>{
+    if(blocks.at(-1)?.id!==x.sdtGroup)blocks.push({id:x.sdtGroup,name:x.groupTitle,groupOp:logicOp(x.groupOp),start:i,items:[]});
+    blocks.at(-1).items.push(x);
+  });
+  return blocks;
+}
+// Evaluate AND runs before OR. Keep undecided terms distinct from false.
+function groupLogic(rows,value,op){
+  if(!rows.length)return null;
+  let term=true,unknown=false;
+  for(let i=0;i<rows.length;i++){
+    const v=value(rows[i]);
+    if(v===false)term=false;
+    else if(v!==true&&term!==false)term=null;
+    if(i===rows.length-1||op(rows[i])!=='DAN'){
+      if(term===true)return true;
+      if(term===null)unknown=true;
+      term=true;
+    }
+  }
+  return unknown?null:false;
+}
+function sdtOutcome(items){
+  return groupLogic(sdtBlocks(items),b=>groupLogic(b.items,q=>q.yes,q=>q.operator??q.join),b=>b.groupOp);
+}
+function sdtCaption(x){return x.sdtGroup?(x.before?x.before+' · ':'')+x.sdtGroup+'.'+x.letter+' · '+x.groupTitle+' — ':''}
+
 function withExamples(rows){
   for(const row of rows){
+    if(row.metode==='SDT'&&row.kbli==='38302'&&row.eoShort==='Transisi Ekonomi'&&row.grouped==null&&row.sdtItems?.every(q=>q.logicNote==='Contoh simulasi')){
+      row.sdtGroups=circularGroups();row.grouped=true;row.dnshScope='UMUM';
+    }
     if(row.metode==='Konsumtif'){
       const legacy=['','68111','45103','35101'];
       row.kbli=String(row.kbli||'').replace(/KONSUMTIF-(\d+)/gi,(_,n)=>legacy[+n]||'').replace(/^[, ]+|[, ]+$/g,'');
@@ -289,17 +353,32 @@ function baseSectorCriteria() {
     return structuredClone(entries);
   }
   const id = Math.max(0, ...entries.map(row => row.id)) + 1;
-  return structuredClone([{ ...demoSectorCriterion, id }, ...entries]);
+  // Materialize the old built-in demo questions so ESG can see and edit them.
+  const initial=structuredClone([{ ...demoSectorCriterion, id }, ...entries]);
+  for(const d of debtors){
+    if(!d.kbli)continue;
+    const k=d.kbli.slice(0,5),m=depthFor(d.group)===3?'Konsumtif':depthFor(d.group)===2?'SDT':depthFor(d.group)===1?commercialMethod(d.kategoriUsaha):'TSC';
+    if(!m||initial.some(x=>x.metode===m&&kbliCodes(x.kbli).includes(k)))continue;
+    const eo=Math.max(0,objectives.indexOf(d.eo)),tsc=m==='TSC';
+    initial.push({id:initial.length+id+1,order:initial.length+1,kbli:k,metode:m,sektor:tsc?d.sector:'',subsector:d.kbli.slice(8),
+      definition:d.definition,eoShort:['Mitigasi Iklim','Adaptasi Iklim','Perlindungan Ekosistem','Transisi Ekonomi'][eo],
+      eoUtama:objectives[eo],status:'Aktif',dnshScope:'UMUM',transitionEnabled:tsc,
+      tscItems:m==='SDT'?[]:[{operator:'DAN',text:'Simulasi · Apakah aktivitas memenuhi kriteria teknis EO Utama untuk subsektor ini?'}],
+      sdtItems:m==='SDT'?originalDemo.criteria.SDT_EO.items.map(question=>({question,operator:'DAN',logicNote:'Contoh simulasi'})):[],
+      transitionItems:tsc?[{operator:'DAN',text:'Simulasi · Apakah aktivitas memenuhi kriteria Transisi untuk subsektor ini?'}]:[]});
+  }
+  return initial;
 }
 function configuredCriteria() {
   const labels = ['Mitigasi Iklim', 'Adaptasi Iklim', 'Perlindungan Ekosistem', 'Transisi Ekonomi'];
   return loadSectorCriteria().flatMap(raw => {
     const eo = objectives[labels.indexOf(raw.eoShort)];
     if (raw.status !== 'Aktif' || !eo || !sectorEnabled(raw)) return [];
-    const technicalGreen = raw.tscItems || [];
-    const technicalSdt = raw.sdtItems || [];
+    const base=raw.branches?.find(b=>!b.na)||raw;
+    const technicalGreen = raw.metode==="TSC"?tscRules(base):raw.tscItems||[];
+    const technicalSdt = raw.metode==='SDT'&&raw.grouped?sdtFlat(raw.sdtGroups):raw.sdtItems || [];
     const transitionEnabled=raw.metode==='TSC'?raw.transitionEnabled!==false:raw.transitionEnabled===true&&!!raw.transitionItems?.length;
-    const technicalTransition=transitionEnabled?raw.transitionItems||[]:[];
+    const technicalTransition=transitionEnabled?tscRules(base,true):[];
     if (!(raw.metode === 'SDT' ? technicalSdt : technicalGreen).length) return [];
     return [{ transitionEnabled,sectorId:raw.sectorId,sector:raw.sektor,branches:raw.branches||[], branchPrompt:raw.branchPrompt, eo, method: raw.metode, kbli: raw.kbli, dnshScope: raw.dnshScope, dnshLinks: raw.dnshLinks, definition: raw.definition,
       technicalGreen, technicalSdt, technicalTransition: technicalTransition.length ? technicalTransition : undefined,
@@ -415,7 +494,7 @@ function stepDefinitions(record) {
     const product = productData[record.product];
     const questions = [...product.questions];
     if (record.product === 'vehicle') {
-      const oldLimit = record.lbut === '00210' && record.assessmentDate <= '2025-12-31';
+      const oldLimit = (record.consumerCode||record.lbut) === '00210' && record.assessmentDate <= '2025-12-31';
       questions[1] = oldLimit ? 'Apakah emisi CO₂ knalpot kendaraan M1/N1 ≤ 50 gCO₂e/v-km?' :
         'Apakah emisi CO₂ langsung dari knalpot 0 gCO₂e/v-km (BEV)?';
     }
@@ -447,8 +526,10 @@ function stepDefinitions(record) {
       categories[1], fail, detail.social),
   };
   rules.green.technical = sdt ? detail.technicalSdt : detail.technicalGreen;
+  if(rules.green.technical?.[0]?.sdtGroup)rules.green.question='Apakah kombinasi kelompok EO Utama terpenuhi?';
   if (!sdt||detail.transitionEnabled) {
     rules.transition.technical = detail.technicalTransition;
+    if(rules.transition.technical?.[0]?.sdtGroup)rules.transition.question='Apakah kombinasi kelompok EO Transisi terpenuhi?';
   }
   for (const [key, number, label] of [['Green', '2', 'Hijau'], ['Transition', '4', 'Transisi']]) {
     rules['dnsh' + key] = rule('Tahap ' + number + ' · DNSH ' + label,
@@ -471,6 +552,7 @@ function stepDefinitions(record) {
 }
 // AND joins requirements within an alternative. OR starts another alternative.
 function criteriaSatisfied(items) {
+  if(items[0]?.sdtGroup)return sdtOutcome(items)===true;
   const groups=new Set(items.map(item=>item.anyGroup).filter(Boolean));
   for(const name of groups)if(!items.some(item=>item.anyGroup===name&&item.yes===true))return false;
   items=items.filter(item=>!item.anyGroup);
@@ -489,6 +571,7 @@ function stepCriterionItems(step) {
   return step.technical?.length ? step.technical.map(item => item.question || item.text) : criterionItems(step.help);
 }
 function assessmentItems(step, answers) {
+  if(step.technical?.[0]?.sdtGroup)return step.technical.map((q,i)=>({...q,text:q.question,yes:answers[i+1]?answers[i+1]==='YA':null}));
   const items = stepCriterionItems(step);
   return items.map((text, i) => ({ text, anyGroup:step.technical?.[i]?.anyGroup, yes: answers[i + 1] === 'YA',
     ...(step.technical?.[i]?.operator === 'ATAU' && i < items.length - 1 ? { operator: 'ATAU' } : {}) }));
@@ -504,6 +587,10 @@ function walk(record, answers) {
     const answer = answers[next];
     if (typeof answer?.yes !== 'boolean') return { path, next, step };
     path.push({ key: next, title: step.title, question: step.question, help: step.help, ...answer });
+    if(answer.items?.[0]?.sdtGroup && answer.yes){
+      const matched=sdtBlocks(answer.items).filter(b=>sdtOutcome(b.items)===true);
+      path.at(-1).question+=' Kelompok yang terpenuhi — '+matched.map(b=>b.id+'. '+b.name).join(' • ');
+    }
     next = answer.yes ? step.yes : step.no;
     if (typeof next === 'function') next = next(answers);
   }
@@ -560,9 +647,10 @@ function criterionSnapshot(state, record) {
   let master = assessmentCriteria(record).find(item => item.eo === record.eo);
   const variant=master?.branches?.find(b=>b.name===record.variant);
   if(variant){
-    const activeItems=master.transitionEnabled?variant.transitionItems||[]:[];
-    master={...master,technicalGreen:variant.tscItems,technicalTransition:activeItems,
-      green:variant.tscItems.map(i=>i.text).join('\n'),transition:activeItems.map(i=>i.text).join('\n')};
+    const activeItems=master.transitionEnabled?tscRules(variant,true):[];
+    const primary=tscRules(variant);
+    master={...master,technicalGreen:primary,technicalTransition:activeItems,
+      green:primary.map(i=>i.text).join('\n'),transition:activeItems.map(i=>i.text).join('\n')};
   }
   const generic = originalDemo.criteria;
   const transitionEo = master?.transitionEo || record.eo;

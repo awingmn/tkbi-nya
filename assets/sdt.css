@@ -1,0 +1,26 @@
+.sg{font-size:14px;color:#143749;line-height:1.55;min-width:0}
+.sg[hidden],#sdtEditor[hidden]{display:none}
+.sg .sgCard{padding:16px;border:1px solid #b9dbd8;border-radius:14px;background:white;margin:10px 0}
+.sg .sgHead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sg .sgHead>b,.sg .sgHead>input{flex:1 1 200px;min-width:0;color:#005e69;font-size:15px}
+.sg .sgItem{padding:12px 14px;border-radius:10px;background:#f2f6f9;overflow-wrap:anywhere;margin:10px 0}
+.sg .sgItem small,.sg small{display:block;color:#486477;white-space:pre-line;font-size:13px}
+.sg .sgItem small{margin-top:6px}
+.sg .sgOr{font-size:12px;font-weight:800;display:table;margin:7px auto;background:#006172;color:white;padding:4px 14px;border-radius:20px}
+.sg button,.sg select,.sg textarea,.sg input:not([type=radio]){max-width:100%;padding:8px 12px;border:1px solid #adc9ca;border-radius:9px;background:white;color:#164757;font-weight:600}
+.sg button:hover{background:#e3f5f4}
+.sg button.sgOn{background:#006172;color:white}
+.sg button.sgDel{color:#ae1237}
+.sg label{font-weight:700}
+.sg textarea,.sg label input:not([type=radio]){display:block;width:100%;margin:5px 0 10px;min-height:40px}
+.sg textarea{resize:vertical}
+.sg .sgPick{display:flex;align-items:start;gap:14px;flex-wrap:wrap}
+.sg .sgPick>div{flex:1 1 280px}
+.sg .sgPick label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.sg input[type=radio]{accent-color:#007969;width:19px;height:19px}
+.sg .sgPass{color:#08734d;background:#e0f6ed;border-radius:8px;padding:4px 9px;font-weight:700}
+#transitionGroups[hidden],.criteria-teal-frame[hidden]{display:none!important}
+.sg .sgHead button[aria-pressed=true]{background:#006172;color:white}
+.sg select.sgLink{display:block;margin:10px auto;padding:6px 15px;font-size:13px;font-weight:800;color:#fff;background:#006172;border:0;border-radius:22px;cursor:pointer}
+.sg .sgCard select.sgLink{margin-left:14px;background:#06796f}
+.sg select.sgLink:focus-visible{outline:3px solid #efab32;outline-offset:2px}
