@@ -309,7 +309,7 @@
         <section class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
           <div class="tkbi-overview-toolbar">
 
-            <!-- Slicer Dropdowns (All 4 Unlocked) -->
+            <!-- Dashboard filters -->
             <div class="tkbi-overview-filters">
               <!-- Filter 1: Segmen Pembiayaan -->
               <div hidden>
@@ -326,33 +326,18 @@
                 </select>
               </div>
 
-              <!-- Filter 2: Grup Financing Risk -->
-              <div>
-                <label for="filterRiskGroup"
-                  class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1 whitespace-nowrap">Grup
-                  Financing Risk</label>
-                <select id="filterRiskGroup" onchange="onRiskGroupChange()"
-                  class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:border-[#006072] focus:bg-white focus:outline-none">
-                  <option value="ALL">Semua Grup Risk</option>
-                  <option value="CRR">CRR — Corporate Risk (Wholesale)</option>
-                  <option value="CMR">CMR — Commercial Risk (Komersial)</option>
-                  <option value="CRG">CRG — Consumer Risk (Konsumtif)</option>
-                  <option value="SRG">SRG — SME &amp; Micro Risk (UMKM)</option>
-                </select>
-              </div>
-
-              <!-- Filter 3: Unit Grup Bisnis -->
+              <!-- Unit / Business Group -->
               <div>
                 <label for="filterGrup"
                   class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1 whitespace-nowrap">Unit
                   / Grup Bisnis</label>
                 <select id="filterGrup" onchange="updateDashboard()"
                   class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:border-[#006072] focus:bg-white focus:outline-none">
-                  <!-- Populated dynamically with all 9 groups (or filtered by Segmen/Risk) -->
+                  <!-- Populated dynamically with business groups in scope -->
                 </select>
               </div>
 
-              <!-- Filter 4: Periode Pelaporan -->
+              <!-- Reporting period -->
               <div>
                 <label for="filterPeriode"
                   class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1 whitespace-nowrap">Periode
@@ -623,7 +608,7 @@
   <!-- ======================================================================= -->
   <!-- JAVASCRIPT: DATA MODEL, CHARTS, FILTERING, & INTERACTIVITY              -->
   <!-- ======================================================================= -->
-  <script src="../assets/halamanESG-overview-2.js"></script>
+  <script src="../assets/halamanESG-overview-2.js?v=54b6b12"></script>
 <script src="../assets/overview-bridge.js"></script>
 <script src="../assets/session-profile.js"></script>
 </body>

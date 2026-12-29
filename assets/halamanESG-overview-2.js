@@ -58,13 +58,11 @@
 
     function populateBusinessUnitDropdown() {
       const segmenVal = document.getElementById('filterSegmen').value;
-      const riskVal = document.getElementById('filterRiskGroup').value;
       const grupSelect = document.getElementById('filterGrup');
       const currentSelected = grupSelect.value;
 
       const availableUnits = baseGroupData.filter(item => {
         if (segmenVal !== 'ALL' && item.segmen !== segmenVal) return false;
-        if (riskVal !== 'ALL' && item.riskGroup !== riskVal) return false;
         return true;
       });
 
@@ -171,36 +169,12 @@
     }
 
     function onSegmenChange() {
-      const segmenVal = document.getElementById('filterSegmen').value;
-      const riskSelect = document.getElementById('filterRiskGroup');
-      // Sinkronkan opsi Grup Risk jika tidak cocok dengan segmen yang dipilih
-      if (riskSelect.value !== 'ALL' && segmenVal !== 'ALL') {
-        const matchExists = baseGroupData.some(g => g.segmen === segmenVal && g.riskGroup === riskSelect.value);
-        if (!matchExists) {
-          riskSelect.value = 'ALL';
-        }
-      }
-      populateBusinessUnitDropdown();
-      updateDashboard();
-    }
-
-    function onRiskGroupChange() {
-      const riskVal = document.getElementById('filterRiskGroup').value;
-      const segmenSelect = document.getElementById('filterSegmen');
-      // Sinkronkan segmen jika tidak cocok dengan grup Risk yang dipilih
-      if (riskVal !== 'ALL' && segmenSelect.value !== 'ALL') {
-        const matchExists = baseGroupData.some(g => g.riskGroup === riskVal && g.segmen === segmenSelect.value);
-        if (!matchExists) {
-          segmenSelect.value = 'ALL';
-        }
-      }
       populateBusinessUnitDropdown();
       updateDashboard();
     }
 
     function resetFilters() {
       document.getElementById('filterSegmen').value = 'ALL';
-      document.getElementById('filterRiskGroup').value = 'ALL';
       populateBusinessUnitDropdown();
       document.getElementById('filterGrup').value = 'ALL';
       document.getElementById('filterPeriode').value = 'NOV_2026';
