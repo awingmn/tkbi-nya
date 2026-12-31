@@ -79,7 +79,7 @@
   const originalReset = resetFilters;
   resetFilters = function () {
     regionFields.forEach(key => delete picks[key]);
-    for (const id of ['chartClassMode','chartStatusMode','chartTierMode']) byId(id).value = 'cif';
+    for (const id of ['chartClassMode','chartTierMode']) byId(id).value = 'cif';
     trendData = null;
     metricSelect.value = 'total';
     return originalReset();
@@ -144,7 +144,6 @@
     }
   }
   function renderEmissionsPanel(portfolio, records, cutoff) {
-    const keyFor = row => String(row.customerCif ?? row.debtorId ?? row.id);
     const portfolioKeys = new Set(portfolio.map(keyFor));
     const reported = new Map();
     for (const row of records) {
@@ -179,6 +178,11 @@
     const colors = ['#0f766e', '#d97706', '#cbd5e1'];
     const labels = ['Emisi GRK dan penilaian TKBI', 'Hanya emisi GRK', 'Emisi GRK belum tercatat di pelaporan'];
     const counts = [both, emissionOnly, total - emitted];
+    if (total) {
+      donut('chartEmissions', ['Sudah dilaporkan', 'Belum dilaporkan'], [colors[0], colors[2]], [emitted, total - emitted], 'cif');
+    } else {
+      byId('chartEmissions').innerHTML = '<p class="tkbi-emissions-empty">Tidak ada CIF dalam cakupan filter.</p>';
+    }
     emissionsPanel.innerHTML = `
       <h2 id="portfolioEmissionsHeading" class="text-base font-extrabold text-slate-900">Cakupan Pelaporan Emisi GRK dan TKBI</h2>
       <p class="mt-1 text-sm text-slate-600">Seluruh nasabah pembiayaan wajib dilaporkan emisinya. Penilaian TKBI berlaku sesuai cakupan taksonomi.</p>
@@ -208,10 +212,9 @@
     const [value, unit] = n >= 1e12 ? [n/1e12,' T'] : n >= 1e9 ? [n/1e9,' M'] : n >= 1e6 ? [n/1e6,' jt'] : [n,''];
     return 'Rp ' + value.toLocaleString('id-ID',{maximumFractionDigits:2}) + unit;
   };
-  const classLabels = ['Hijau','Transisi','Tidak Memenuhi Klasifikasi'];
+  const classChartLabels = ['Hijau','Transisi','Tidak Memenuhi\nKlasifikasi'];
+  const classLabels = classChartLabels.map(label => label.replace('\n', ' '));
   const classColors = ['#16A34A','#EAB308','#94A3B8'];
-  const statusLabels = ['Belum Diisi','Draft / Belum Lengkap','Menunggu Verifikasi','Revisi Risk','Selesai Diverifikasi'];
-  const statusColors = ['#CBD5E1','#F59E0B','#0284C7','#E11D48','#16A34A'];
   const tierLabels = ['Tier 1','Tier 2','Tier 3','Tier 4','Belum Terisi'];
   const tierColors = ['#006072','#0D9488','#38BDF8','#94A3B8','#E11D48'];
   const keyFor = row => String(row.customerCif ?? row.debtorId ?? row.id);
@@ -417,8 +420,8 @@
   const chartValue = (value, mode) => mode === 'os' ? rp(value) : fmt(value);
   const exactValue = (value, mode) => mode === 'os' ? 'Rp '+fmt(value) : fmt(value)+' CIF';
   // Draw the original doughnut chart with persistent callouts, including small and zero categories.
-  function donut(id, labels, colors, data, mode) {
-    const values=data.map(r=>Math.max(0,r[mode]||0));
+  function donut(id, labels, colors, amounts, mode) {
+    const values=amounts.map(value=>Math.max(0,value||0));
     const total=values.reduce((sum,v)=>sum+v,0);
     const cx=260, cy=140, radius=88, width=42, circumference=2*Math.PI*radius;
     let offset=0;
@@ -452,27 +455,18 @@
       const p2=[cx+115*Math.cos(x.angle),cy+115*Math.sin(x.angle)];
       const edge=right?378:142;
       const line=x.value>0?'<polyline points="'+p1.join(',')+' '+p2.join(',')+' '+edge+','+x.y+' '+lineX+','+x.y+'" fill="none" stroke="'+colors[x.i]+'" stroke-width="1.5" stroke-linejoin="round"/>':'';
-      const lines=x.i===2?['Tidak Memenuhi','Klasifikasi']:[labels[x.i]];
+      const lines=labels[x.i].split('\n');
       const swatch=right?textX-7:textX+7;
       const value=chartValue(x.value,mode);
-      return '<g><title>'+html(labels[x.i]+': '+exactValue(x.value,mode))+'</title>'+line+
+      return '<g><title>'+html(lines.join(' ')+': '+exactValue(x.value,mode))+'</title>'+line+
         '<circle cx="'+swatch+'" cy="'+(x.y-13)+'" r="3.5" fill="'+colors[x.i]+'"/>'+
         '<text text-anchor="'+anchor+'" x="'+textX+'" y="'+(x.y-10)+'" class="tkbi-donut-label">'+lines.map((line,i)=>'<tspan x="'+textX+'" dy="'+(i?14:0)+'">'+html(line)+'</tspan>').join('')+
         '<tspan x="'+textX+'" dy="17" class="tkbi-donut-value">'+html(value)+' · '+percent(x.value,total)+'%</tspan></text></g>';
     }).join('');
-    byId(id).innerHTML='<svg viewBox="0 0 520 280" class="tkbi-donut" role="img" aria-label="'+html(labels.map((label,i)=>label+' '+exactValue(values[i],mode)).join('; '))+'">'+
+    byId(id).innerHTML='<svg viewBox="0 0 520 280" class="tkbi-donut" role="img" aria-label="'+html(labels.map((label,i)=>label.replace('\n',' ')+' '+exactValue(values[i],mode)+' ('+percent(values[i],total)+'%)').join('; '))+'">'+
       '<circle cx="'+cx+'" cy="'+cy+'" r="'+radius+'" fill="none" stroke="#E2E8F0" stroke-width="'+width+'"/>'+rings+
       '<text x="'+cx+'" y="135" text-anchor="middle" class="tkbi-donut-total">'+html(chartValue(total,mode))+'</text>'+
       '<text x="'+cx+'" y="154" text-anchor="middle" class="tkbi-donut-unit">'+(mode==='cif'?'Total CIF':'Total Outstanding')+'</text>'+callouts+'</svg>';
-  }
-  // Original horizontal bar orientation; no numeric axis, values remain at every bar.
-  function horizontal(id,labels,colors,data,mode,coverage=false){
-    const values=data.map(r=>Math.max(0,r[mode]||0)), max=Math.max(1,...values);
-    const total=values.reduce((sum,v)=>sum+v,0);
-    byId(id).innerHTML='<div class="tkbi-horizontal '+(coverage?'tkbi-horizontal-coverage':'')+'">'+labels.map((label,i)=>{
-      const value=values[i], display=chartValue(value,mode)+(coverage?' · '+percent(value,total)+'%':'');
-      return '<div class="tkbi-h-row"><span class="tkbi-h-label">'+html(label)+'</span><div class="tkbi-h-plot" aria-label="'+html(label+': '+exactValue(value,mode))+'"><div class="tkbi-h-bar" style="width:'+(value/max*100)+'%;background:'+colors[i]+'"></div><strong class="tkbi-h-value" title="'+html(exactValue(value,mode))+'">'+html(display)+'</strong></div></div>';
-    }).join('')+'</div>';
   }
   // Preserve the old vertical Tier chart and original color assignment.
   function vertical(id,labels,colors,data,mode){
@@ -484,8 +478,8 @@
     }).join('')+'</div>';
   }
   const charts = a => {
-    donut('chartClass',classLabels,classColors,a.classes,byId('chartClassMode').value);
-    horizontal('chartStatus',statusLabels,statusColors,a.statuses,byId('chartStatusMode').value);
+    const classMode = byId('chartClassMode').value;
+    donut('chartClass',classChartLabels,classColors,a.classes.map(row => row[classMode]),classMode);
     vertical('chartTier',tierLabels,tierColors,a.tiers,byId('chartTierMode').value);
   };
   const composition = a => {
@@ -540,5 +534,5 @@
     byId('kpiPortfolio').innerHTML='<div class="portfolio-rows">'+classLabels.map((label,i)=>'<div><span>'+html(label)+'</span><strong>'+percent(a.classes[i].cif,classified)+'%</strong><b>'+fmt(a.classes[i].cif)+' CIF</b></div>').join('')+'</div>';
     charts(a);updateTrend(portfolio,scopedRecords,cutoff);groupTable(portfolio,records,cutoff,a);renderEmissionsPanel(portfolio,records,cutoff);
   };
-  for(const id of ['chartClassMode','chartStatusMode','chartTierMode'])byId(id).addEventListener('change',()=>lastAggregate&&charts(lastAggregate));
+  for(const id of ['chartClassMode','chartTierMode'])byId(id).addEventListener('change',()=>lastAggregate&&charts(lastAggregate));
 })();

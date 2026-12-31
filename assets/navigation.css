@@ -350,14 +350,6 @@ select.tkbi-filter-select option { background: #fff; color: #0f172a; }
 .tkbi-donut-value {font-size:13px;font-weight:800;fill:#0f172a}
 .tkbi-donut-total {font-size:18px;font-weight:800;fill:#0f172a}
 .tkbi-donut-unit {font-size:11px;fill:#64748b}
-.tkbi-horizontal {width:100%;display:grid;align-content:center;gap:19px;min-height:260px}
-.tkbi-h-row {display:grid;grid-template-columns:minmax(105px,31%) minmax(0,1fr);gap:10px;align-items:center}
-.tkbi-h-label {font-size:11px;font-weight:650;color:#1e293b;line-height:1.35;text-align:right}
-.tkbi-h-plot {position:relative;display:flex;align-items:center;min-height:32px;padding-right:clamp(48px,24%,100px);background:transparent}
-.tkbi-h-bar {height:28px;border-radius:8px;flex-shrink:0;max-width:100%;min-width:0}
-.tkbi-h-value {font-size:11px;line-height:1.2;white-space:nowrap;margin-left:5px;color:#1e293b;font-weight:800}
-.tkbi-horizontal-coverage {gap:36px}
-.tkbi-horizontal-coverage .tkbi-h-plot{padding-right:clamp(78px,38%,145px)}
 .tkbi-vertical {width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch;padding:20px 0 0}
 .tkbi-v-column {min-width:0;display:flex;flex-direction:column;align-items:center}
 .tkbi-v-plot {height:200px;width:100%;display:flex;align-items:flex-end;justify-content:center;position:relative}
@@ -393,7 +385,7 @@ select.tkbi-filter-select option { background: #fff; color: #0f172a; }
 .tkbi-monitor-table tfoot .tkbi-progress-badge {background:#0f172a;color:#fcd34d;border-color:#0f172a}
 .tkbi-monitor-table .tkbi-monitor-empty{text-align:center;padding:26px;color:#64748b}
 @media(max-width:1020px){.tkbi-chart-grid{grid-template-columns:1fr}}
-@media(max-width:480px){.tkbi-chart{padding:15px}.tkbi-chart-plot{min-height:215px}.tkbi-horizontal{gap:14px}.tkbi-h-row{grid-template-columns:minmax(84px,32%) minmax(0,1fr);gap:7px}.tkbi-h-label,.tkbi-h-value,.tkbi-v-label,.tkbi-v-value{font-size:10px}.tkbi-vertical{gap:4px}.tkbi-v-label small{font-size:8px}.tkbi-v-plot{height:170px}}
+@media(max-width:480px){.tkbi-chart{padding:15px}.tkbi-chart-plot{min-height:215px}.tkbi-v-label,.tkbi-v-value{font-size:10px}.tkbi-vertical{gap:4px}.tkbi-v-label small{font-size:8px}.tkbi-v-plot{height:170px}}
 .tkbi-coverage-chart{width:100%;padding:0 12px 18px;display:grid;gap:14px}
 .tkbi-coverage-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tkbi-coverage-value{display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -442,17 +434,19 @@ select.tkbi-filter-select option { background: #fff; color: #0f172a; }
 .tkbi-chart-heading{margin-bottom:9px}
 .tkbi-chart-plot{min-height:0;flex:1;container-type:inline-size}
 .tkbi-donut{width:100%;max-width:650px}
-.tkbi-horizontal{min-height:0;gap:clamp(14px,3.7cqw,26px)}
-.tkbi-h-row{grid-template-columns:30% minmax(0,1fr)}
-.tkbi-h-label,.tkbi-h-value,.tkbi-v-label,.tkbi-v-value{font-size:clamp(11px,2.1cqw,14px)}
-.tkbi-h-plot{padding-right:45px}
-.tkbi-chart:has(select option[value="os"]:checked) .tkbi-h-plot{padding-right:95px}
-.tkbi-h-bar{height:clamp(27px,5.5cqw,40px)}
+@container (max-width:400px) {
+  .tkbi-donut-label {font-size:15px}
+  .tkbi-donut-value {font-size:16px}
+  .tkbi-donut-total {font-size:22px}
+  .tkbi-donut-unit {font-size:14px}
+}
+.tkbi-v-label,.tkbi-v-value{font-size:clamp(11px,2.1cqw,14px)}
 .tkbi-vertical{padding-top:30px}
 .tkbi-v-plot{height:clamp(155px,32cqw,235px)}
 .tkbi-v-bar{width:min(65px,65%)}
 .tkbi-v-value{white-space:normal;width:18cqw;max-width:none;text-wrap:balance}
 .tkbi-v-label small{font-size:10px}
+.tkbi-emissions-empty { margin: 0; color: #475569; font-size: 13px; text-align: center; }
 #chartTrend { display: block; }
 .tkbi-trend-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin: 4px 0 16px; }
 .tkbi-trend-filters label { display: grid; flex: 0 1 114px; gap: 5px; color: #334155; font-size: 12px; font-weight: 700; }
@@ -531,4 +525,4 @@ select.tkbi-filter-select option { background: #fff; color: #0f172a; }
 }
 @media(max-width:1260px){.tkbi-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1050px) and (max-width:1200px){.tkbi-chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.tkbi-kpi-grid{grid-template-columns:1fr}.tkbi-kpi-value{gap:12px}.tkbi-chart{padding:14px}.tkbi-h-label,.tkbi-h-value{font-size:10px}}
+@media(max-width:650px){.tkbi-kpi-grid{grid-template-columns:1fr}.tkbi-kpi-value{gap:12px}.tkbi-chart{padding:14px}}
