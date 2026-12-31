@@ -79,7 +79,8 @@
   const originalReset = resetFilters;
   resetFilters = function () {
     regionFields.forEach(key => delete picks[key]);
-    for (const id of ['chartClassMode','chartStatusMode','chartTierMode','chartTrendMode']) byId(id).value = 'cif';
+    for (const id of ['chartClassMode','chartStatusMode','chartTierMode']) byId(id).value = 'cif';
+    trendData = null;
     metricSelect.value = 'total';
     return originalReset();
   };
@@ -217,6 +218,15 @@
   const os = rows => rows.reduce((sum,row)=>sum+(Number(row.outstanding)||0),0);
   const buckets = length => Array.from({length},()=>({cif:0,os:0}));
   const add = (bucket, nominal) => {bucket.cif++;bucket.os+=nominal;};
+  const groupByCif = rows => {
+    const result = new Map();
+    for (const row of rows) {
+      const cif = keyFor(row);
+      if (!result.has(cif)) result.set(cif, []);
+      result.get(cif).push(row);
+    }
+    return result;
+  };
   const byFacility = (rows, cutoff) => {
     const latest = new Map();
     for (const record of rows) {
@@ -232,30 +242,9 @@
   };
   function aggregate(rows, records, cutoff) {
     const latest = byFacility(records, cutoff);
-    const end = localDate(cutoff || new Date());
-    const quarterIndex = d => Number(d.year)*4 + d.quarter - 1;
-    const currentQuarter = quarterIndex(end);
-    const quarterName = q => 'TW '+(q%4+1)+' '+Math.floor(q/4);
-    const periods = [[], []];
-    for (const source of records) {
-      const row = source.status === 'approved' ? source : source.status === 'returned' ? source.publishedBeforeRevision : null;
-      if (!row || !categories.includes(row.result)) continue;
-      const date = localDate(row.assessmentDate || row.createdAt);
-      if (date.dayKey > end.dayKey || (row.approvedAt && localDate(row.approvedAt).dayKey > end.dayKey)) continue;
-      const offset = currentQuarter - quarterIndex(date);
-      if (offset === 0 || offset === 1) periods[offset].push(row);
-    }
-    const verified = periods.map(rows => byFacility(rows,cutoff));
-    const map = new Map();
-    for(const row of rows) {
-      const key=keyFor(row);
-      if(!map.has(key))map.set(key,[]);
-      map.get(key).push(row);
-    }
+    const map = groupByCif(rows);
     const result = {outstanding:os(rows),eligible:os(rows.filter(r=>r.tkbiApplicable!==false)),
       wajib:map.size,terisi:0,eligibleCif:0,classes:buckets(3),statuses:buckets(5),tiers:buckets(5),coverage:buckets(2)};
-    result.trend = buckets(4);
-    result.comparison = quarterName(currentQuarter-1)+' → '+quarterName(currentQuarter);
     const latestCifRecords = new Map();
     for (const record of records) {
       if(cutoff && localDate(record.assessmentDate||record.createdAt).dayKey > cutoff)continue;
@@ -269,14 +258,6 @@
       const totalOS=os(members);
       if(eligible.length){result.eligibleCif++;add(result.coverage[0],applicableOS);}
       if(members.some(r=>r.tkbiApplicable===false))add(result.coverage[1],totalOS-applicableOS);
-      if (eligible.length) {
-        const [now,prior] = verified.map(period => {
-          const ranks = eligible.map(r=>categories.indexOf(period.get(String(r.id))?.record.result));
-          return ranks.includes(-1) ? -1 : Math.max(...ranks);
-        });
-        const movement = now < 0 || prior < 0 ? 3 : now < prior ? 0 : now === prior ? 1 : 2;
-        add(result.trend[movement],applicableOS);
-      }
       const relevant=members.map(r=>latest.get(String(r.id))?.record);
       const complete=relevant.every(r=>r && ['risk','returned','approved','esg'].includes(r.status));
       let draft=null;
@@ -301,6 +282,137 @@
     result.belum=result.wajib-result.terisi;
     return result;
   }
+  const trendPlot = byId('chartTrend');
+  trendPlot.innerHTML = `
+    <div class="tkbi-trend-filters">
+      <label for="chartTrendFrom">Dari <select id="chartTrendFrom"></select></label>
+      <label for="chartTrendTo">Ke <select id="chartTrendTo"></select></label>
+      <p>Hasil terverifikasi</p>
+    </div>
+    <div class="tkbi-trend-groups" aria-live="polite"></div>
+    <dialog class="tkbi-trend-dialog" aria-labelledby="chartTrendDetailTitle">
+      <div class="tkbi-trend-dialog-heading">
+        <div>
+          <h3 id="chartTrendDetailTitle"></h3>
+          <p id="chartTrendDetailSummary"></p>
+        </div>
+        <form method="dialog"><button type="submit" autofocus>Tutup</button></form>
+      </div>
+      <div class="tkbi-trend-table" tabindex="0" role="region" aria-label="Daftar nasabah">
+        <table>
+          <thead><tr><th scope="col">Nasabah</th><th scope="col">CIF</th><th scope="col">Grup Bisnis</th><th scope="col">Outstanding</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </dialog>`;
+  const trendFrom = byId('chartTrendFrom');
+  const trendTo = byId('chartTrendTo');
+  const trendGroups = trendPlot.querySelector('.tkbi-trend-groups');
+  const trendDialog = trendPlot.querySelector('dialog');
+  const trendLabels = ['Hijau', 'Transisi', 'TMK'];
+  const directions = [
+    { name: 'Upgrade', movements: [[2, 1], [2, 0], [1, 0]] },
+    { name: 'Downgrade', movements: [[0, 1], [0, 2], [1, 2]] },
+  ];
+  const quarterIndex = date => Number(date.year) * 4 + date.quarter - 1;
+  const quarterName = index => 'TW ' + (index % 4 + 1) + ' ' + Math.floor(index / 4);
+  let trendData;
+
+  function updateTrend(portfolio, records, cutoff) {
+    const end = localDate(cutoff || new Date());
+    const endQuarter = quarterIndex(end);
+    const published = new Map();
+    for (const record of records) {
+      const row = record.status === 'approved' ? record : record.status === 'returned' ? record.publishedBeforeRevision : null;
+      const assessmentDate = row?.assessmentDate || row?.createdAt;
+      if (!assessmentDate || !categories.includes(row.result)) continue;
+      const date = localDate(assessmentDate);
+      if (date.dayKey > end.dayKey || (row.approvedAt && localDate(row.approvedAt).dayKey > end.dayKey)) continue;
+      const quarter = quarterIndex(date);
+      if (!published.has(quarter)) published.set(quarter, []);
+      published.get(quarter).push(row);
+    }
+    const quarters = [...new Set([...published.keys(), endQuarter - 1, endQuarter])].sort((a, b) => a - b);
+    const keepSelection = trendData?.cutoff === end.dayKey &&
+      quarters.includes(Number(trendFrom.value)) && quarters.includes(Number(trendTo.value));
+    const from = keepSelection ? Number(trendFrom.value) : endQuarter - 1;
+    const to = keepSelection ? Number(trendTo.value) : endQuarter;
+    trendData = { portfolio, published, quarters, cutoff: end.dayKey };
+    trendFrom.replaceChildren(...quarters.slice(0, -1).map(quarter => new Option(quarterName(quarter), quarter)));
+    trendTo.replaceChildren(...quarters.slice(1).map(quarter => new Option(quarterName(quarter), quarter)));
+    trendFrom.value = from;
+    trendTo.value = to;
+    renderTrend();
+  }
+
+  function renderTrend() {
+    const fromQuarter = Number(trendFrom.value);
+    const toQuarter = Number(trendTo.value);
+    const [fromFacilities, toFacilities] = [fromQuarter, toQuarter].map(quarter =>
+      byFacility(matching(trendData.published.get(quarter) || []), trendData.cutoff));
+    const eligible = trendData.portfolio.filter(row => row.tkbiApplicable !== false);
+    const byMovement = new Map();
+    for (const [cif, members] of groupByCif(eligible)) {
+      const [from, to] = [fromFacilities, toFacilities].map(facilities => {
+        const ranks = members.map(row => categories.indexOf(facilities.get(String(row.id))?.record.result));
+        // A CIF is comparable only when all of its eligible facilities have a result in both quarters.
+        return ranks.includes(-1) ? -1 : Math.max(...ranks);
+      });
+      if (from < 0 || to < 0 || from === to) continue;
+      const key = from + '-' + to;
+      if (!byMovement.has(key)) byMovement.set(key, []);
+      byMovement.get(key).push({ cif, name: members[0].name, group: members[0].group, outstanding: os(members) });
+    }
+
+    trendGroups.innerHTML = directions.map(({ name, movements }) => `
+      <section class="tkbi-trend-group" aria-labelledby="chartTrend${name}">
+        <h4 id="chartTrend${name}">${name}</h4>
+        <ul>
+          ${movements.map(([from, to]) => {
+            const key = from + '-' + to;
+            const matches = byMovement.get(key) || [];
+            const outstanding = os(matches);
+            const badge = rank => `<span class="tkbi-trend-class" data-rank="${rank}" title="${categories[rank]}">${trendLabels[rank]}</span>`;
+            return `<li>
+              <div class="tkbi-trend-movement">
+                <div>${badge(from)} <span class="tkbi-trend-arrow">→</span> ${badge(to)}</div>
+                <p>${fmt(matches.length)} CIF <span aria-hidden="true">·</span> <span title="${exactValue(outstanding, 'os')}">${rp(outstanding)}</span></p>
+              </div>
+              <button type="button" data-trend-movement="${key}"
+                aria-label="Detail nasabah ${categories[from]} ke ${categories[to]}" ${matches.length ? '' : 'disabled'}>Detail</button>
+            </li>`;
+          }).join('')}
+        </ul>
+      </section>`).join('');
+
+    trendGroups.querySelectorAll('button:not(:disabled)').forEach(button => button.addEventListener('click', () => {
+      const key = button.dataset.trendMovement;
+      const [from, to] = key.split('-').map(Number);
+      const matches = byMovement.get(key).slice().sort((a, b) => a.name.localeCompare(b.name, 'id') || a.cif.localeCompare(b.cif));
+      byId('chartTrendDetailTitle').textContent = categories[from] + ' → ' + categories[to];
+      byId('chartTrendDetailSummary').textContent =
+        quarterName(fromQuarter) + ' → ' + quarterName(toQuarter) + ' · ' + fmt(matches.length) + ' CIF · ' + rp(os(matches));
+      trendDialog.querySelector('tbody').innerHTML = matches.map(row => `<tr>
+        <th scope="row">${html(row.name)}</th><td>${html(row.cif)}</td><td>${html(groupLabel(row.group))}</td>
+        <td>${exactValue(row.outstanding, 'os')}</td>
+      </tr>`).join('');
+      trendDialog.showModal();
+      trendDialog.querySelector('.tkbi-trend-table').scrollTop = 0;
+    }));
+  }
+
+  trendFrom.addEventListener('change', () => {
+    if (Number(trendFrom.value) >= Number(trendTo.value)) {
+      trendTo.value = trendData.quarters[trendFrom.selectedIndex + 1];
+    }
+    renderTrend();
+  });
+  trendTo.addEventListener('change', () => {
+    if (Number(trendTo.value) <= Number(trendFrom.value)) {
+      trendFrom.value = trendData.quarters[trendTo.selectedIndex];
+    }
+    renderTrend();
+  });
   const percent=(a,b)=>b?Math.round(a/b*100):0;
   const chartValue = (value, mode) => mode === 'os' ? rp(value) : fmt(value);
   const exactValue = (value, mode) => mode === 'os' ? 'Rp '+fmt(value) : fmt(value)+' CIF';
@@ -375,8 +487,6 @@
     donut('chartClass',classLabels,classColors,a.classes,byId('chartClassMode').value);
     horizontal('chartStatus',statusLabels,statusColors,a.statuses,byId('chartStatusMode').value);
     vertical('chartTier',tierLabels,tierColors,a.tiers,byId('chartTierMode').value);
-    horizontal('chartTrend',['Meningkat','Tetap','Menurun','Belum Bisa Dibandingkan'],['#059669','#64748B','#E11D48','#CBD5E1'],a.trend,byId('chartTrendMode').value);
-    byId('chartTrend').insertAdjacentHTML('afterbegin','<div class="trend-period">'+html(a.comparison)+' · Hasil terverifikasi</div>');
   };
   const composition = a => {
     const total=a.classes.reduce((n,c)=>n+c.cif,0);
@@ -407,17 +517,18 @@
     const allowed = scopeFor(user).filter(g=>!riskSelect||riskSelect.value==='ALL'||!riskSelect.value||riskFor(g)===riskSelect.value);
     const chosen=groupCode(groupSelect.value);
     const portfolio=matching(scoped(debtors)).filter(r=>allowed.includes(r.group)&&(!groups.includes(chosen)||r.group===chosen));
-    const records=matching(scoped(readState().records));
+    const scopedRecords=scoped(readState().records);
+    const records=matching(scopedRecords);
     const cutoff=reportingCutoff(periodSelect?.value || '');
-    return {portfolio,records,cutoff,totals:aggregate(portfolio,records,cutoff)};
+    return {portfolio,records,scopedRecords,cutoff,totals:aggregate(portfolio,records,cutoff)};
   };
   updateDashboard = function(){
     restoreScope();refreshTerritory();
-    const {portfolio,records,cutoff,totals:a}=getFilteredDataset();
+    const {portfolio,records,scopedRecords,cutoff,totals:a}=getFilteredDataset();
     lastAggregate=a;
     const scopeText=groups.includes(groupCode(groupSelect.value))?'Grup '+groupSelect.value:user.role==='risk'?'Grup Risk '+user.code:user.role==='business'?'Grup '+user.code:riskSelect?.value&&riskSelect.value!=='ALL'?'Grup Risk '+riskSelect.value:'Semua Grup Bisnis';
     if(byId('headerScopeBreadcrumb'))byId('headerScopeBreadcrumb').textContent=scopeText;
-    const all=aggregate(scoped(debtors),scoped(readState().records),cutoff);
+    const all=aggregate(scoped(debtors),scopedRecords,cutoff);
     if(byId('navPenilaianBadge'))byId('navPenilaianBadge').textContent=fmt(all.belum);
     if(byId('navReviewBadge'))byId('navReviewBadge').textContent=fmt(all.statuses[2].cif+all.statuses[3].cif);
     if(byId('navRekapBadge'))byId('navRekapBadge').textContent=fmt(all.statuses[4].cif);
@@ -427,7 +538,7 @@
     byId('kpiProgress').innerHTML='<div class="kpi-rate"><strong>'+percent(a.terisi,a.wajib)+'% Terisi</strong> <span>('+fmt(a.terisi)+' / '+fmt(a.wajib)+' CIF)</span></div><div class="kpi-detail kpi-tags"><span>Menunggu verifikasi ('+fmt(a.statuses[2].cif)+')</span><span>Selesai Risk ('+fmt(a.statuses[4].cif)+')</span></div>';
     const classified=a.classes.reduce((n,c)=>n+c.cif,0);
     byId('kpiPortfolio').innerHTML='<div class="portfolio-rows">'+classLabels.map((label,i)=>'<div><span>'+html(label)+'</span><strong>'+percent(a.classes[i].cif,classified)+'%</strong><b>'+fmt(a.classes[i].cif)+' CIF</b></div>').join('')+'</div>';
-    charts(a);groupTable(portfolio,records,cutoff,a);renderEmissionsPanel(portfolio,records,cutoff);
+    charts(a);updateTrend(portfolio,scopedRecords,cutoff);groupTable(portfolio,records,cutoff,a);renderEmissionsPanel(portfolio,records,cutoff);
   };
-  for(const id of ['chartClassMode','chartStatusMode','chartTierMode','chartTrendMode'])byId(id).addEventListener('change',()=>lastAggregate&&charts(lastAggregate));
+  for(const id of ['chartClassMode','chartStatusMode','chartTierMode'])byId(id).addEventListener('change',()=>lastAggregate&&charts(lastAggregate));
 })();

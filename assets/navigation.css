@@ -453,8 +453,82 @@ select.tkbi-filter-select option { background: #fff; color: #0f172a; }
 .tkbi-v-bar{width:min(65px,65%)}
 .tkbi-v-value{white-space:normal;width:18cqw;max-width:none;text-wrap:balance}
 .tkbi-v-label small{font-size:10px}
-#chartTrend{flex-direction:column;align-items:stretch;gap:20px}
-.trend-period{font-size:12px;font-weight:600;color:#475569;text-align:center}
+#chartTrend { display: block; }
+.tkbi-trend-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin: 4px 0 16px; }
+.tkbi-trend-filters label { display: grid; flex: 0 1 114px; gap: 5px; color: #334155; font-size: 12px; font-weight: 700; }
+.tkbi-trend-filters select {
+  width: 100%;
+  min-height: 36px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 8px;
+  background: #f8fafc;
+  color: #0f172a;
+  font: inherit;
+}
+.tkbi-trend-filters p { margin: 0 0 9px auto; font-size: 12px; color: #475569; }
+.tkbi-trend-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tkbi-trend-group { border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+.tkbi-trend-group h4 {
+  margin: 0;
+  padding: 9px 11px;
+  background: #ecfdf5;
+  color: #065f46;
+  font-size: 13px;
+  font-weight: 800;
+}
+.tkbi-trend-group + .tkbi-trend-group h4 { background: #fff1f2; color: #9f1239; }
+.tkbi-trend-group ul { margin: 0; padding: 0; list-style: none; }
+.tkbi-trend-group li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; padding: 9px 10px; }
+.tkbi-trend-group li + li { border-top: 1px solid #e2e8f0; }
+.tkbi-trend-movement > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.tkbi-trend-class { padding: 3px 5px; border-radius: 5px; font-size: 11px; font-weight: 700; line-height: 1.25; }
+.tkbi-trend-class[data-rank="0"] { background: #ecfdf5; color: #065f46; }
+.tkbi-trend-class[data-rank="1"] { background: #fef3c7; color: #92400e; }
+.tkbi-trend-class[data-rank="2"] { background: #f1f5f9; color: #334155; }
+.tkbi-trend-arrow { color: #64748b; font-size: 13px; }
+.tkbi-trend-movement p { margin: 4px 0 0; color: #334155; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tkbi-trend-movement p span { white-space: nowrap; }
+#chartTrend button {
+  min-height: 30px;
+  border: 1px solid #b8c9d2;
+  border-radius: 7px;
+  padding: 3px 8px;
+  color: #006072;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+#chartTrend button:hover:not(:disabled) { background: #f0fdfa; border-color: #006072; }
+#chartTrend button:disabled { color: #64748b; border-color: #e2e8f0; background: #f8fafc; }
+#chartTrend :is(button, select, .tkbi-trend-table):focus-visible { outline: 2px solid #00788a; outline-offset: 2px; }
+.tkbi-trend-dialog {
+  width: min(650px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  margin: auto;
+  padding: 18px;
+  border: 1px solid #dce3e8;
+  border-radius: 16px;
+  background: #fff;
+  color: #0f172a;
+  box-shadow: 0 16px 40px #0f172a33;
+}
+.tkbi-trend-dialog::backdrop { background: #0f172a80; }
+.tkbi-trend-dialog-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.tkbi-trend-dialog-heading h3 { margin: 0; font-size: 17px; font-weight: 800; }
+.tkbi-trend-dialog-heading p { margin: 4px 0 0; color: #475569; font-size: 13px; }
+.tkbi-trend-table { max-height: min(60dvh, 420px); overflow: auto; border: 1px solid #e2e8f0; border-radius: 9px; }
+.tkbi-trend-table table { width: 100%; min-width: 420px; border-collapse: collapse; text-align: left; font-size: 13px; }
+.tkbi-trend-table :is(th, td) { padding: 9px 11px; border-bottom: 1px solid #e2e8f0; }
+.tkbi-trend-table thead { position: sticky; top: 0; color: #334155; background: #f1f5f9; }
+.tkbi-trend-table tbody th { font-weight: 700; }
+.tkbi-trend-table :is(th, td):last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@container (max-width: 385px) {
+  .tkbi-trend-groups { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 375px) {
+  .tkbi-trend-filters p { flex-basis: 100%; margin: 0; }
+}
 @media(max-width:1260px){.tkbi-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1050px) and (max-width:1200px){.tkbi-chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.tkbi-kpi-grid{grid-template-columns:1fr}.tkbi-kpi-value{gap:12px}.tkbi-chart{padding:14px}.tkbi-h-label,.tkbi-h-value{font-size:10px}}
