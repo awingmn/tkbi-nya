@@ -21,7 +21,8 @@
   emissionsPanel.className = 'rounded-2xl border border-slate-200 bg-white p-5 shadow-sm';
   emissionsPanel.setAttribute('aria-labelledby', 'portfolioEmissionsHeading');
   const toolbar = anchor.closest('.tkbi-overview-toolbar') || anchor;
-  byId('mainCharts').after(emissionsPanel);
+  const mainCharts = byId('mainCharts');
+  mainCharts.before(emissionsPanel);
   const rankingPanel = document.createElement('section');
   rankingPanel.className = emissionsPanel.className;
   rankingPanel.setAttribute('aria-labelledby', 'emissionsRankingHeading');
@@ -40,7 +41,7 @@
     </div>
     <p class="mt-2 text-sm text-slate-600">Emisi terlapor per CIF (tCO₂e), diurutkan dari nilai tertinggi.</p>
     <div class="mt-4 space-y-4" data-ranking-results aria-live="polite"></div>`;
-  emissionsPanel.after(rankingPanel);
+  mainCharts.after(rankingPanel);
   const metricSelect = rankingPanel.querySelector('select');
   const rankingOutput = rankingPanel.querySelector('[data-ranking-results]');
   let rankedDebtors = [];
